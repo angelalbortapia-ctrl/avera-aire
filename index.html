@@ -1880,9 +1880,9 @@ async function give(name,text){
   const blob=new Blob(['﻿'+text],{type:'text/csv;charset=utf-8'});
   try{const f=new File([blob],name,{type:'text/csv'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}
   const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);hud('Archivo listo')}
-window.csvH=()=>{const R_=rows();if(!R_.length)return hud('Todavía no hay lecturas');
+window.csvH=()=>{if(!STANDALONE)return hud('Desde la app instalada');const R_=rows();if(!R_.length)return hud('Todavía no hay lecturas');
   give('avera-lecturas-'+dayKey(Date.now()/1e3)+'.csv','fecha_hora,pm25_ugm3,encendido,modo,velocidad\n'+R_.map(r=>[fstamp(r[0]),r[2]?r[1]:'',r[2]?'si':'no',r[2]?({auto:'auto',sleep:'sueño',manual:'manual'}[r[4]]||r[4]||''):'',r[2]&&r[4]==='manual'?r[3]:''].join(',')).join('\n')+'\n')};
-window.csvD=()=>{const D=((snap&&snap.x&&snap.x.days)||[]);if(!D.length)return hud('Todavía no hay días completos');
+window.csvD=()=>{if(!STANDALONE)return hud('Desde la app instalada');const D=((snap&&snap.x&&snap.x.days)||[]);if(!D.length)return hud('Todavía no hay días completos');
   const v=x=>x==null?'':x;
   give('avera-resumen-por-dia.csv','fecha,horas_con_lecturas,horas_encendido,kwh_estimados,pm25_promedio,pm25_maximo,horas_aire_bueno,horas_noche,pm25_noche_promedio,pm25_noche_maximo,horas_noche_aire_bueno\n'+D.map(d=>d.map(v).join(',')).join('\n')+'\n')};
 function renderData(){const L=$('#dtL');if(!L)return;const n=rows().length,d=((snap&&snap.x&&snap.x.days)||[]).length;
