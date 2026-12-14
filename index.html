@@ -218,6 +218,15 @@ a{color:inherit}
 .legend i{width:8px;height:8px;border-radius:2px}
 #fcv{display:block;width:100%;height:120px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.wx{display:flex;align-items:center;gap:18px;padding:16px}
+.wx .wt{flex:none;min-width:92px}
+.wx .wt b{display:block;font-family:var(--rnd);font-size:44px;line-height:48px;font-weight:600;letter-spacing:-1px}
+.wx .wt span{display:block;font-size:15px;color:var(--sec);letter-spacing:-.24px;margin-top:2px}
+.wx .wg{flex:1;display:grid;gap:7px}
+.wx .wg div{display:flex;justify-content:space-between;font-size:15px;letter-spacing:-.24px}
+.wx .wg span{color:var(--sec)}
+.wx .wg b{font-weight:600;font-variant-numeric:tabular-nums}
+.fire{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.3);transform:translate(-50%,-50%)}
 </style>
 </head>
 <body>
@@ -284,9 +293,20 @@ a{color:inherit}
     <div class="tip" id="oTip"></div>
   </div>
   <p class="ft" id="oAqi"></p>
+  <div id="wxB" hidden>
+  <div class="hd">Clima</div>
+  <div class="card wx"><div class="wt"><b id="wT">--°</b><span id="wD">—</span></div>
+    <div class="wg"><div><span>Sensación</span><b id="wF">—</b></div><div><span>Humedad</span><b id="wH">—</b></div><div><span>Viento</span><b id="wV">—</b></div></div></div>
+  </div>
+  <div class="hs">Para ventilar</div>
+  <div class="list" id="vnL"></div>
+  <p class="ft" id="vnF"></p>
+  <div class="hs">Incendios cerca</div>
+  <div class="list" id="frL"></div>
+  <p class="ft" id="frF"></p>
   <div class="hd">Mapa</div>
   <div class="map" id="omap"><div class="msg" id="omsg">Cargando mapa…</div></div>
-  <div class="legend"><span><i style="background:var(--green)"></i>Buena</span><span><i style="background:var(--yellow)"></i>Moderada</span><span><i style="background:var(--orange)"></i>Sensibles</span><span><i style="background:var(--red)"></i>Mala</span><span><i style="background:var(--purple)"></i>Muy mala</span></div>
+  <div class="legend"><span><i style="background:var(--green)"></i>Buena</span><span><i style="background:var(--yellow)"></i>Moderada</span><span><i style="background:var(--orange)"></i>Sensibles</span><span><i style="background:var(--red)"></i>Mala</span><span><i style="background:var(--purple)"></i>Muy mala</span><span id="lgF" hidden><i style="background:var(--red);box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px var(--red)"></i>Incendio</span></div>
   <div class="list" style="margin-top:16px" id="oGeoL"></div>
   <p class="ft" id="oGeoF"></p>
   <div class="hd">Próximas 24 horas</div>
@@ -294,7 +314,7 @@ a{color:inherit}
   <p class="ft" id="fTxt"></p>
   <div class="hs">Contaminantes</div>
   <div class="list" id="oPol"></div>
-  <p class="ft">Datos: modelo CAMS de Copernicus vía Open-Meteo, en cuadros de unos 11 km. Es un pronóstico, no una estación de medición. Mapa © colaboradores de OpenStreetMap. Tu ubicación solo se usa en este teléfono.</p>
+  <p class="ft">Datos: modelo CAMS de Copernicus y clima vía Open-Meteo, en cuadros de unos 11 km. Incendios: satélites VIIRS de la NASA (FIRMS). Es un pronóstico, no una estación de medición. Mapa © colaboradores de OpenStreetMap. Tu ubicación solo se usa en este teléfono.</p>
 </section>
 
 <section class="view" id="v-historial" hidden>
@@ -322,12 +342,13 @@ a{color:inherit}
     <p id="fSum">—</p>
   </div>
   <div class="list" style="margin-top:20px">
-    <div class="row"><span class="k">Horas de uso</span><span class="v" id="fH">—</span></div>
+    <div class="row"><span class="k">Horas encendido</span><span class="v" id="fH">—</span></div>
+    <div class="row two"><span class="k">Desgaste<span class="sub" id="fWs">—</span></span><span class="v" id="fW">—</span></div>
     <div class="row"><span class="k">Cambio estimado</span><span class="v" id="fEst">—</span></div>
     <div class="row"><span class="k">Repuesto</span><span class="v">FRPHEPA01</span></div>
     <button class="row tap danger" id="fRst"><span class="k">Reiniciar contador</span></button>
   </div>
-  <p class="ft">Vida útil: 1,500 h o 6 meses. Reinicia el contador solo cuando pongas un filtro nuevo.</p>
+  <p class="ft">Vida útil: 1,500 h de uso normal o 6 meses, lo que pase primero. En velocidad 3 y con aire sucio se gasta más rápido; en sueño, más lento. Reinicia el contador solo cuando pongas un filtro nuevo.</p>
   <div class="hd">Prefiltro</div>
   <div class="card pre">
     <div class="mini"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" fill="none" stroke="rgba(118,118,128,.14)" stroke-width="6"/><circle id="pArc" cx="30" cy="30" r="25" fill="none" stroke="var(--tint)" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 158"/></svg><b id="pL">—</b></div>
@@ -360,6 +381,12 @@ a{color:inherit}
   <div class="hs">Siri</div>
   <div class="list" id="siL"></div>
   <p class="ft" id="siF"></p>
+  <div class="hs">Automatizaciones</div>
+  <div class="list" id="auL"></div>
+  <p class="ft" id="auF"></p>
+  <div class="hs">Widget</div>
+  <div class="list" id="wgL"></div>
+  <p class="ft" id="wgF"></p>
   <div class="hs">General</div>
   <div class="list">
     <button class="row tap" id="locRow"><span class="k">Zona</span><span class="v" id="locV">—</span><svg class="chev" viewBox="0 0 8 13"><path d="M1 1l5.5 5.5L1 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -392,6 +419,150 @@ a{color:inherit}
 <div class="sheet" id="sheet"><div class="grp" id="sheetG"></div><button class="cancel" id="sheetX">Cancelar</button></div>
 <div class="hud" id="hud"></div>
 
+<script type="text/plain" id="wsrc">
+// Avera Aire · widget para Scriptable (inicio y pantalla bloqueada)
+const BASE = "__URL__";
+const COL = ["#34c759", "#ffcc00", "#ff9500", "#ff3b30", "#af52de", "#8e3b46"];
+const CAT = ["Buena", "Moderada", "Mala para sensibles", "Mala", "Muy mala", "Peligrosa"];
+const AIR = ["bueno", "regular", "malo para sensibles", "malo", "muy malo", "peligroso"];
+const LIM = [9, 35.4, 55.4, 125.4, 225.4];
+const lvl = (pm) => { const k = LIM.findIndex((x) => pm <= x); return k < 0 ? 5 : k; };
+const fam = config.widgetFamily || "medium";
+
+const qp = (typeof args !== "undefined" && args.queryParameters) || {};
+if (qp.do === "turbo") {
+  let msg = "No pude hablar con el purificador.";
+  try { const r = new Request(BASE + "&do=turbo"); r.timeoutInterval = 20; msg = await r.loadString(); } catch (e) { /* sin red */ }
+  const al = new Alert(); al.title = "Turbo"; al.message = msg; al.addAction("Listo"); await al.present();
+}
+
+let d = null;
+try {
+  const r = new Request(BASE + "&do=json");
+  r.timeoutInterval = 15;
+  d = await r.loadJSON();
+  if (!d || !d.ok) d = null;
+} catch (e) { d = null; }
+const fm = FileManager.local();
+const cache = fm.joinPath(fm.documentsDirectory(), "avera-widget.json");
+if (d) fm.writeString(cache, JSON.stringify(d));
+else if (fm.fileExists(cache)) { try { d = JSON.parse(fm.readString(cache)); d.old = true; } catch (e) { d = null; } }
+
+const pm = d && typeof d.pm === "number" ? d.pm : null;
+const k = pm == null ? -1 : lvl(pm);
+const ac = new Color(k < 0 ? "#8e8e93" : COL[k]);
+const ink = new Color("#000000"), gray = new Color("#8e8e93"), track = new Color("#e9e9ee");
+const hm = (t) => { const x = new Date(t * 1000); return x.getHours() + ":" + String(x.getMinutes()).padStart(2, "0"); };
+function stateTxt() {
+  if (!d) return "Sin conexión";
+  if (!d.online) return "Sin señal";
+  if (!d.on) return "Apagado";
+  if (d.boost) return "Turbo hasta " + hm(d.boost);
+  if (d.mode === "sleep") return "Sueño";
+  if (d.mode === "auto") return "Auto · vel. " + d.speed;
+  return "Velocidad " + d.speed;
+}
+function ring(size, frac, lw, color) {
+  const c = new DrawContext();
+  c.size = new Size(size, size); c.opaque = false; c.respectScreenScale = true;
+  const arc = (a0, a1, col) => {
+    const p = new Path(), r = size / 2 - lw / 2, m = size / 2, pts = [];
+    const n = Math.max(2, Math.round((a1 - a0) / 3));
+    for (let i = 0; i <= n; i++) { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; pts.push(new Point(m + r * Math.cos(a), m + r * Math.sin(a))); }
+    p.addLines(pts); c.addPath(p); c.setStrokeColor(col); c.setLineWidth(lw); c.strokePath();
+  };
+  arc(135, 405, track);
+  if (frac > 0) arc(135, 135 + 270 * Math.min(1, frac), color);
+  return c.getImage();
+}
+function bars(wd, ht) {
+  const c = new DrawContext();
+  c.size = new Size(wd, ht); c.opaque = false; c.respectScreenScale = true;
+  const h = (d && d.h24) || [], n = 24, bw = wd / n;
+  const mx = Math.max(20, ...h.map((x) => x[1])) * 1.08;
+  for (let i = 0; i < n; i++) {
+    const p = h[h.length - n + i];
+    const v = p ? p[1] : null;
+    const bh = v == null ? 3 : Math.max(3, v / mx * ht);
+    const path = new Path();
+    path.addRoundedRect(new Rect(i * bw + 1, ht - bh, Math.max(1, bw - 2), bh), 1.5, 1.5);
+    c.addPath(path); c.setFillColor(v == null ? track : new Color(COL[lvl(v)])); c.fillPath();
+  }
+  return c.getImage();
+}
+function txt(st, s, font, color, lines) { const t = st.addText(s); t.font = font; t.textColor = color; if (lines) t.lineLimit = lines; return t; }
+function gauge(st, size) {
+  const g = st.addStack();
+  g.size = new Size(size, size);
+  g.backgroundImage = ring(size, pm == null ? 0 : Math.max(0.04, pm / 60), Math.round(size / 10), ac);
+  g.layoutVertically(); g.centerAlignContent();
+  g.addSpacer();
+  const r1 = g.addStack(); r1.addSpacer(); txt(r1, pm == null ? "--" : String(Math.round(pm)), Font.semiboldRoundedSystemFont(Math.round(size * 0.34)), ink); r1.addSpacer();
+  const r2 = g.addStack(); r2.addSpacer(); txt(r2, "PM2.5", Font.mediumSystemFont(Math.round(size * 0.12)), gray); r2.addSpacer();
+  g.addSpacer();
+}
+
+const w = new ListWidget();
+w.refreshAfterDate = new Date(Date.now() + 10 * 60e3);
+
+if (fam === "accessoryCircular") {
+  w.addAccessoryWidgetBackground = true;
+  const a = w.addStack(); a.addSpacer(); txt(a, pm == null ? "--" : String(Math.round(pm)), Font.semiboldRoundedSystemFont(22), Color.white()); a.addSpacer();
+  const b = w.addStack(); b.addSpacer(); txt(b, "PM2.5", Font.mediumSystemFont(9), Color.white()); b.addSpacer();
+} else if (fam === "accessoryRectangular") {
+  txt(w, pm == null ? "Aire sin lectura" : "Aire " + AIR[k], Font.semiboldSystemFont(14), Color.white(), 1);
+  txt(w, "PM2.5 " + (pm == null ? "--" : Math.round(pm)) + (d && d.out != null ? " · afuera " + d.out : ""), Font.systemFont(13), Color.white(), 1);
+  txt(w, stateTxt(), Font.systemFont(13), Color.white(), 1);
+} else if (fam === "accessoryInline") {
+  txt(w, pm == null ? "Aire sin lectura" : "Aire " + AIR[k] + " · " + Math.round(pm), Font.systemFont(13), Color.white(), 1);
+} else {
+  w.backgroundColor = Color.white();
+  w.setPadding(14, 14, 14, 14);
+  const top = w.addStack(); top.centerAlignContent();
+  txt(top, d ? d.room : "Avera", Font.semiboldSystemFont(14), ink, 1);
+  top.addSpacer();
+  txt(top, "●", Font.systemFont(9), d && d.online && d.on ? new Color("#34c759") : gray);
+  w.addSpacer(8);
+  if (fam === "small") {
+    const row = w.addStack(); row.centerAlignContent();
+    gauge(row, 66);
+    row.addSpacer(10);
+    const col = row.addStack(); col.layoutVertically();
+    txt(col, pm == null ? "Sin lectura" : CAT[k], Font.semiboldSystemFont(14), k < 0 ? gray : ink, 3);
+    w.addSpacer();
+    txt(w, stateTxt(), Font.systemFont(12), gray, 1);
+    txt(w, (d && d.out != null ? "Afuera " + d.out : "Avera Aire") + (d && d.old ? " · sin actualizar" : ""), Font.systemFont(12), gray, 1);
+  } else {
+    const row = w.addStack();
+    const left = row.addStack(); left.layoutVertically();
+    gauge(left, 84);
+    left.addSpacer(6);
+    txt(left, pm == null ? "Sin lectura" : CAT[k], Font.semiboldSystemFont(13), k < 0 ? gray : ink, 1);
+    row.addSpacer(14);
+    const right = row.addStack(); right.layoutVertically();
+    txt(right, "Últimas 24 h", Font.mediumSystemFont(12), gray);
+    right.addSpacer(4);
+    right.addImage(bars(170, 44));
+    right.addSpacer(8);
+    const info = [stateTxt()];
+    if (d && d.out != null) info.push("afuera " + d.out);
+    if (d && typeof d.filter === "number") info.push("filtro " + d.filter + "%");
+    txt(right, info.join(" · "), Font.systemFont(12), gray, 2);
+    right.addSpacer(8);
+    if (d && d.online) {
+      const tb = right.addStack();
+      tb.backgroundColor = d.boost ? new Color("#ff9500") : new Color("#007aff");
+      tb.cornerRadius = 12; tb.setPadding(5, 12, 5, 12);
+      tb.url = "scriptable:///run/" + encodeURIComponent(Script.name()) + "?do=turbo";
+      txt(tb, d.boost ? "Turbo activo" : "Turbo 30 min", Font.semiboldSystemFont(13), Color.white());
+    }
+  }
+}
+
+Script.setWidget(w);
+if (!config.runsInWidget) { if (fam === "small") await w.presentSmall(); else await w.presentMedium(); }
+Script.complete();
+</script>
 <script>
 (()=>{
 'use strict';
@@ -428,7 +599,7 @@ function cur(){
   const speed=mode==='auto'||mode==='sleep'?(parseInt(sp)||1):+mode;
   const timerAt=ovg('timer',snap&&snap.timer_at?new Date(snap.timer_at).getTime():0);
   return{on,mode,speed,pm:typeof n.pm25==='number'?n.pm25:null,anion:ovg('anion',n.anion===true),lock:ovg('lock',n.lock===true),
-    online:st.online!==false,at:st.updated_at?new Date(st.updated_at).getTime():0,filterH:ovg('filter',snap&&typeof snap.filter_hours==='number'?snap.filter_hours:0),
+    online:st.online!==false,at:st.updated_at?new Date(st.updated_at).getTime():0,filterH:ovg('filter',snap&&typeof snap.filter_hours==='number'?snap.filter_hours:0),wear:ovg('filter',snap&&snap.filter&&typeof snap.filter.wear==='number'?snap.filter.wear:(snap&&typeof snap.filter_hours==='number'?snap.filter_hours:0)),
     timerAt:timerAt>Date.now()?timerAt:0,boostAt:(b=>b>Date.now()?b:0)(ovg('boost',snap&&snap.boost_at?new Date(snap.boost_at).getTime():0)),sched:ovg('sched',(snap&&snap.sched&&Array.isArray(snap.sched.d))?snap.sched:{on:false,a:'21:30',b:'07:00',d:[1,1,1,1,1,1,1]})};
 }
 const hist=()=>{const by={};((snap&&snap.history)||[]).forEach(([t,pm,on])=>{if(typeof pm!=='number')return;const h=Math.floor(t/3600)*3600e3;const b=by[h]||(by[h]={t:h,s:0,c:0,on:0});b.s+=pm;b.c++;if(on)b.on=1});
@@ -537,9 +708,9 @@ function render(){
   gauge(a);
   const o=outNow(),oa=o!=null?aqi(o):null;
   $('#sOut').innerHTML=oa?`<i style="background:${AQX[oa.k]}"></i>${Math.round(o)}`:'—';
-  $('#sOutL').textContent=o!=null?'Afuera':'Ver afuera';
+  $('#sOutL').textContent=o!=null?'Afuera'+(typeof O!=='undefined'&&O.wx&&O.wx.current?` · ${Math.round(O.wx.current.temperature_2m)}°`:''):'Ver afuera';
   const dg=dayGood();$('#sDay').textContent=dg==null?'—':fmtHs(dg);
-  const life=Math.max(0,100-s.filterH/1500*100);$('#sFl').textContent=Math.round(life)+'%';$('#sFl').style.color=life<10?'var(--red)':life<25?'var(--orange)':'';
+  const life=Math.max(0,100-s.wear/1500*100);$('#sFl').textContent=Math.round(life)+'%';$('#sFl').style.color=life<10?'var(--red)':life<25?'var(--orange)':'';
   $('#ins').textContent=insight(s,a,o);
   // purificador
   const sm=(x&&x.smart)||{on:false},smOn=!!sm.on&&XS(),smP=smOn&&x.pause&&x.pause>Date.now();
@@ -566,10 +737,17 @@ function render(){
   // filtro
   const C=502.65,fc=life<10?'var(--red)':life<25?'var(--orange)':'var(--green)';
   $('#fLife').textContent=Math.round(life);$('#fArc').setAttribute('stroke-dasharray',`${(life/100*C).toFixed(1)} ${C}`);$('#fArc').setAttribute('stroke',fc);
-  const rem=Math.max(0,1500-s.filterH),fd=new Date(Date.now()+rem/12*864e5).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'});
-  $('#fH').textContent=`${Math.round(s.filterH).toLocaleString('es-MX')} de 1,500 h`;
-  $('#fEst').textContent=rem<=0?'Ya':fd;
-  $('#fSum').textContent=rem<=0?'Toca cambiarlo. Repuesto FRPHEPA01.':`Quedan ${Math.round(rem).toLocaleString('es-MX')} h, más o menos hasta el ${fd}.`;
+  const F=snap&&snap.filter,rem=Math.max(0,1500-s.wear),nf=n=>Math.round(n).toLocaleString('es-MX'),dfmt=d=>d.toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'});
+  $('#fH').textContent=`${nf(s.filterH)} h`;
+  $('#fW').textContent=`${nf(s.wear)} de 1,500 h`;
+  const fac=F&&typeof F.factor==='number'&&(F.days||0)>=1?F.factor:null;
+  $('#fWs').textContent=fac==null?'Cuenta más con velocidad alta y aire sucio':fac<.9?`Se gasta más lento que lo normal (${Math.round(fac*100)} %)`:fac>1.1?`Se gasta más rápido que lo normal (${Math.round(fac*100)} %)`:'Se gasta a ritmo normal';
+  let est='Calculando',sum=`Quedan ${nf(rem)} h. Con un día más de uso te digo la fecha.`;
+  if(rem<=0){est='Ya';sum='Toca cambiarlo. Repuesto FRPHEPA01.'}
+  else if(F&&F.days>=1&&F.rate>0.05){const dd=rem/F.rate;
+    if(dd>183){est='En 6 meses';sum=`Quedan ${nf(rem)} h. A tu ritmo dura más de 6 meses, pero por tiempo conviene cambiarlo a los 6.`}
+    else{const fd=dfmt(new Date(Date.now()+dd*864e5));est=fd;sum=`Quedan ${nf(rem)} h. Al ritmo de esta semana, toca cambiarlo cerca del ${fd}.`}}
+  $('#fEst').textContent=est;$('#fSum').textContent=sum;
   const pdays=(x&&x.prefs&&x.prefs.pre_days)||14,pre=(x&&x.prefs&&x.prefs.pre_at)||P.pre;
   const pd=Math.floor((Date.now()-pre)/864e5),pl=pdays-pd;
   $('#pF').textContent=`Cada ${pdays} días. Aspiradora o agua; déjalo secar por completo antes de ponerlo.`;
@@ -591,10 +769,11 @@ function render(){
 const fmtHs=h=>h<1?Math.round(h*60)+' min':Math.round(h)+' h';
 function outNow(){const og=typeof O!=='undefined'&&O.src==='gps'&&O.cur&&typeof O.cur.pm2_5==='number';if(og)return O.cur.pm2_5;const x=X();return x&&x.out&&typeof x.out.pm25==='number'&&Date.now()-x.out.t<3*3600e3?x.out.pm25:(typeof O!=='undefined'&&O.cur&&typeof O.cur.pm2_5==='number'?O.cur.pm2_5:null)}
 function dayGood(){const h=hist();if(!h.length)return null;const m=new Date();m.setHours(0,0,0,0);const t=h.filter(p=>p.t>=m.getTime());if(!t.length)return null;return t.filter(p=>p.pm<=9).length}
+function fireClose(){const x=X(),l=x&&x.fires&&x.fires.list;if(!Array.isArray(l))return 0;const c=l.filter(f=>f[2]<=15&&Date.now()-f[4]<12*3600e3);return c.length?Math.max(.1,Math.min(...c.map(f=>f[2]))):0}
 function insight(s,a,o){
   if(!live)return err||'Sin conexión con el purificador.';
   if(!a)return'Todavía no hay lectura.';
-  let t=['Aire limpio.','Aire aceptable.','No es bueno para personas sensibles.','Aire malo.','Aire muy malo.','Aire peligroso.'][a.k];
+  const fc=fireClose();let t=fc?`Hay un incendio a ${fc<1?'menos de 1':Math.round(fc)} km: cierra las ventanas. `:'';t+=['Aire limpio.','Aire aceptable.','No es bueno para personas sensibles.','Aire malo.','Aire muy malo.','Aire peligroso.'][a.k];
   if(o!=null){const d=Math.round(o)-s.pm;if(d>=5)t+=` Afuera está peor, en ${Math.round(o)}.`;else if(d<=-5)t+=` Afuera está más limpio (${Math.round(o)}): buen momento para ventilar.`;else t+=` Afuera está parecido, en ${Math.round(o)}.`}
   if(!s.on&&a.k>=1)t+=' El purificador está apagado.';
   else if(s.on&&a.k>=2&&!s.boostAt)t+=' Turbo lo limpia más rápido.';
@@ -676,15 +855,25 @@ function chart(){
 }
 const setH=(el,h)=>{if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}};
 const OUTTIP=['Buen momento para ventilar','Ventila poco rato','Cierra las ventanas','Cierra las ventanas','Cierra las ventanas','Cierra las ventanas'];
-const NT=[['pm','Aire de la casa malo'],['out','Aire de afuera malo'],['pre','Limpiar el prefiltro'],['filter','Cambiar el filtro'],['off','Purificador sin señal'],['week','Resumen del domingo']];
-const SIRI=[['on','Prender','Prende el purificador'],['off','Apagar','Apaga el purificador'],['1','Velocidad 1','Purificador en 1'],['2','Velocidad 2','Purificador en 2'],['3','Velocidad 3','Purificador en 3'],['auto','Automático','Purificador en automático'],['noche','Modo noche','Purificador en modo noche'],['inteligente','Modo inteligente','Purificador inteligente'],['estado','Cómo está el aire','Cómo está el aire']];
+const NT=[['pm','Aire de la casa malo'],['out','Aire de afuera malo'],['pre','Limpiar el prefiltro'],['filter','Cambiar el filtro'],['off','Purificador sin señal'],['fire','Incendio cerca'],['week','Resumen del domingo']];
+const SIRI=[['on','Prender','Prende el purificador'],['off','Apagar','Apaga el purificador'],['1','Velocidad 1','Purificador en 1'],['2','Velocidad 2','Purificador en 2'],['3','Velocidad 3','Purificador en 3'],['auto','Automático','Purificador en automático'],['noche','Modo noche','Purificador en modo noche'],['inteligente','Modo inteligente','Purificador inteligente'],['turbo','Turbo 30 min','Purificador en turbo'],['estado','Cómo está el aire','Cómo está el aire']];
 const EPK='avera-push-ep',SIK='avera-siri';
 const rowH=(k,v,o={})=>`<${o.tap?'button':'div'} class="row${o.tap?' tap':''}${o.cls?' '+o.cls:''}${o.sub?' two':''}"${o.act?` data-act="${o.act}"`:''}${o.arg!=null?` data-arg="${esc(o.arg)}"`:''}><span class="k">${esc(k)}${o.sub?`<span class="sub">${esc(o.sub)}</span>`:''}</span>${o.sw!=null?`<button class="sw" role="switch" aria-checked="${!!o.sw}" aria-label="${esc(k)}" data-act="${o.swact}" data-arg="${esc(o.arg)}"></button>`:v?`<span class="v">${v}</span>`:''}</${o.tap?'button':'div'}>`;
 function smartTxt(x){
   if(!x||!x.smart||!x.smart.on||!STANDALONE)return'';
   if(x.pause&&x.pause>Date.now())return`Inteligente en pausa hasta las ${hhmm(new Date(x.pause))} porque lo cambiaste a mano. Tócalo para reanudar.`;
-  return`Inteligente sube la velocidad cuando empeora el aire. De ${x.smart.n1} a ${x.smart.n2} lo baja para dormir.`;
+  const sl=learnSlots(x);
+  return`Inteligente sube la velocidad cuando empeora el aire. De ${x.smart.n1} a ${x.smart.n2} lo baja para dormir.`+(sl?` Como el aire suele empeorar cerca de las ${sl}, lo sube un poco antes.`:'');
 }
+function learnSlots(x){const l=x&&x.learn;if(!l||!l.slots||!l.slots.length)return'';const a=l.slots.map(z=>z.hm);return a.length>1?a.slice(0,-1).join(', ')+' y '+a[a.length-1]:a[0]}
+function learnTxt(x){const l=x&&x.learn;if(!l)return'';
+  if(l.slots&&l.slots.length){const z=l.slots[0];return`Aprendí que en tu casa el aire suele empeorar cerca de las ${learnSlots(x)} (${z.n} de ${z.of} días) y lo subo 15 minutos antes.`}
+  const d=l.days||0;return d<4?`Estoy aprendiendo a qué hora empeora el aire en tu casa: llevo ${d} de 4 días.`:'Todavía no veo una hora fija en que empeore el aire.'}
+const AUTO=[['llegar','Al llegar a casa','Lo prende'],['salir','Al salir de casa','Lo apaga'],['dormir','Al activar Dormir','Modo sueño toda la noche'],['despertar','Al quitar Dormir','Sale del modo sueño']];
+function needTok(cb){const t=localStorage.getItem(SIK);if(t){cb(t);return}
+  const go=async()=>{await siriNew();const k=localStorage.getItem(SIK);if(k)cb(k)};
+  if(X()&&X().siri)sheet('Hace falta un enlace nuevo. Los atajos que ya tengas dejan de servir.',[{t:'Crear enlace',f:go}]);else go()}
+function widgetCode(t){return $('#wsrc').textContent.replace('"__URL__"',JSON.stringify(`${FN}?s=${encodeURIComponent(t)}`)).trim()+'\n'}
 function renderX(s){
   const x=X(),xs=XS();
   $('#locV').textContent=x&&x.loc?x.loc:'Agregar';
@@ -693,7 +882,7 @@ function renderX(s){
   $('#swSm2').setAttribute('aria-checked',!!sm.on);
   $('#smS').textContent=smartTxt(x);$('#smS').hidden=!$('#smS').textContent;
   if(document.activeElement!==$('#n1'))$('#n1').value=sm.n1;if(document.activeElement!==$('#n2'))$('#n2').value=sm.n2;
-  $('#smF').textContent=xs||STANDALONE?'Sube la velocidad cuando empeora el aire y de noche la baja. Si la cambias a mano, se pausa 2 horas.':'Se configura desde la app instalada.';
+  $('#smF').textContent=xs||STANDALONE?'Sube la velocidad cuando empeora el aire y de noche la baja. Si la cambias a mano, se pausa 2 horas.'+(learnTxt(x)?' '+learnTxt(x):''):'Se configura desde la app instalada.';
   // avisos
   const ntL=$('#ntL'),ep=localStorage.getItem(EPK);
   const can='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
@@ -715,6 +904,16 @@ function renderX(s){
   else if(x.siri){h=rowH('Crear enlaces nuevos','',{tap:1,cls:'btn',act:'siNew'})+rowH('Desactivar enlaces','',{tap:1,cls:'danger',act:'siOff'});f='Ya hay enlaces hechos en otro teléfono. Si creas nuevos, los anteriores dejan de servir.'}
   else{h=rowH('Crear enlaces','',{tap:1,cls:'btn',act:'siNew'});f='Para decirle a Siri «Purificador en 3» o «Apaga el purificador». Se hace una vez con la app Atajos.'}
   siL.hidden=!h;setH(siL,h);$('#siF').textContent=f;
+  // automatizaciones y widget
+  let ha='',fa='',hw='',fw='';
+  if(!xs){fa=fw=STANDALONE?'':'Se configura desde la app instalada.'}
+  else{
+    ha=AUTO.map(([d,l,n])=>rowH(l,'Copiar',{tap:1,act:'auCopy',arg:d,sub:n})).join('');
+    fa='Para que se prenda o apague solo. En Atajos ve a Automatización y toca +. Elige Llegar o Salir con tu casa, o Modo de concentración Dormir al activarse o desactivarse. Marca «Ejecutar inmediatamente», agrega «Obtener contenido de URL» y pega el enlace.';
+    hw=rowH('Copiar código del widget','',{tap:1,cls:'btn',act:'wgCopy'})+rowH('Descargar Scriptable','',{tap:1,cls:'btn',act:'wgApp'});
+    fw='Muestra el aire, la gráfica del día y un botón de Turbo. 1. Descarga Scriptable, es gratis. 2. Ábrela, toca +, pega el código y ponle de nombre Avera. 3. En tu pantalla de inicio deja presionado, toca Editar, Agregar widget, Scriptable, y en el widget elige Avera. También va en la pantalla bloqueada.'}
+  setH($('#auL'),ha);$('#auL').hidden=!ha;$('#auF').textContent=fa;
+  setH($('#wgL'),hw);$('#wgL').hidden=!hw;$('#wgF').textContent=fw;
 }
 const WATT=(m,sp)=>/sleep/i.test(m||'')?8:String(sp)==='1'?15:String(sp)==='3'?43:26;
 function week(){
@@ -826,14 +1025,15 @@ async function outLoad(force){
   O.busy=true;O.err='';renderOut();
   try{
     const la=O.lat.toFixed(3),lo=O.lon.toFixed(3);
-    const pt=fetch(`${OM}?latitude=${la}&longitude=${lo}&current=pm2_5,pm10,us_aqi,ozone,nitrogen_dioxide,carbon_monoxide,sulphur_dioxide,uv_index&hourly=pm2_5&forecast_days=2&timezone=America%2FMexico_City`).then(r=>r.json());
+    const pt=fetch(`${OM}?latitude=${la}&longitude=${lo}&current=pm2_5,pm10,us_aqi,ozone,nitrogen_dioxide,carbon_monoxide,sulphur_dioxide,uv_index&hourly=pm2_5,pm10&forecast_days=2&timezone=America%2FMexico_City`).then(r=>r.json());
+    const wx=fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&hourly=precipitation_probability&forecast_days=2&timezone=America%2FMexico_City`).then(r=>r.json()).catch(()=>null);
     // cuadrícula de 0.1° alrededor (5 x 5)
     const c0=Math.round(O.lat*10)/10,c1=Math.round(O.lon*10)/10,las=[],los=[];
     for(let i=-2;i<=2;i++)for(let k=-2;k<=2;k++){las.push((c0+i/10).toFixed(2));los.push((c1+k/10).toFixed(2))}
     const gr=fetch(`${OM}?latitude=${las.join(',')}&longitude=${los.join(',')}&current=pm2_5`).then(r=>r.json()).catch(()=>null);
-    const [p,g]=await Promise.all([pt,gr]);
+    const [p,g,w]=await Promise.all([pt,gr,wx]);
     if(!p||!p.current)throw new Error('datos');
-    O.cur=p.current;O.hr=p.hourly||null;
+    O.cur=p.current;O.hr=p.hourly||null;O.wx=w&&w.current?w:null;
     O.grid=Array.isArray(g)?g.map((e,i)=>({lat:+las[i],lon:+los[i],pm:e&&e.current?e.current.pm2_5:null})):null;O.t=Date.now();
   }catch(e){O.err='No pude leer los datos de afuera.'}
   finally{O.busy=false;renderOut();render()}
@@ -855,6 +1055,8 @@ async function drawMap(){
   (O.grid||[]).forEach(c=>{if(typeof c.pm!=='number')return;const a=aqi(c.pm);
     L.rectangle([[c.lat-.05,c.lon-.05],[c.lat+.05,c.lon+.05]],{stroke:false,fillColor:AQX[a.k],fillOpacity:.3,interactive:false}).addTo(llay);
     L.marker([c.lat,c.lon],{interactive:false,icon:L.divIcon({className:'',html:`<span class="cl">${Math.round(c.pm)}</span>`,iconSize:[0,0]})}).addTo(llay)});
+  const fl=((X()&&X().fires&&X().fires.list)||[]).filter(f=>Date.now()-f[4]<24*3600e3);$('#lgF').hidden=!fl.length;
+  fl.forEach(f=>L.marker([f[0],f[1]],{interactive:false,zIndexOffset:500,icon:L.divIcon({className:'',html:'<div class="fire"></div>',iconSize:[0,0]})}).addTo(llay));
   if(O.src==='gps'&&O.acc>50)L.circle([O.lat,O.lon],{radius:Math.min(O.acc,3000),stroke:false,fillColor:'#007aff',fillOpacity:.12,interactive:false}).addTo(llay);
   L.marker([O.lat,O.lon],{interactive:false,zIndexOffset:1000,icon:L.divIcon({className:'',html:'<div class="me"'+(O.src==='gps'?'':' style="background:#000"')+'></div>',iconSize:[0,0]})}).addTo(llay);
   lmap.invalidateSize();
@@ -890,8 +1092,39 @@ function renderOut(){
   // contaminantes
   const c=O.cur||{},f=v=>typeof v==='number'?(Math.round(v*10)/10).toLocaleString('es-MX'):'—';
   setH($('#oPol'),[['PM2.5',f(c.pm2_5),'µg/m³'],['PM10',f(c.pm10),'µg/m³'],['Ozono (O₃)',f(c.ozone),'µg/m³'],['Dióxido de nitrógeno (NO₂)',f(c.nitrogen_dioxide),'µg/m³'],['Monóxido de carbono (CO)',f(c.carbon_monoxide),'µg/m³'],['Dióxido de azufre (SO₂)',f(c.sulphur_dioxide),'µg/m³'],['Índice UV',f(c.uv_index),'']].map(r=>rowH(r[0],esc(r[1]+(r[1]!=='—'&&r[2]?' '+r[2]:'')),{})).join(''));
-  fcast();drawMap();
+  renderWx();renderVent();renderFires();fcast();drawMap();
 }
+const WXC=c=>c===0?'Despejado':c<=2?'Medio nublado':c===3?'Nublado':c<=48?'Neblina':c<=57?'Llovizna':c<=67?'Lluvia':c<=77?'Nieve':c<=82?'Chubascos':c<=86?'Nieve':'Tormenta';
+function renderWx(){const w=O.wx&&O.wx.current;$('#wxB').hidden=!w;if(!w)return;const r=v=>Math.round(v);
+  $('#wT').textContent=r(w.temperature_2m)+'°';$('#wD').textContent=WXC(w.weather_code);
+  $('#wF').textContent=r(w.apparent_temperature)+'°';$('#wH').textContent=r(w.relative_humidity_2m)+' %';$('#wV').textContent=r(w.wind_speed_10m)+' km/h'}
+function ventRanges(){const h=O.hr;if(!h||!h.time||!h.pm2_5)return null;
+  const pp={},wh=O.wx&&O.wx.hourly;if(wh&&wh.time)wh.time.forEach((t,i)=>pp[t]=(wh.precipitation_probability||[])[i]);
+  const now=Date.now(),R=[];let c=null;
+  h.time.forEach((t,i)=>{const ts=new Date(t+':00-06:00').getTime();if(ts+3600e3<=now||ts>now+24*3600e3)return;
+    const hh=+t.slice(11,13),pm=h.pm2_5[i],p10=h.pm10?h.pm10[i]:null;
+    const ok=hh>=7&&hh<22&&typeof pm==='number'&&pm<=12&&!(typeof p10==='number'&&p10>45)&&!(pp[t]>=40);
+    if(ok){if(c&&c.e===ts){c.e=ts+3600e3;c.pm=Math.max(c.pm,pm)}else{c={s:ts,e:ts+3600e3,pm};R.push(c)}}else c=null});
+  return R}
+function renderVent(){
+  if(!STANDALONE){$('#vnL').hidden=true;$('#vnF').textContent='Se ve en la app instalada.';return}
+  const R=ventRanges();if(!R){$('#vnL').hidden=true;$('#vnF').textContent=O.busy?'Calculando…':'Sin pronóstico todavía.';return}
+  const hm=t=>new Intl.DateTimeFormat('es-MX',{hour:'numeric',minute:'2-digit',hour12:false,timeZone:'America/Mexico_City'}).format(new Date(t));
+  const day=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City'}).format(new Date(t)),today=day(Date.now());
+  const h=R.slice(0,3).map(r=>{const st=r.s<=Date.now()?'Ahora':(day(r.s)!==today?'Mañana ':'')+hm(r.s);return rowH(`${st} a ${hm(r.e)}`,`PM2.5 ${Math.round(r.pm)}`,{})}).join('');
+  setH($('#vnL'),h);$('#vnL').hidden=!h;
+  $('#vnF').textContent=h?'Ratos con aire limpio afuera, poco polvo y sin lluvia probable, entre 7 de la mañana y 10 de la noche.':'En las próximas 24 horas no hay un buen rato para ventilar. Mejor deja las ventanas cerradas.'}
+const fmtKm=k=>k<1?'menos de 1 km':Math.round(k)+' km';
+function renderFires(){const x=X();let h='',t='';
+  if(!STANDALONE)t='Se ve en la app instalada.';
+  else if(!x||!x.fires||x.fires.nokey){h=rowH('Pedir clave gratis a la NASA','',{tap:1,cls:'btn',act:'frKey'});
+    t='Para avisarte de incendios cerca hace falta una clave gratis de la NASA. Pídela con tu correo en esa página y te llega al momento. Luego en Supabase abre tu proyecto, ve a Edge Functions, Secrets, y agrega uno llamado FIRMS_MAP_KEY con la clave.'}
+  else if(x.fires.bad){h=rowH('Clave de la NASA','No sirve',{});t='Revisa en Supabase el secreto FIRMS_MAP_KEY: debe ser la clave que te llegó por correo, sin espacios.'}
+  else if(!x.loc)t='Agrega tu zona para buscar incendios cerca.';
+  else{const l=(x.fires.list||[]).filter(f=>Date.now()-f[4]<24*3600e3);
+    h=rowH('En 60 km a la redonda',l.length?`${l.length} ${l.length===1?'foco':'focos'}`:'Ninguno',{})+(l.length?rowH('El más cercano',`${fmtKm(l[0][2])} · ${ago(l[0][4]).toLowerCase()}`,{}):'');
+    t='Detectados por satélites de la NASA en las últimas 24 horas. Si hay uno a menos de 15 km te aviso.'+(x.fires.t?` Revisado ${ago(x.fires.t).toLowerCase()}.`:'')}
+  setH($('#frL'),h);$('#frL').hidden=!h;$('#frF').textContent=t}
 function fcast(){
   const svg=$('#fcv'),W=svg.clientWidth||340,H=120,pb=18,pt=6;
   const h=O.hr;if(!h||!h.time){svg.innerHTML='';$('#fTxt').textContent=STANDALONE?'':'Se ve en la app instalada.';return}
@@ -905,10 +1138,10 @@ function fcast(){
   svg.innerHTML=g;
   const hi=pts.reduce((a,b)=>b.pm>a.pm?b:a),lo=pts.reduce((a,b)=>b.pm<a.pm?b:a),hm=t=>new Intl.DateTimeFormat('es-MX',{hour:'numeric',minute:'2-digit',hour12:false,timeZone:'America/Mexico_City'}).format(new Date(t));
   $('#fSel').textContent=`Peor a las ${hm(hi.t)} · ${Math.round(hi.pm)} µg/m³`;
-  $('#fTxt').textContent=`Lo más limpio será a las ${hm(lo.t)}, con ${Math.round(lo.pm)} µg/m³. Es buena hora para ventilar.`;
+  $('#fTxt').textContent=`Lo más limpio será a las ${hm(lo.t)}, con ${Math.round(lo.pm)} µg/m³.`;
 }
 $('#v-afuera').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;
-  if(b.dataset.act==='oGeo')useGeo(true);else if(b.dataset.act==='oZone')locMenu()});
+  if(b.dataset.act==='oGeo')useGeo(true);else if(b.dataset.act==='oZone')locMenu();else if(b.dataset.act==='frKey')window.open('https://firms.modaps.eosdis.nasa.gov/api/map_key/','_blank')});
 async function outOpen(){
   if(!STANDALONE){renderOut();return}
   if(!O.src){if(geoOn()||!localStorage.getItem('avera-geo-no')||await geoGranted())await useGeo(false);else await outFallback()}
@@ -934,7 +1167,7 @@ async function pushOn(){
 async function pushOff(){const ep=localStorage.getItem(EPK);localStorage.removeItem(EPK);render();
   try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe()}catch(e){}
   try{if(ep)await T.push({off:ep});hud('Avisos desactivados')}catch(e){onErr(e,true)}finally{load()}}
-async function copy(t){try{await navigator.clipboard.writeText(t);hud('Enlace copiado')}catch(e){
+async function copy(t,msg){try{await navigator.clipboard.writeText(t);hud(msg||'Enlace copiado')}catch(e){
   $('#sheetG').innerHTML=`<div class="ttl">Copia el enlace</div><div class="fld"><input id="ci" type="text" readonly value="${esc(t)}"></div>`;$('#scrim').classList.add('show');$('#sheet').classList.add('show');setTimeout(()=>{const i=$('#ci');i.focus();i.select()},300)}}
 async function siriNew(){const j=await xdo(x=>{x.siri=true},()=>T.siri({}),'Enlaces listos');if(j&&j.token){localStorage.setItem(SIK,j.token);render()}}
 $('#v-ajustes').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,arg=b.dataset.arg;
@@ -945,6 +1178,9 @@ $('#v-ajustes').addEventListener('click',e=>{const b=e.target.closest('[data-act
   else if(a==='siNew'){if(X()&&X().siri)sheet('Los enlaces anteriores dejan de servir.',[{t:'Crear enlaces nuevos',f:siriNew}]);else siriNew()}
   else if(a==='siOff')sheet('Siri ya no podrá controlar el purificador.',[{t:'Desactivar enlaces',red:1,f:()=>{localStorage.removeItem(SIK);xdo(x=>{x.siri=false},()=>T.siri({off:true}),'Enlaces desactivados')}}]);
   else if(a==='siCopy'){const t=localStorage.getItem(SIK);if(t)copy(`${FN}?s=${encodeURIComponent(t)}&do=${encodeURIComponent(arg)}`)}
+  else if(a==='auCopy')needTok(t=>copy(`${FN}?s=${encodeURIComponent(t)}&do=${encodeURIComponent(arg)}`));
+  else if(a==='wgCopy')needTok(t=>copy(widgetCode(t),'Código copiado'));
+  else if(a==='wgApp')window.open('https://apps.apple.com/app/scriptable/id1405459188','_blank');
 });
 const pushSch=ns=>act('sched','sched',ns,()=>T.sched(ns));
 $('#swSc').onclick=()=>{const s=cur().sched;pushSch({...s,on:!s.on})};
