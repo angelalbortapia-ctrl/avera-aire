@@ -186,6 +186,35 @@ th{color:var(--mut);font-weight:600;font-size:13px;border-top:0}
 }
 @media(max-width:420px){.seg button{font-size:14px}.stat{padding:12px}.stat b{font-size:22px}.filter{grid-template-columns:minmax(0,1fr)}.gauge{margin:0 auto}.brand small{max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack tr:first-child{border-top:0}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:13px}}
+
+/* gx: anillo del ventilador, AQI, gráfica */
+.fanring{position:absolute;left:50%;top:55%;width:86%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(135deg);pointer-events:none;overflow:visible}
+.fanring circle{fill:none;stroke-width:5;stroke-linecap:round}
+.fanring .trk{stroke:rgba(21,23,26,.07)}
+.fanring .arc{stroke:var(--qc);transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1),stroke .6s;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--qc) 50%,transparent))}
+.fanring .tk{fill:#c9cfd6;stroke:none;transition:fill .4s}
+.fanring .tk.on{fill:var(--qc)}
+.fanchip{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.92);border-radius:18px;padding:10px 14px;box-shadow:var(--sh);font-size:13px;color:var(--mut);max-width:44%}
+.fanchip b{display:block;color:var(--ink);font-size:15px;font-weight:600}
+.pmline b .z{color:#c3c9d0}
+.times input::-webkit-calendar-picker-indicator{display:none}
+.advice{background:#fff;border-radius:24px;padding:18px;box-shadow:var(--sh)}
+.advh{display:flex;gap:14px;align-items:center}
+.aqi{flex:none;min-width:64px;height:64px;padding:0 8px;border-radius:20px;display:grid;place-items:center;font-family:Outfit,sans-serif;font-size:28px;font-weight:500;color:#fff;background:var(--ac,#16a36a);transition:background .6s}
+.advh b{display:block;font-size:17px;line-height:1.25}
+.advh small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.advice ul{margin:14px 0 0;padding-left:20px;display:grid;gap:6px;color:#3a3f46;font-size:15px;line-height:1.4}
+.advice .btn[hidden]{display:none}
+.advice .btn{margin-top:14px;background:var(--ink);color:#fff;box-shadow:none}
+.aqiscale{display:flex;height:6px;border-radius:99px;overflow:hidden;margin-top:14px;gap:2px}
+.aqiscale i{flex:1;opacity:.35;transition:opacity .4s}
+.aqiscale i.on{opacity:1}
+#cPm{touch-action:pan-y;cursor:crosshair}
+.fan i.on{background:var(--qc)}
+.times label{min-width:0}
+.times input{width:100%;min-width:0;box-sizing:border-box;padding:0 10px}
+.days{flex-wrap:nowrap;justify-content:space-between;gap:4px}
+.days button{width:auto;height:auto;flex:1 1 0;max-width:44px;aspect-ratio:1}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -213,6 +242,11 @@ th{color:var(--mut);font-weight:600;font-size:13px;border-top:0}
   <div class="hero">
     <div class="stage" id="stage">
       <div class="halo" aria-hidden="true"></div>
+      <svg class="fanring" id="fanRing" viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="trk" cx="100" cy="100" r="92" stroke-dasharray="433.5 578"/>
+        <circle class="arc" id="fanArc" cx="100" cy="100" r="92" stroke-dasharray="433.5 578" stroke-dashoffset="433.5"/>
+        <circle class="tk" r="3.2" cx="100" cy="192"/><circle class="tk" r="3.2" cx="8" cy="100"/><circle class="tk" r="3.2" cx="100" cy="8"/>
+      </svg>
       <svg id="dev" viewBox="0 0 340 380" role="img" aria-label="Purificador de torre encendido">
         <defs>
           <linearGradient id="gf" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f4f6f8"/><stop offset="1" stop-color="#e9edf1"/></linearGradient>
@@ -248,6 +282,7 @@ th{color:var(--mut);font-weight:600;font-size:13px;border-top:0}
         <rect x="124" y="176" width="82" height="152" rx="14" fill="url(#perf)"/>
       </svg>
       <div class="ledchip"><i id="ledDot"></i><span id="ledTxt">Verde · excelente</span></div>
+      <div class="fanchip"><span>Ventilador</span><b id="fanChip">--</b></div>
       <div class="ringbox"><span>Habitación</span><b id="roomTxt">Recámara</b></div>
     </div>
     <div class="read">
@@ -260,6 +295,12 @@ th{color:var(--mut);font-weight:600;font-size:13px;border-top:0}
       <div>
         <div class="scale" aria-hidden="true"><i style="background:#e0362c"></i><i style="background:#e0a100"></i><i style="background:#16a36a"></i><span class="mark" id="qMark" style="left:80%"></span></div>
         <div class="scalelab"><span>Mala</span><span>Buena</span><span>Excelente</span></div>
+      </div>
+      <div class="advice" id="adv">
+        <div class="advh"><span class="aqi" id="aqiN">--</span><div><b id="aqiCat">--</b><small>Índice de calidad del aire (escala EPA)</small></div></div>
+        <div class="aqiscale" aria-hidden="true"><i style="background:#16a36a"></i><i style="background:#e0a100"></i><i style="background:#ef7a1a"></i><i style="background:#e0362c"></i><i style="background:#8e3b96"></i><i style="background:#7e1d2e"></i></div>
+        <ul id="advList"></ul>
+        <button class="btn" type="button" id="advBtn" hidden>--</button>
       </div>
       <div class="panel">
         <div class="ctrlhead">
@@ -757,6 +798,63 @@ $$('#rng button').forEach(b=>b.onclick=()=>{R=+b.dataset.r;$$('#rng button').for
 const VIEWS=['inicio','control','filtro','historial','info','conectar'];
 function show(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';VIEWS.forEach(n=>$('#v-'+n).hidden=n!==v);$$('nav.tabs a').forEach(a=>a.classList.toggle('cur',a.dataset.t===v));drawCharts();window.scrollTo(0,0)}
 addEventListener('hashchange',show);
+
+const AQB=[[9,0,50,'Buena','#16a36a'],[35.4,51,100,'Moderada','#e0a100'],[55.4,101,150,'Dañina para grupos sensibles','#ef7a1a'],[125.4,151,200,'Dañina para la salud','#e0362c'],[225.4,201,300,'Muy dañina','#8e3b96'],[325.4,301,500,'Peligrosa','#7e1d2e']];
+const AQL=[0,9.1,35.5,55.5,125.5,225.5];
+const aqiOf=pm=>{const c=Math.floor(Math.max(0,+pm||0)*10)/10;const k=AQB.findIndex(b=>c<=b[0]);if(k<0)return{v:500,k:5};const b=AQB[k];return{v:Math.round((b[2]-b[1])/(b[0]-AQL[k])*(c-AQL[k])+b[1]),k}};
+const ADV=[
+ {t:['El aire de tu cuarto está limpio.','Auto lo mantiene así gastando poco. De noche usa Sueño.'],m:'auto'},
+ {t:['Bien para casi todos. Las personas muy sensibles podrían notarlo.','Velocidad 2 un rato lo deja en verde.','Si afuera hay tráfico o humo, cierra la ventana.'],m:'2'},
+ {t:['Puede molestar a quien tenga asma, a niños y a adultos mayores.','Sube a velocidad 3 y cierra puertas y ventanas.','Revisa si alguien está cocinando, fumando o prendió velas.'],m:'3'},
+ {t:['Aire cargado para todos.','Velocidad 3 con todo cerrado hasta que vuelva a verde.','Mejor no hagas ejercicio en este cuarto por ahora.'],m:'3'},
+ {t:['Aire muy cargado.','Velocidad 3, todo cerrado, y quédate en el cuarto más limpio de la casa.','Si sigue así más de una hora, revisa que el filtro esté bien puesto.'],m:'3'},
+ {t:['Nivel peligroso.','Velocidad 3 y todo cerrado. Si hay humo o incendio cerca, sigue las indicaciones de Protección Civil.'],m:'3'}];
+const RL=433.5;
+function gxRender(){
+  const sp=speed(),f=!S.on?0:S.mode==='sleep'?.17:Math.min(1,sp/3);
+  $('#fanArc').style.strokeDashoffset=(RL*(1-f)).toFixed(1);
+  $$('#fanRing .tk').forEach((t,k)=>t.classList.toggle('on',S.on&&S.mode!=='sleep'&&sp>=k+1));
+  $('#fanChip').textContent=!S.on?'Apagado':S.mode==='sleep'?'Sueño':sp+' de 3'+(S.mode==='auto'?' · Auto':'');
+  const p=Math.max(0,Math.round(+S.pm||0)),n=String(p).length,z=n<3?'0'.repeat(3-n):'';
+  $('#pmBig').innerHTML=(z?'<span class="z">'+z+'</span>':'')+p;
+  const a=aqiOf(S.pm),b=AQB[a.k],ad=ADV[a.k];
+  $('#adv').style.setProperty('--ac',b[4]);$('#aqiN').textContent=a.v;$('#aqiCat').textContent=b[3];
+  $$('#adv .aqiscale i').forEach((x,k)=>x.classList.toggle('on',k===a.k));
+  $('#advList').innerHTML=ad.t.map(x=>'<li>'+x+'</li>').join('');
+  const m=S.mode,need=!S.on?a.k>0:a.k>=2?m!=='3':a.k===1?!['auto','2','3'].includes(String(m)):!['auto','sleep'].includes(String(m));
+  const bt=$('#advBtn');bt.hidden=!need;bt.dataset.m=ad.m;
+  bt.textContent=(S.on?'Poner en ':'Prender en ')+(ad.m==='auto'?'Auto':'velocidad '+ad.m);
+}
+$('#advBtn').onclick=()=>{const m=$('#advBtn').dataset.m;device.send('mode',m,'Modo: '+MODES[m])};
+{const _r=render;render=function(){_r();try{gxRender()}catch(e){console.error(e)}}}
+{const _d=drawCharts;drawCharts=function(){_d();try{gxChart()}catch(e){console.error(e)}}}
+if(window.ResizeObserver)new ResizeObserver(()=>drawCharts()).observe($('#cPm'));
+function gxChart(){
+  if($('#v-historial').hidden)return;
+  const svg=$('#cPm'),src=L.live?L.hist:S.hist;if(!src.length)return;
+  const Wd=svg.clientWidth||300,H=svg.clientHeight||200,pad={l:30,r:8,t:10,b:22};
+  const pts=src.slice(-R),max=Math.max(50,...pts.map(p=>p.pm))*1.1;
+  const x=k=>pad.l+k*(Wd-pad.l-pad.r)/Math.max(1,pts.length-1),y=v=>pad.t+(1-v/max)*(H-pad.t-pad.b);
+  const ns='http://www.w3.org/2000/svg';
+  if(pts.length>1){const ar=document.createElementNS(ns,'path');
+    ar.setAttribute('d',pts.map((p,k)=>(k?'L':'M')+x(k).toFixed(1)+' '+y(p.pm).toFixed(1)).join('')+`L${x(pts.length-1).toFixed(1)} ${y(0)}L${x(0)} ${y(0)}Z`);
+    ar.setAttribute('fill','#15171a');ar.setAttribute('opacity','.035');svg.insertBefore(ar,svg.querySelector('path'))}
+  const g=document.createElementNS(ns,'g');g.setAttribute('id','cTip');g.style.display='none';
+  g.innerHTML='<line y1="'+pad.t+'" y2="'+(H-pad.b)+'" stroke="#15171a" stroke-width="1" stroke-dasharray="3 3"/><circle r="6" fill="#fff" stroke-width="3"/><g><rect rx="10" height="40" fill="#15171a"/><text fill="#fff" font-size="13" font-weight="600" y="17"></text><text fill="#c9cfd6" font-size="11" y="32"></text></g>';
+  svg.appendChild(g);
+  const show=ev=>{const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*Wd/r.width;
+    const k=Math.max(0,Math.min(pts.length-1,Math.round((px-pad.l)/((Wd-pad.l-pad.r)/Math.max(1,pts.length-1)))));
+    const p=pts[k],X=x(k),Y=y(p.pm),q=qOf(p.pm),dt=new Date(p.t);
+    g.style.display='';const [ln,ci,bx]=g.children;ln.setAttribute('x1',X);ln.setAttribute('x2',X);
+    ci.setAttribute('cx',X);ci.setAttribute('cy',Y);ci.setAttribute('stroke',q[2]);
+    const [rc,t1,t2_]=bx.children;t1.textContent=p.pm+' µg/m³ · '+q[1];
+    t2_.textContent=(R===24?hhmm(dt):dt.toLocaleDateString('es-MX',{weekday:'short',day:'numeric'})+' '+hhmm(dt))+(p.on?'':' · apagado');
+    const w=Math.max(t1.getComputedTextLength(),t2_.getComputedTextLength())+20;
+    const bxX=Math.max(2,Math.min(Wd-w-2,X-w/2)),bxY=Y-52<2?Y+14:Y-52;
+    rc.setAttribute('width',w);bx.setAttribute('transform','translate('+bxX+','+bxY+')');t1.setAttribute('x',10);t2_.setAttribute('x',10)};
+  svg.onpointerdown=svg.onpointermove=show;
+  svg.onpointerleave=()=>{g.style.display='none'};
+}
 render();show();
 setInterval(tick,4000);
 }
