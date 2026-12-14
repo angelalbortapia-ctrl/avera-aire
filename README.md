@@ -13,7 +13,7 @@ App personal para el purificador Avera PHEPA01. Se instala en el iPhone desde Sa
 ## Créditos
 
 - Mapa de funciones Tuya de purificadores (categoría `kj`): confirmado con [tuya-local](https://github.com/make-all/tuya-local) (MIT).
-- Mapa: [Leaflet](https://leafletjs.com/) (BSD-2, en `lib/`), mapa base © OpenStreetMap © CARTO.
+- Mapa: [Leaflet](https://leafletjs.com/) (BSD-2, en `lib/`), mapa base © colaboradores de OpenStreetMap.
 - Aire de afuera: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
 - Índice de calidad del aire: tabla de PM2.5 de la EPA de EE. UU., revisión de 2024 (dominio público).
 

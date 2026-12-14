@@ -1,5 +1,5 @@
 // Avera Aire: guarda la app para que abra rápido y sin internet. Las lecturas siempre van a la red.
-const V = 'avera-v5';
+const V = 'avera-v6';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {

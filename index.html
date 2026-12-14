@@ -131,6 +131,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .map{height:320px;border-radius:12px;overflow:hidden;background:#e9e9ee;position:relative;z-index:0}
 .map .msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--sec);font-size:15px;text-align:center;padding:24px}
 .leaflet-container{font:inherit;background:#e9e9ee}
+.osm{filter:grayscale(.85) brightness(1.06) contrast(.9)}
 .leaflet-control-attribution{font-size:9px!important;background:rgba(255,255,255,.75)!important}
 .leaflet-control-attribution a{color:var(--sec)!important}
 .cl{background:#fff;border-radius:9px;padding:1px 6px;font-size:11px;font-weight:600;letter-spacing:0;box-shadow:0 1px 3px rgba(0,0,0,.18);white-space:nowrap;font-variant-numeric:tabular-nums;transform:translate(-50%,-50%);display:inline-block}
@@ -194,7 +195,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
   <p class="ft" id="fTxt"></p>
   <div class="hd">Contaminantes</div>
   <div class="list" id="oPol"></div>
-  <p class="ft">Datos: modelo CAMS de Copernicus vía Open-Meteo, en cuadros de unos 11 km. Es un pronóstico, no una estación de medición. Mapa © OpenStreetMap © CARTO. Tu ubicación solo se usa en este teléfono.</p>
+  <p class="ft">Datos: modelo CAMS de Copernicus vía Open-Meteo, en cuadros de unos 11 km. Es un pronóstico, no una estación de medición. Mapa © colaboradores de OpenStreetMap. Tu ubicación solo se usa en este teléfono.</p>
 </section>
 
 <section class="view" id="v-historial" hidden>
@@ -677,7 +678,7 @@ async function drawMap(){
   try{await leaflet()}catch(e){$('#omsg').textContent='No pude cargar el mapa.';return}
   if(!lmap){lmap=L.map(box,{zoomControl:false,attributionControl:true,tap:true}).setView([O.lat,O.lon],10);
     lmap.attributionControl.setPrefix(false);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:18,attribution:'© OpenStreetMap © CARTO'}).addTo(lmap);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap',className:'osm'}).addTo(lmap);
     llay=L.layerGroup().addTo(lmap);$('#omsg').hidden=true}
   llay.clearLayers();
   (O.grid||[]).forEach(c=>{if(typeof c.pm!=='number')return;const a=aqi(c.pm);
