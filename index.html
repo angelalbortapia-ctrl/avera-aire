@@ -513,6 +513,164 @@ body.ld #pm[data-sk]{margin:12px auto 10px}
 .io .cig span{display:block;line-height:18px;margin-top:2px}
 #v-filtro .list{border-radius:var(--rc)}
 
+/* v15 · estilo "instrumento": papel cálido, tinta, IBM Plex, un solo color para los controles.
+   El color solo aparece donde dice algo: la calidad del aire. */
+@font-face{font-family:"Plex";src:url(lib/fonts/ibm-plex-sans-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Plex";src:url(lib/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex";src:url(lib/fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Plex";src:url(lib/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"PlexMono";src:url(lib/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PlexMono";src:url(lib/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500 700;font-display:swap}
+:root{
+  --sans:"Plex",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+  --mono:"PlexMono",ui-monospace,"SF Mono",Menlo,monospace;
+  --bg:#f3f2ee;--cell:#fff;--label:#1c1b19;--sec:#6f6c66;--ter:#a8a49d;--sep:#e6e3dd;
+  --fill:#efede8;--fill2:#f4f2ee;--ink:#1c1b19;--tint:#1c1b19;--tintS:#efede8;
+  --green:#1f9d63;--yellow:#e0ad00;--orange:#e5731a;--red:#d63a2f;--purple:#8a4fc4;--maroon:#7a2e3a;--blue:#1c1b19;
+  --rc:16px;--gap:10px;--rnd:var(--sans);
+  --line:1px solid var(--sep)
+}
+*{font-family:var(--sans)!important}
+html,body{background:var(--bg)}
+body{letter-spacing:-.1px;color:var(--label)}
+#sky{display:none}
+svg text{font-variant-numeric:tabular-nums}
+
+/* rótulos tipo instrumento */
+.mh>span,.glance span,.aqv .lab,.nav p,.dl,.tabs a,.wx .wg span,.vs>div>span,.spd .k small,.sclab span{font-family:var(--mono)!important}
+.nav{padding-bottom:6px}
+.nav h1{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.6px}
+.nav p{font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--sec);font-weight:500}
+.nav p i{width:6px;height:6px}
+.ib{background:var(--cell);box-shadow:none;border:var(--line);color:var(--ink)}
+.back{color:var(--ink)!important}
+
+/* tarjetas: borde fino, sin sombra */
+.mod,#devC,.glance,.hero .insight,.list,.seg{box-shadow:none!important}
+.mod,#devC{border:var(--line);border-radius:var(--rc);padding:14px 16px 16px}
+.mh{border-bottom:0;padding-bottom:0;margin-bottom:12px;min-height:20px;gap:6px}
+.mh>.i{display:none}
+.mh>span{font-size:11px;line-height:16px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;color:var(--sec)}
+.mh em{text-transform:none;letter-spacing:0;color:var(--ter)}
+.mh a{font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:2px}
+.mh a::after{content:"›";font-size:17px;line-height:1;color:var(--ter);margin-left:3px}
+.mod>.mh+.list{margin-top:-6px}
+.inf{color:var(--ter)}
+.mf{font-size:13px;line-height:18px;letter-spacing:-.05px;color:var(--sec)}
+.list{background:var(--cell)}
+.row .k,.row b{letter-spacing:-.15px}
+.row .v,.row em{font-variant-numeric:tabular-nums}
+.hs{font-family:var(--mono)!important;font-size:11px;letter-spacing:.7px;color:var(--sec);margin-left:4px}
+#v-ajustes .list,#v-filtro .list{border:var(--line);border-radius:var(--rc)}
+.mod .list{border:0}
+
+/* indicador principal: un dial de 55 marcas, como un medidor */
+.hero{padding-top:0}
+.aqv{padding:4px 0 0}
+.aqv .scale,.aqv .sclab{display:none}
+.dial{position:relative;width:272px;max-width:100%;margin:0 auto}
+.dial svg{display:block;width:100%;height:auto;overflow:visible}
+.dial .tk{stroke:#e2dfd8;stroke-width:3;stroke-linecap:round;transition:stroke .35s ease}
+.dial .tk.mj{stroke-width:3.4}
+.dial #dialK{fill:var(--ink);transition:transform .9s cubic-bezier(.3,.7,.2,1),opacity .3s}
+.dial .dt{font-size:10px;letter-spacing:.6px;fill:var(--ter);text-transform:uppercase}
+.dial .dc{position:absolute;left:0;right:0;top:25%;display:flex;flex-direction:column;align-items:center}
+.aqv .lab{font-size:11px;letter-spacing:.8px;text-transform:uppercase;font-weight:500;color:var(--sec)!important}
+.aqv .r1{display:block;margin:2px 0 0}
+.aqv .big{font-size:88px;line-height:90px;font-weight:300;letter-spacing:-3px;color:var(--ink);margin:0}
+.aqv .u{position:static;display:block;font-family:var(--mono)!important;font-size:12px;color:var(--sec);letter-spacing:.2px;margin-top:-2px}
+.aqv .cat{margin-top:10px;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.1px;color:var(--ink)!important;display:inline-flex;align-items:center;gap:7px}
+.aqv .cat::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ac);flex:none;transition:background .6s}
+.aqv #aqi{font-family:var(--mono)!important;font-size:12px;font-weight:400;color:var(--sec)}
+@media(prefers-reduced-motion:reduce){.dial .tk,.dial #dialK{transition:none}}
+
+.hero .insight{margin-top:14px;background:var(--cell);border:var(--line);border-radius:var(--rc);padding:12px 14px;align-items:center}
+.insight p{font-size:15px;line-height:21px;letter-spacing:-.15px}
+.insight .ii{background:var(--fill)!important;color:var(--ink)!important;width:32px;height:32px}
+.insight .ii.fz{background:color-mix(in srgb,var(--red) 12%,#fff)!important;color:var(--red)!important}
+
+.glance{background:var(--cell);border:var(--line);border-radius:var(--rc);padding:12px 0 13px}
+.glance a+a::before{background:var(--sep);width:1px}
+.glance span{font-size:10.5px;line-height:14px;letter-spacing:.6px;text-transform:uppercase;font-weight:500}
+.glance b{font-size:22px;line-height:28px;font-weight:500;letter-spacing:-.4px;margin-top:4px}
+.glance b em.go{font-size:15px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ter)}
+
+/* purificador */
+#devC .dtop{gap:12px}
+#devC .fan{width:52px;height:52px;background:var(--fill)!important;color:var(--sec)!important}
+#devC.on .fan{background:var(--ink)!important;color:#fff!important}
+#devC .fan svg{width:34px;height:34px}
+#devC .dtop .t b{font-size:19px;font-weight:600;letter-spacing:-.3px}
+#devC .dtop .t span{font-size:14px;letter-spacing:-.1px;color:var(--sec)}
+#devC .pbtn{width:48px;height:48px;background:var(--cell)!important;color:var(--ink)!important;border:1.5px solid var(--ink);box-shadow:none!important}
+#devC .pbtn.on{background:var(--ink)!important;color:#fff!important}
+.modes{background:var(--fill);border-radius:12px;padding:3px;margin-top:16px}
+.mb{height:38px;border-radius:9px;font-size:14px;font-weight:500;color:var(--sec)}
+.mb .i{width:16px;height:16px}
+.mb[aria-checked=true]{background:var(--ink)!important;color:#fff!important;box-shadow:none!important}
+.mb[aria-checked=true] .i{color:#fff!important}
+.spd .k{font-size:14px;font-weight:600}
+.spd .k small{font-size:11px;letter-spacing:.2px}
+.bars{height:40px;border-radius:12px;background:var(--fill);gap:3px;padding:3px}
+.bars button{border-radius:9px!important;background:transparent;font-family:var(--mono)!important;font-size:14px;color:var(--sec)}
+.bars button+button{border-left:0!important}
+.bars button.f{background:var(--ink)!important;color:#fff}
+.bars.soft button.f{background:#cfcbc3!important;color:var(--ink)}
+#devC .tiles{border-top:var(--line);margin:18px -6px 0;padding-top:16px}
+#devC .tile .ic{width:52px;height:52px;background:var(--fill)!important;color:var(--ink)!important}
+#devC .tile.on .ic{background:var(--ink)!important;color:#fff!important}
+#devC .tile b{font-size:12px;font-weight:600}
+#devC .tile span{font-size:11px;font-family:var(--mono)!important;color:var(--sec)!important}
+#devC .tile.on span{color:var(--ink)!important;font-weight:500}
+.sw{background:#dedad3}
+.sw[aria-checked=true]{background:var(--ink)}
+
+/* segmentos */
+.seg{background:var(--fill)!important;border-radius:10px}
+.seg button{font-size:14px;font-weight:500;letter-spacing:-.1px;color:var(--sec)}
+.seg.sm button{font-size:12px}
+.seg .th{background:var(--cell)!important;box-shadow:0 0 0 1px var(--sep)!important;border-radius:8px}
+.seg button[aria-selected=true],.seg button.on,.seg button[aria-checked=true]{color:var(--ink);font-weight:600}
+
+/* números */
+.vs b,.ring .c b,.wx .wt b,.strip .st b,.bigv{font-weight:300!important;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.strip .st b{font-weight:500!important;font-size:20px;letter-spacing:-.4px}
+.strip .st span{font-size:13px}
+.mod .sel{font-size:13px;color:var(--sec)}
+.strip,.mod .mm{border-top:var(--line)}
+.strip .st+.st::before{width:1px}
+.vs>div>span{font-size:11px;letter-spacing:.7px;text-transform:uppercase}
+.wx .wg span{font-size:11px;letter-spacing:.3px}
+
+/* barra de pestañas */
+.tabs{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-top:var(--line)!important}
+.tabs a{font-size:9.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--ter);font-weight:500}
+.tabs a.cur{color:var(--ink)}
+.tabs a .ti{width:23px;height:23px;stroke-width:1.6}
+.tabs a.cur .ti{stroke-width:2}
+.tabs a.cur::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--ink);margin-top:1px}
+
+/* hojas */
+.sheet .ttl.it{font-weight:600}
+.hud{font-family:var(--mono)!important}
+
+/* próximos días (pronóstico de 5 días) */
+.dy{display:grid;grid-template-columns:62px 1fr auto 74px;align-items:center;gap:10px;padding:11px 0;border-top:var(--line);font-variant-numeric:tabular-nums}
+.dy:first-child{border-top:0;padding-top:2px}
+.dy .d{font-size:15px;font-weight:600;letter-spacing:-.2px}
+.dy .q{display:flex;align-items:center;gap:7px;font-size:14px;min-width:0}
+.dy .q i{width:8px;height:8px;border-radius:50%;flex:none}
+.dy .q span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dy .q em{font-style:normal;font-family:var(--mono)!important;font-size:11px;color:var(--sec);white-space:nowrap}
+.dy .q small{display:block;font-family:var(--mono)!important;font-size:10.5px;color:#3d7bbf;letter-spacing:.1px;margin-top:1px}
+.dy .q b{font-weight:400;display:flex;align-items:center;gap:7px;min-width:0}
+.dy .uv{font-family:var(--mono)!important;font-size:11px;color:var(--sec);white-space:nowrap}
+.dy .tp{font-size:15px;text-align:right;white-space:nowrap}
+.dy .tp s{text-decoration:none;color:var(--ter)}
+@media(max-width:380px){.dy{grid-template-columns:54px 1fr auto 66px;gap:8px}.aqv .big{font-size:80px;line-height:84px}.dial{width:252px}}
+#fcv,#dcv,#cv,#whov{overflow:visible}
+.mh+.strip{border-top:0;padding-top:0;margin-top:0}
+
 </style>
 </head>
 <body>
@@ -527,9 +685,10 @@ body.ld #pm[data-sk]{margin:12px auto 10px}
     <button class="ib" id="rfr" aria-label="Actualizar"><svg class="i" aria-hidden="true"><use href="#i-rot"/></svg></button></div>
   <div class="hero" id="hero">
     <div class="aqv">
-      <div class="lab">PM2.5 adentro</div>
+      <div class="dial"><svg id="dialS" viewBox="0 0 272 240" aria-hidden="true"></svg>
+      <div class="dc"><div class="lab">PM2.5 adentro</div>
       <div class="r1"><span class="big" id="pm" data-sk>--</span><span class="u">µg/m³</span></div>
-      <div class="cat"><span id="cat">—</span><span id="aqi"></span></div>
+      <div class="cat"><span id="cat">—</span><span id="aqi"></span></div></div></div>
       <div class="scale" id="gsv"><i id="gK"></i></div>
       <div class="sclab"><span>Buena</span><span>Moderada</span><span>Mala</span><span>Peligrosa</span></div>
     </div>
@@ -592,8 +751,10 @@ body.ld #pm[data-sk]{margin:12px auto 10px}
   <div class="list" id="cdL"></div><p class="ft xh" id="cdF"></p></div>
   <div class="mod" id="wxB" hidden><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-therm"/></svg><span>Clima</span></div>
   <div class="wx"><div class="wt"><b id="wT">--°</b><span id="wD">—</span></div>
-    <div class="wg"><div><span>Sensación</span><b id="wF">—</b></div><div><span>Humedad</span><b id="wH">—</b></div><div><span>Viento</span><b id="wV">—</b></div></div></div></div>
+    <div class="wg"><div><span>Sensación</span><b id="wF">—</b></div><div><span>Humedad</span><b id="wH">—</b></div><div><span>Viento</span><b id="wV">—</b></div><div><span>Índice UV</span><b id="wU">—</b></div><div><span>Sol</span><b id="wS">—</b></div></div></div></div>
   <div class="mod chart"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg><span>Próximas 24 horas</span></div><div class="sel" id="fSel">PM2.5 por hora</div><svg id="fcv"></svg><p class="mf" id="fTxt"></p></div>
+  <div class="mod" id="dyB" hidden><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg><span>Próximos días</span><button class="inf" data-info="#dyF" aria-label="Más información"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></button></div>
+  <div id="dyL"></div><p class="ft xh" id="dyF">Para cada día: la calidad del aire en su peor hora según el pronóstico de PM2.5 (el número es el valor más alto), el índice UV más alto, la probabilidad de lluvia cuando pasa de 30 % y la temperatura máxima y mínima. Fuente: Open-Meteo con el modelo CAMS de Copernicus. Es un pronóstico, no una medición.</p></div>
   <div class="mod"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-wind"/></svg><span>Para ventilar</span></div>
   <div class="list" id="vnL"></div><p class="mf" id="vnF"></p></div>
   <div class="mod mapm"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>Mapa</span></div>
@@ -884,7 +1045,7 @@ Script.complete();
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const PROJ='amloxigjxnyhikfyoqae',SRV='Supabase',FN='https://amloxigjxnyhikfyoqae.supabase.co/functions/v1/avera-bridge',KK='avera-app-key',PK='avera-aire-v2';
 const STANDALONE=typeof window.claude==='undefined';
-const VER=14;
+const VER=15;
 const t2=n=>String(n).padStart(2,'0'),hhmm=d=>t2(d.getHours())+':'+t2(d.getMinutes());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -1101,7 +1262,18 @@ function arcP(cx,cy,r,a0,a1){const p=a=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.
 function gauge(a){
   const f=a?Math.max(.01,Math.min(.99,(a.k+Math.min(1,(a.v-AQ[a.k][1])/(AQ[a.k][2]-AQ[a.k][1])))/6)):0,k=$('#gK');
   k.style.left=(f*100).toFixed(1)+'%';k.style.opacity=a?1:0;k.style.setProperty('--kc',a?AQX[a.k]:'#c7c7cc');
+  dial(a?f:0,!!a);
 }
+const DN=55,DC=[136,132],DR=118;
+function dial(f,on){const s=$('#dialS');if(!s)return;
+  const P=(a,r)=>[DC[0]+r*Math.cos(a*Math.PI/180),DC[1]+r*Math.sin(a*Math.PI/180)];
+  if(!s.dataset.b){let h='';for(let i=0;i<DN;i++){const a=135+270*i/(DN-1),mj=i%9===0,[x1,y1]=P(a,mj?101:106),[x2,y2]=P(a,DR);
+      h+=`<line class="tk${mj?' mj':''}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`}
+    const [ax,ay]=P(135,DR),[bx,by]=P(45,DR);
+    h+=`<text class="dt" x="${(ax+6).toFixed(0)}" y="${(ay+18).toFixed(0)}" text-anchor="middle">Buena</text><text class="dt" x="${(bx-6).toFixed(0)}" y="${(by+18).toFixed(0)}" text-anchor="middle">Peligrosa</text>`;
+    h+=`<circle id="dialK" cx="${DC[0]}" cy="${DC[1]}" r="4.5"/>`;s.innerHTML=h;s.dataset.b=1}
+  s.querySelectorAll('.tk').forEach((l,i)=>{const t=i/(DN-1);l.style.transitionDelay=(i*7)+'ms';l.style.stroke=on&&t<=f+.004?AQX[Math.min(5,Math.floor(t*6-1e-9))]:''});
+  const k=s.querySelector('#dialK'),[kx,ky]=P(135+270*f,DR+11);k.style.transform=`translate(${(kx-DC[0]).toFixed(1)}px,${(ky-DC[1]).toFixed(1)}px)`;k.style.opacity=on?1:0}
 let fanA=null;
 function fanRate(r){const el=$('#fanR');if(!el.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(!fanA){el.style.transformOrigin='50% 50%';fanA=el.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:1000,iterations:Infinity});fanA.pause()}
@@ -1419,7 +1591,7 @@ function locMenu(){const x=X();if(!XS()){hud('Desde la app instalada');return}if
 $('#locRow').onclick=locMenu;
 /* ---- aire de afuera: mapa, pronóstico y contaminantes (todo desde el teléfono) ---- */
 const OM='https://air-quality-api.open-meteo.com/v1/air-quality',GEO='https://geocoding-api.open-meteo.com/v1/search';
-const AQX=['#34c759','#ffcc00','#ff9500','#ff3b30','#af52de','#8e3b46'];
+const AQX=['#1f9d63','#e0ad00','#e5731a','#d63a2f','#8a4fc4','#7a2e3a'];
 const O={src:null,name:'',lat:0,lon:0,acc:0,cur:null,hr:null,grid:null,t:0,busy:false,err:''};
 let geoErr='',lmap=null,llay=null,lfP=null,zoneLL=null;
 function leaflet(){if(window.L)return Promise.resolve();if(lfP)return lfP;
@@ -1449,8 +1621,8 @@ async function outLoad(force){
   O.busy=true;O.err='';renderOut();
   try{
     const la=O.lat.toFixed(3),lo=O.lon.toFixed(3);
-    const pt=fetch(`${OM}?latitude=${la}&longitude=${lo}&current=pm2_5,pm10,us_aqi,ozone,nitrogen_dioxide,carbon_monoxide,sulphur_dioxide,uv_index&hourly=pm2_5,pm10&past_days=7&forecast_days=2&timezone=America%2FMexico_City`).then(r=>r.json());
-    const wx=fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&hourly=precipitation_probability&forecast_days=2&timezone=America%2FMexico_City`).then(r=>r.json()).catch(()=>null);
+    const pt=fetch(`${OM}?latitude=${la}&longitude=${lo}&current=pm2_5,pm10,us_aqi,ozone,nitrogen_dioxide,carbon_monoxide,sulphur_dioxide,uv_index&hourly=pm2_5,pm10,uv_index&past_days=7&forecast_days=5&timezone=America%2FMexico_City`).then(r=>r.json());
+    const wx=fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&hourly=precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunrise,sunset&forecast_days=5&timezone=America%2FMexico_City`).then(r=>r.json()).catch(()=>null);
     // cuadrícula de 0.1° alrededor (5 x 5)
     const c0=Math.round(O.lat*10)/10,c1=Math.round(O.lon*10)/10,las=[],los=[];
     for(let i=-2;i<=2;i++)for(let k=-2;k<=2;k++){las.push((c0+i/10).toFixed(2));los.push((c1+k/10).toFixed(2))}
@@ -1515,13 +1687,29 @@ function renderOut(){
   $('#oAqi').textContent=a?`Índice de calidad del aire afuera: ${a.v} (escala EPA).`:'';
   // contaminantes
   const c=O.cur||{},f=v=>typeof v==='number'?(Math.round(v*10)/10).toLocaleString('es-MX'):'—';
-  setH($('#oPol'),[['PM2.5',f(c.pm2_5),'µg/m³'],['PM10',f(c.pm10),'µg/m³'],['Ozono (O₃)',f(c.ozone),'µg/m³'],['Dióxido de nitrógeno (NO₂)',f(c.nitrogen_dioxide),'µg/m³'],['Monóxido de carbono (CO)',f(c.carbon_monoxide),'µg/m³'],['Dióxido de azufre (SO₂)',f(c.sulphur_dioxide),'µg/m³'],['Índice UV',f(c.uv_index),'']].map(r=>rowH(r[0],esc(r[1]+(r[1]!=='—'&&r[2]?' '+r[2]:'')),{})).join(''));
+  setH($('#oPol'),[['PM2.5',f(c.pm2_5),'µg/m³'],['PM10',f(c.pm10),'µg/m³'],['Ozono (O₃)',f(c.ozone),'µg/m³'],['Dióxido de nitrógeno (NO₂)',f(c.nitrogen_dioxide),'µg/m³'],['Monóxido de carbono (CO)',f(c.carbon_monoxide),'µg/m³'],['Dióxido de azufre (SO₂)',f(c.sulphur_dioxide),'µg/m³']].map(r=>rowH(r[0],esc(r[1]+(r[1]!=='—'&&r[2]?' '+r[2]:'')),{})).join(''));
   renderWx();renderVent();renderFires();fcast();drawMap();
 }
 const WXC=c=>c===0?'Despejado':c<=2?'Medio nublado':c===3?'Nublado':c<=48?'Neblina':c<=57?'Llovizna':c<=67?'Lluvia':c<=77?'Nieve':c<=82?'Chubascos':c<=86?'Nieve':'Tormenta';
 function renderWx(){const w=O.wx&&O.wx.current;$('#wxB').hidden=!w;if(!w)return;const r=v=>Math.round(v);
   $('#wT').textContent=r(w.temperature_2m)+'°';$('#wD').textContent=WXC(w.weather_code);
-  $('#wF').textContent=r(w.apparent_temperature)+'°';$('#wH').textContent=r(w.relative_humidity_2m)+' %';$('#wV').textContent=r(w.wind_speed_10m)+' km/h'}
+  $('#wF').textContent=r(w.apparent_temperature)+'°';$('#wH').textContent=r(w.relative_humidity_2m)+' %';$('#wV').textContent=r(w.wind_speed_10m)+' km/h';
+  const uv=O.cur&&typeof O.cur.uv_index==='number'?O.cur.uv_index:null;$('#wU').textContent=uv==null?'—':`${Math.round(uv)} · ${uvL(uv)}`;
+  const dd=O.wx.daily,hm=s=>s?s.slice(11,16):'';$('#wS').textContent=dd&&dd.sunrise?`${hm(dd.sunrise[0])} a ${hm(dd.sunset[0])}`:'—';renderNext()}
+const DQ=['Buena','Moderada','Sensibles','Mala','Muy mala','Peligrosa'];
+const uvL=u=>u<3?'bajo':u<6?'medio':u<8?'alto':u<11?'muy alto':'extremo';
+function renderNext(){const b=$('#dyB');if(!b)return;const h=O.hr,dd=O.wx&&O.wx.daily;
+  if(!STANDALONE||!h||!h.time||!h.pm2_5){b.hidden=true;return}
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City'}).format(new Date()),D={};
+  h.time.forEach((t,i)=>{const d=t.slice(0,10);if(d<today)return;const pm=h.pm2_5[i],uv=h.uv_index?h.uv_index[i]:null;
+    const o=D[d]||(D[d]={n:0,pm:-1,uv:-1});if(typeof pm==='number'){o.n++;o.pm=Math.max(o.pm,pm)}if(typeof uv==='number')o.uv=Math.max(o.uv,uv)});
+  const ks=Object.keys(D).sort().filter(d=>D[d].n>=(d===today?1:18)).slice(0,5);if(!ks.length){b.hidden=true;return}
+  const wd=d=>{if(d===today)return'Hoy';const t=new Date(d+'T12:00:00-06:00'),s=new Intl.DateTimeFormat('es-MX',{weekday:'short',timeZone:'America/Mexico_City'}).format(t).replace('.','');return s.charAt(0).toUpperCase()+s.slice(1)+' '+(+d.slice(8))};
+  const di=dd&&dd.time?d=>dd.time.indexOf(d):()=>-1;
+  setH($('#dyL'),ks.map(d=>{const o=D[d],a=aqi(o.pm),j=di(d),tx=j>=0?`${Math.round(dd.temperature_2m_max[j])}° <s>${Math.round(dd.temperature_2m_min[j])}°</s>`:'';
+    const uv=j>=0&&typeof dd.uv_index_max[j]==='number'?dd.uv_index_max[j]:o.uv,rn=j>=0?dd.precipitation_probability_max[j]:null;
+    return`<div class="dy"><span class="d">${wd(d)}</span><span class="q"><span><b><i style="background:${AQX[a.k]}"></i>${DQ[a.k]}<em>${Math.round(o.pm)}</em></b>${rn>=30?`<small>Lluvia ${rn} %</small>`:''}</span></span><span class="uv">${uv>=0?'UV '+Math.round(uv):''}</span><span class="tp">${tx}</span></div>`}).join(''));
+  b.hidden=false}
 function ventRanges(){const h=O.hr;if(!h||!h.time||!h.pm2_5)return null;
   const pp={},wh=O.wx&&O.wx.hourly;if(wh&&wh.time)wh.time.forEach((t,i)=>pp[t]=(wh.precipitation_probability||[])[i]);
   const now=Date.now(),R=[];let c=null;
