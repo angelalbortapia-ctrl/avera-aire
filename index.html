@@ -649,6 +649,10 @@ body.vw-historial #sky,body.vw-filtro #sky,body.vw-ajustes #sky{opacity:.75!impo
 #hp button{font-size:13px}
 #pkS{margin-top:2px!important;padding-top:0!important;border-top:0!important}
 .mod>#pkX{margin-top:14px!important;border-top:.5px solid var(--sep)}
+
+/* v18 · temperatura en Inicio */
+.glance b small.opm{display:flex;align-items:center;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:15px;line-height:20px;font-weight:500;color:var(--sec);margin-left:8px}
+.glance b small.opm i{width:8px;height:8px;margin-right:4px}
 </style>
 </head>
 <body>
@@ -847,6 +851,7 @@ body.vw-historial #sky,body.vw-filtro #sky,body.vw-ajustes #sky{opacity:.75!impo
   <p class="ft" id="wgF"></p>
   <div class="hs">General</div>
   <div class="list">
+    <div class="row two"><span class="k">Usar mi ubicación<span class="sub" id="geoS">Para el clima, solo con la app abierta</span></span><button class="sw" role="switch" id="swGeo" aria-checked="false" aria-label="Usar mi ubicación"></button></div>
     <button class="row tap" id="locRow"><span class="k">Zona</span><span class="v" id="locV">—</span><svg class="chev" viewBox="0 0 8 13"><path d="M1 1l5.5 5.5L1 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <label class="row"><span class="k">Habitación</span><input type="text" id="roomIn" maxlength="24" autocomplete="off"></label>
     <label class="row"><span class="k">Tarifa por kWh</span><input type="number" id="kwhIn" inputmode="decimal" step="0.01" min="0"></label>
@@ -1031,7 +1036,7 @@ Script.complete();
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const PROJ='amloxigjxnyhikfyoqae',SRV='Supabase',FN='https://amloxigjxnyhikfyoqae.supabase.co/functions/v1/avera-bridge',KK='avera-app-key',PK='avera-aire-v2';
 const STANDALONE=typeof window.claude==='undefined';
-const VER=17;
+const VER=18;
 const t2=n=>String(n).padStart(2,'0'),hhmm=d=>t2(d.getHours())+':'+t2(d.getMinutes());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -1170,7 +1175,8 @@ function render(){
   $('#cat').textContent=a?a.n:'Sin lectura';$('#aqi').textContent=a?` · ICA ${a.v}`:'';
   gauge(a);
   const o=outNow(),oa=o!=null?aqi(o):null;
-  $('#sOut').innerHTML=oa?`<i style="background:${AQX[oa.k]}"></i>${Math.round(o)}`:'<em class="go">Ver</em>';
+  {const wc=typeof O!=='undefined'&&O.wx&&O.wx.current&&typeof O.wx.current.temperature_2m==='number'?O.wx.current:null;
+   $('#sOut').innerHTML=wc?`${Math.round(wc.temperature_2m)}°${oa?`<small class="opm"><i style="background:${AQX[oa.k]}"></i>${Math.round(o)}</small>`:''}`:oa?`<i style="background:${AQX[oa.k]}"></i>${Math.round(o)}`:'<em class="go">Ver</em>';}
   $('#sOutL').textContent='Afuera';
   const dg=dayGood();$('#sDay').textContent=dg==null?'—':fmtHs(dg);
   const life=Math.max(0,100-s.wear/1500*100);$('#sFl').textContent=Math.round(life)+'%';$('#sFl').style.color=life<10?'var(--red)':life<25?'var(--orange)':'';
@@ -1340,6 +1346,7 @@ function renderX(s){
   const x=X(),xs=XS();
   renderAuto();renderCdmx();
   $('#locV').textContent=x&&x.loc?x.loc:'Agregar';
+  {const g=typeof O!=='undefined'&&(O.src==='gps'||geoOn());$('#swGeo').setAttribute('aria-checked',!!g);$('#geoS').textContent=g?'Activada · solo con la app abierta':'Apagada · el clima sale de '+(x&&x.loc?x.loc:'Ciudad de México')}
   // modo inteligente
   const sm=(x&&x.smart)||{on:false,n1:'23:00',n2:'07:00'};
   $('#swSm2').setAttribute('aria-checked',!!sm.on);
@@ -1565,6 +1572,7 @@ function askLoc(){formSheet({title:'Tu zona',text:'Solo la colonia o la alcaldí
 function locMenu(){const x=X();if(!XS()){hud('Desde la app instalada');return}if(!x.loc){askLoc();return}
   sheet(x.loc,[{t:'Cambiar zona',f:askLoc},{t:'Quitar zona',red:1,f:()=>xdo(x=>{x.loc=null;x.out=null},()=>T.loc({clear:true}),'Zona quitada')}])}
 $('#locRow').onclick=locMenu;
+$('#swGeo').onclick=()=>{if(!STANDALONE)return hud('Desde la app instalada');if(O.src==='gps'||geoOn())geoOff();else useGeo(true)};
 /* ---- aire de afuera: mapa, pronóstico y contaminantes (todo desde el teléfono) ---- */
 const OM='https://air-quality-api.open-meteo.com/v1/air-quality',GEO='https://geocoding-api.open-meteo.com/v1/search';
 const AQX=['#34c759','#ffcc00','#ff9500','#ff3b30','#af52de','#8e3b46'];
@@ -1574,6 +1582,8 @@ function leaflet(){if(window.L)return Promise.resolve();if(lfP)return lfP;
   lfP=new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='lib/leaflet.css';document.head.appendChild(c);
     const j=document.createElement('script');j.src='lib/leaflet.js';j.onload=ok;j.onerror=()=>{lfP=null;no(new Error('mapa'))};document.head.appendChild(j)});return lfP}
 const geoOn=()=>localStorage.getItem('avera-geo')==='1';
+async function geoOK(){try{if(!navigator.permissions)return true;return(await navigator.permissions.query({name:'geolocation'})).state!=='denied'}catch(e){return true}}
+async function geoOff(){localStorage.removeItem('avera-geo');geoErr='';O.src=null;O.acc=0;O.t=0;await outFallback();render();hud('Ubicación apagada')}
 async function geoGranted(){try{if(!navigator.permissions)return false;return(await navigator.permissions.query({name:'geolocation'})).state==='granted'}catch(e){return false}}
 function getPos(){return new Promise((ok,no)=>{if(!navigator.geolocation)return no({code:9});navigator.geolocation.getCurrentPosition(p=>ok(p.coords),no,{enableHighAccuracy:false,timeout:12000,maximumAge:600000})})}
 async function useGeo(ask){
@@ -1596,7 +1606,7 @@ async function outLoad(force){
   if(!STANDALONE||!O.src)return;if(!force&&O.cur&&Date.now()-O.t<15*60e3){renderOut();return}
   O.busy=true;O.err='';renderOut();
   try{
-    const la=O.lat.toFixed(3),lo=O.lon.toFixed(3);
+    const la=O.lat.toFixed(2),lo=O.lon.toFixed(2);
     const pt=fetch(`${OM}?latitude=${la}&longitude=${lo}&current=pm2_5,pm10,us_aqi,ozone,nitrogen_dioxide,carbon_monoxide,sulphur_dioxide,uv_index&hourly=pm2_5,pm10,uv_index&past_days=7&forecast_days=5&timezone=America%2FMexico_City`).then(r=>r.json());
     const wx=fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&hourly=precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunrise,sunset&forecast_days=5&timezone=America%2FMexico_City`).then(r=>r.json()).catch(()=>null);
     // cuadrícula de 0.1° alrededor (5 x 5)
@@ -1649,10 +1659,8 @@ function renderOut(){
   $('#oSrc').textContent=!STANDALONE?'':O.src==='gps'?'Tu ubicación'+(O.acc?` · ±${O.acc<1000?Math.round(O.acc)+' m':(O.acc/1000).toFixed(1)+' km'}`:''):O.src==='zona'?O.name+' · tu zona':O.src==='cdmx'?'Ciudad de México':'—';
   let gl='',gf='';
   if(STANDALONE){
-    if(O.src==='gps')gl=rowH('Ubicación','Activada',{})+rowH('Zona para avisos',esc(x&&x.loc||'Agregar'),{tap:1,act:'oZone'});
-    else{gl=rowH('Usar mi ubicación','',{tap:1,cls:'btn',act:'oGeo'})+rowH('Zona para avisos',esc(x&&x.loc||'Agregar'),{tap:1,act:'oZone'});
-      gf=geoErr==='denied'?'Safari no tiene permiso. Actívalo en Configuración, Privacidad y seguridad, Localización, Sitios web de Safari.':geoErr==='fail'?'No se pudo obtener tu ubicación. Intenta de nuevo con buena señal.':'El teléfono pide permiso una vez para centrar el mapa donde estás.'}
-    if(!gf)gf='Los avisos usan tu zona porque el servidor no guarda tu ubicación.';
+    gl=rowH('Usar mi ubicación','',{sw:O.src==='gps'||geoOn(),swact:'oGeoSw',sub:O.src==='gps'?'Activada · solo con la app abierta':'Apagada · se usa '+(x&&x.loc?x.loc:'Ciudad de México')})+rowH('Zona para avisos',esc(x&&x.loc||'Agregar'),{tap:1,act:'oZone'});
+    gf=geoErr==='denied'?'El iPhone no dio permiso. Actívalo en Configuración, Privacidad y seguridad, Localización, Sitios web de Safari, y elige Al usar la app.':geoErr==='fail'?'No se pudo obtener tu ubicación. Intenta de nuevo con buena señal.':O.src==='gps'?'La ubicación se lee solo mientras la app está abierta y no se guarda en el servidor. Al clima se manda redondeada a 1 km.':'Al activarla, el iPhone te pide permiso. Sin ella, el clima y el aire salen de tu zona.';
   }
   setH($('#oGeoL'),gl);$('#oGeoL').hidden=!gl;$('#oGeoF').textContent=gf;
   // datos
@@ -1729,15 +1737,15 @@ function fcast(){
   $('#fTxt').textContent=`Lo más limpio será a las ${hm(lo.t)}, con ${Math.round(lo.pm)} µg/m³.`;
 }
 $('#v-afuera').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;
-  if(b.dataset.act==='oGeo')useGeo(true);else if(b.dataset.act==='oZone')locMenu();else if(b.dataset.act==='frKey')window.open('https://firms.modaps.eosdis.nasa.gov/api/map_key/','_blank')});
+  if(b.dataset.act==='oGeo'||(b.dataset.act==='oGeoSw'&&!(O.src==='gps'||geoOn())))useGeo(true);else if(b.dataset.act==='oGeoSw')geoOff();else if(b.dataset.act==='oZone')locMenu();else if(b.dataset.act==='frKey')window.open('https://firms.modaps.eosdis.nasa.gov/api/map_key/','_blank')});
 async function outOpen(){
   if(!STANDALONE){renderOut();return}
-  if(!O.src){if(geoOn()||!localStorage.getItem('avera-geo-no')||await geoGranted())await useGeo(false);else await outFallback()}
+  if(!O.src){if(geoOn()&&await geoOK())await useGeo(false);else await outFallback()}
   else outLoad(false);
   renderOut();
 }
-// al abrir la app, si ya dio permiso, lee el aire de su ubicación para Inicio
-(async()=>{if(STANDALONE&&geoOn()&&await geoGranted())useGeo(false)})();
+// al abrir la app: clima y aire de afuera; la ubicación solo si él la activó
+async function wxStart(){if(!STANDALONE)return;try{if(geoOn()&&await geoOK())await useGeo(false);else if(!O.src||O.src!=='gps')await outFallback();else await outLoad(false)}catch(e){}}
 const u8=b=>{const s=atob(b.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((b.length+3)%4));return Uint8Array.from(s,c=>c.charCodeAt(0))};
 async function pushOn(){
   let perm;try{perm=await Notification.requestPermission()}catch(e){perm='default'}
@@ -1920,6 +1928,7 @@ document.addEventListener('visibilitychange',async()=>{
   if(document.visibilityState==='hidden'){hidAt=Date.now();return}
   if(Date.now()-hidAt>20000&&await verCheck())return;
   load();refresh();
+  if(STANDALONE&&localStorage.getItem(KK)&&(!O.src||Date.now()-O.t>15*60e3)){if(geoOn()&&await geoOK())useGeo(false);else if(!O.src)outFallback();else outLoad(true)}
 });
 addEventListener('pageshow',e=>{if(e.persisted)verCheck()});
 setInterval(()=>{if(document.visibilityState==='visible')verCheck()},15*60000);
@@ -1950,7 +1959,7 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#pw
     else{P.style.opacity=0;P.style.transform='translateY(-60px)';P.classList.remove('go')}on=false});
 })();
 /* afuera en Historial, sin pedir permiso de ubicación */
-async function histOut(){if(!STANDALONE)return;try{if(!O.src){if(geoOn()&&await geoGranted())await useGeo(false);else await outFallback()}else if(!O.hr||!O.hr.time||Date.now()-O.t>30*60e3)await outLoad(false)}catch(e){}render()}
+async function histOut(){if(!STANDALONE)return;try{if(!O.src){if(geoOn()&&await geoOK())await useGeo(false);else await outFallback()}else if(!O.hr||!O.hr.time||Date.now()-O.t>30*60e3)await outLoad(false)}catch(e){}render()}
 function outHist(){const h=O.hr;if(!h||!h.time||!h.pm2_5)return[];const n=Date.now();
   return h.time.map((t,i)=>({t:new Date(t+':00-06:00').getTime(),pm:h.pm2_5[i]})).filter(p=>typeof p.pm==='number'&&p.t<=n)}
 function ioChart(){
@@ -2015,7 +2024,7 @@ setInterval(()=>{if(document.visibilityState==='visible')load()},60000);
       let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rl&&navigator.serviceWorker.controller){rl=true;verCheck()}});
     }
     verCheck();
-    if(localStorage.getItem(KK)){await load();refresh()}else askKey();
+    if(localStorage.getItem(KK)){await load();refresh();wxStart()}else askKey();
     return;
   }
   try{mcp=await claude.use('mcp')}catch(e){mcp=null}
