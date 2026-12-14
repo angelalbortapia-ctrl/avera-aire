@@ -630,6 +630,25 @@ body.vw-historial #sky,body.vw-filtro #sky,body.vw-ajustes #sky{opacity:.75!impo
 .bars button.f::after,.bars button[aria-checked=true]::after{color:#fff!important}
 .bars button[aria-checked=true]{background:#007aff!important}
 
+/* v17 · actividad */
+.acD{font-size:13px;font-weight:600;color:var(--sec);margin:16px 0 2px;letter-spacing:-.08px}
+.acD:first-child{margin-top:2px}
+.acR{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:.5px solid var(--sep)}
+.acR:last-child{border-bottom:0}
+.acI{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(0,122,255,.12);color:#007aff}
+.acI .i{width:17px;height:17px}
+.acR.dev .acI{background:rgba(118,118,128,.16);color:#3c3c43}
+.acR.pk .acI{background:rgba(255,149,0,.15);color:#c96a00}
+.acR.bad .acI{background:rgba(255,59,48,.12);color:#d70015}
+.acT{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.acT b{font-size:15px;font-weight:500;line-height:20px;color:#000}
+.acT span{font-size:13px;line-height:17px;color:var(--sec)}
+.acR.bad .acT span{color:#d70015}
+.acR time{flex:none;font-size:13px;color:var(--sec);font-variant-numeric:tabular-nums;align-self:flex-start;padding-top:2px}
+.acE{padding:18px 0 8px;font-size:15px;color:var(--sec);text-align:center}
+#hp button{font-size:13px}
+#pkS{margin-top:2px!important;padding-top:0!important;border-top:0!important}
+.mod>#pkX{margin-top:14px!important;border-top:.5px solid var(--sep)}
 </style>
 </head>
 <body>
@@ -728,7 +747,7 @@ body.vw-historial #sky,body.vw-filtro #sky,body.vw-ajustes #sky{opacity:.75!impo
 
 <section class="view" id="v-historial" hidden>
   <div class="nav"><div><h1>Historial</h1></div></div>
-  <div class="seg" id="hp" role="radiogroup" aria-label="Sección"><span class="th"></span><button role="radio" data-p="aire" aria-checked="true">Aire</button><button role="radio" data-p="salud">Salud</button><button role="radio" data-p="mes">Mes</button></div>
+  <div class="seg" id="hp" role="radiogroup" aria-label="Sección"><span class="th"></span><button role="radio" data-p="aire" aria-checked="true">Aire</button><button role="radio" data-p="salud">Salud</button><button role="radio" data-p="mes">Mes</button><button role="radio" data-p="act">Actividad</button></div>
   <div class="pane" data-p="aire">
   <div class="mod chart"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg><span>PM2.5 adentro</span><div class="seg sm" id="rng" role="radiogroup" aria-label="Periodo"><span class="th"></span><button role="radio" data-r="24" aria-checked="true">24 h</button><button role="radio" data-r="168">7 días</button></div></div>
     <div class="sel" id="cSel">Promedio</div>
@@ -737,6 +756,8 @@ body.vw-historial #sky,body.vw-filtro #sky,body.vw-ajustes #sky{opacity:.75!impo
     <div class="strip" id="sum"></div>
   </div>
   <div class="mod"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-bars"/></svg><span>Tiempo por nivel</span></div><div class="stack" id="lvS"></div><div class="lgd" id="lv"></div></div>
+  <div class="mod"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-wind"/></svg><span>Picos y limpieza</span><button class="inf" data-info="#pkF" aria-label="Más información"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></button></div><div class="strip" id="pkS"></div><div class="list" id="pkX"></div>
+  <p class="ft xh" id="pkF">Un pico es cuando el PM2.5 sube al menos 6 µg/m³ sobre lo normal de tu cuarto con el purificador prendido, por ejemplo al cocinar o abrir la ventana. Limpieza: minutos desde lo más alto hasta volver a lo normal. Renovación: cuántas veces por hora se limpia el aire del cuarto, calculado con la caída del PM2.5 (el mismo método de las pruebas de CADR). La EPA recomienda 5 o más.</p></div>
   <div class="mod hm"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg><span>Hora por hora</span><button class="inf" data-info="#hmF" aria-label="Más información"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></button></div><div class="sel" id="hmS">Toca un cuadro para ver la hora</div><svg id="hmv"></svg>
   <p class="ft xh" id="hmF">Cada fila es un día y cada cuadro una hora del aire adentro. Sirve para ver a qué horas se ensucia tu casa.</p></div>
   <div class="mod chart io" id="ioC"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-house"/></svg><span>Adentro y afuera</span><button class="inf" data-info="#ioF" aria-label="Más información"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></button></div>
@@ -766,6 +787,10 @@ body.vw-historial #sky,body.vw-filtro #sky,body.vw-ajustes #sky{opacity:.75!impo
   <div class="mod"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg><span>Luz</span><button class="inf" data-info="#lzF" aria-label="Más información"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></button></div><div class="list" id="lzL"></div>
   <div class="list"><label class="row"><span class="k">Tarifa por kWh</span><input type="number" id="kwh2" inputmode="decimal" step="0.01" min="0"></label></div>
   <p class="ft xh" id="lzF">Lo de cada velocidad es el precio si se queda prendido todo el mes. Los watts son estimados: Avera no publica el consumo del PHEPA01 por velocidad. Pon la tarifa por kWh de tu recibo de CFE.</p></div>
+  </div>
+  <div class="pane" data-p="act" hidden>
+  <div class="mod"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span>Últimos 3 días</span><button class="inf" data-info="#acF" aria-label="Más información"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></button></div><div id="acL"></div>
+  <p class="ft xh" id="acF">Las órdenes de la app, Siri, Rutina, Programación y Turbo salen con su hora exacta. Lo que se cambia con los botones del aparato o en Smart Life se detecta con las lecturas, por eso a veces sale un rango de horas.</p></div>
   </div>
 </section>
 
@@ -826,6 +851,9 @@ body.vw-historial #sky,body.vw-filtro #sky,body.vw-ajustes #sky{opacity:.75!impo
     <label class="row"><span class="k">Habitación</span><input type="text" id="roomIn" maxlength="24" autocomplete="off"></label>
     <label class="row"><span class="k">Tarifa por kWh</span><input type="number" id="kwhIn" inputmode="decimal" step="0.01" min="0"></label>
   </div>
+  <div class="hs">Tus datos</div>
+  <div class="list" id="dtL"></div>
+  <p class="ft">Se abre el menú de compartir para guardarlo en Archivos o abrirlo en Numbers o Excel.</p>
   <div class="hs">Conexión</div>
   <div class="list">
     <div class="row"><span class="k">Estado</span><span class="v" id="cSt">—</span></div>
@@ -1003,7 +1031,7 @@ Script.complete();
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const PROJ='amloxigjxnyhikfyoqae',SRV='Supabase',FN='https://amloxigjxnyhikfyoqae.supabase.co/functions/v1/avera-bridge',KK='avera-app-key',PK='avera-aire-v2';
 const STANDALONE=typeof window.claude==='undefined';
-const VER=16;
+const VER=17;
 const t2=n=>String(n).padStart(2,'0'),hhmm=d=>t2(d.getHours())+':'+t2(d.getMinutes());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -1201,6 +1229,7 @@ function render(){
   $('#cKey').hidden=!STANDALONE;
   renderX(s,a);
   if(!$('#v-historial').hidden){chart();ioChart();heat()}
+  window.v17r&&v17r();
   if(!$('#v-afuera').hidden)renderVs();
 }
 const fmtHs=h=>h<1?Math.round(h*60)+' min':Math.round(h)+' h';
@@ -1267,7 +1296,7 @@ function dayChart(){
   $('#dmm').innerHTML=pm.length?`<span>Mín <b>${Math.min(...pm)}</b></span><span>Promedio <b>${Math.round(pm.reduce((a,b)=>a+b,0)/pm.length)}</b></span><span>Máx <b>${Math.max(...pm)}</b></span>`:'';
 }
 let R=24,HP='aire';
-function hpSet(){$$('#v-historial .pane').forEach(p=>p.hidden=p.dataset.p!==HP);segSet($('#hp'),b=>b.dataset.p===HP);if(HP==='aire')segSet($('#rng'),b=>+b.dataset.r===R);chart();ioChart();heat()}
+function hpSet(){$$('#v-historial .pane').forEach(p=>p.hidden=p.dataset.p!==HP);segSet($('#hp'),b=>b.dataset.p===HP);if(HP==='aire')segSet($('#rng'),b=>+b.dataset.r===R);chart();ioChart();heat();window.v17r&&v17r()}
 function chart(){
   const t0=Date.now()-R*3600e3,pts=hist().filter(p=>p.t>=t0),pm=pts.map(p=>p.pm),avg=pm.length?Math.round(pm.reduce((a,b)=>a+b,0)/pm.length):null;
   const base=()=>{$('#cSel').textContent=R===24?'Promedio · últimas 24 h':'Promedio · 7 días';$('#cVal').textContent=avg??'—'};base();
@@ -1730,7 +1759,9 @@ async function copy(t,msg){try{await navigator.clipboard.writeText(t);hud(msg||'
   $('#sheetG').innerHTML=`<div class="ttl">Copia el enlace</div><div class="fld"><input id="ci" type="text" readonly value="${esc(t)}"></div>`;$('#scrim').classList.add('show');$('#sheet').classList.add('show');setTimeout(()=>{const i=$('#ci');i.focus();i.select()},300)}}
 async function siriNew(){const j=await xdo(x=>{x.siri=true},()=>T.siri({}),'Enlaces listos');if(j&&j.token){localStorage.setItem(SIK,j.token);render()}}
 $('#v-ajustes').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,arg=b.dataset.arg;
-  if(a==='ntOn')pushOn();
+  if(a==='dlH')csvH();
+  else if(a==='dlD')csvD();
+  else if(a==='ntOn')pushOn();
   else if(a==='ntOff')sheet('Dejarás de recibir avisos en este teléfono.',[{t:'Desactivar avisos',red:1,f:pushOff}]);
   else if(a==='ntTest'){const ep=localStorage.getItem(EPK);T.push({test:ep}).then(()=>hud('Prueba enviada')).catch(()=>hud('No llegó. Desactiva y vuelve a activar.'))}
   else if(a==='nt'){const x=X(),nf=Object.assign({},x.prefs&&x.prefs.notif);nf[arg]=nf[arg]===false;xdo(x=>{x.prefs=Object.assign({},x.prefs,{notif:nf})},()=>T.set({notif:{[arg]:nf[arg]}}))}
@@ -1757,6 +1788,108 @@ $('#kwhIn').value=P.kwh;$('#kwhIn').onchange=e=>{const v=parseFloat(e.target.val
 $('#rfr').onclick=$('#cRf').onclick=()=>{if(STANDALONE&&!localStorage.getItem(KK)){askKey();return}refresh(true);load()};
 $('#cKey').onclick=()=>{localStorage.removeItem(KK);live=false;render();askKey()};
 $$('#rng button').forEach(b=>b.onclick=()=>{R=+b.dataset.r;segSet($('#rng'),x=>x===b);chart();ioChart()});
+/* v17 · actividad, picos y limpieza, exportar */
+(function(){
+const DAYS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const dayKey=t=>{const d=new Date(t*1e3);return d.getFullYear()+'-'+t2(d.getMonth()+1)+'-'+t2(d.getDate())};
+const dayLab=t=>{const k=dayKey(t),n=Date.now()/1e3;if(k===dayKey(n))return'Hoy';if(k===dayKey(n-86400))return'Ayer';const d=new Date(t*1e3),x=d.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'short'}).replace('.','');return x[0].toUpperCase()+x.slice(1)};
+const dayS=t=>{const l=dayLab(t);if(l==='Hoy'||l==='Ayer')return l;const x=new Date(t*1e3).toLocaleDateString('es-MX',{weekday:'short',day:'numeric'}).replace('.','');return x[0].toUpperCase()+x.slice(1)};
+const hm=t=>hhmm(new Date(t*1e3));
+const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+/* lecturas limpias: orden por tiempo, sin repetidos */
+function rows(){const h=((snap&&snap.history)||[]).filter(r=>r&&typeof r[0]==='number').slice().sort((a,b)=>a[0]-b[0]);const o=[];h.forEach(r=>{const l=o[o.length-1];if(l&&l[0]===r[0])o[o.length-1]=r;else o.push(r)});return o}
+const stOf=r=>!r[2]?'off':r[4]==='manual'?'m'+r[3]:r[4]==='sleep'?'sleep':r[4]==='auto'?'auto':'on';
+/* picos de PM2.5 con el purificador prendido */
+function peaks(){
+  const on=rows().filter(r=>r[2]&&typeof r[1]==='number'),out=[];
+  let i=1;
+  while(i<on.length){
+    const prev=on.slice(Math.max(0,i-12),i).filter(r=>on[i][0]-r[0]<=3*3600);
+    if(!prev.length){i++;continue}
+    const base=Math.min(...prev.map(r=>r[1])),pm=on[i][1];
+    if(pm<Math.max(10,base+6)){i++;continue}
+    let j=i,mx=i;
+    while(j+1<on.length&&on[j+1][0]-on[j][0]<1800&&on[j][1]>base+2){j++;if(on[j][1]>on[mx][1])mx=j}
+    const done=on[j][1]<=base+2,end=on[j];
+    const seg=on.slice(mx,j+1).filter(r=>r[1]-base>=1);
+    let ach=null;
+    if(seg.length>=3&&seg[seg.length-1][0]-seg[0][0]>=300){
+      const xs=seg.map(r=>(r[0]-seg[0][0])/3600),ys=seg.map(r=>Math.log(r[1]-base)),n=xs.length,mx_=xs.reduce((a,b)=>a+b)/n,my=ys.reduce((a,b)=>a+b)/n;
+      let sxy=0,sxx=0;xs.forEach((x,k)=>{sxy+=(x-mx_)*(ys[k]-my);sxx+=(x-mx_)**2});
+      const k=sxx?-sxy/sxx:0;if(k>=.3&&k<=30)ach=k}
+    const sp=on.slice(mx,j+1).map(stOf),top=sp.sort((a,b)=>sp.filter(x=>x===b).length-sp.filter(x=>x===a).length)[0];
+    out.push({t:on[i][0],tm:on[mx][0],max:on[mx][1],base,min:done?Math.max(1,Math.round((end[0]-on[mx][0])/60)):null,ach,st:top});
+    i=j+1}
+  return out}
+const stName=s=>s==='auto'?'Auto':s==='sleep'?'Sueño':s&&s[0]==='m'?'Velocidad '+s.slice(1):'Encendido';
+const med=a=>{const s=a.slice().sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):null};
+function renderPeaks(){
+  const el=$('#pkS');if(!el)return;
+  const P=peaks().filter(p=>p.t>=Date.now()/1e3-7*86400),R_=rows(),first=R_.length?R_[0][0]:null,span=first?Date.now()/1e3-first:0;
+  const since=span&&span<6.5*86400?'desde el '+new Date(first*1e3).toLocaleDateString('es-MX',{day:'numeric',month:'short'}).replace('.',''):'7 días';
+  const mins=P.filter(p=>p.min!=null).map(p=>p.min),achs=P.filter(p=>p.ach!=null).map(p=>p.ach),mm=med(mins),ma=med(achs);
+  const tile=(l,v,u,e)=>`<div class="st"><span>${esc(l)}</span><b>${v}${u?`<small>${u}</small>`:''}</b>${e?`<em>${esc(e)}</em>`:''}</div>`;
+  setH(el,tile('Picos',String(P.length),'',since)+tile('Limpieza',mm!=null?String(Math.round(mm)):'—',mm!=null?' min':'','típica')+tile('Renovaciones',ma!=null?ma.toFixed(1):'—',ma!=null?' /h':'',ma!=null?(ma>=5?'buena':'la EPA pide 5'):'sin datos'));
+  const L=$('#pkX');
+  if(!P.length){setH(L,`<div class="row two"><span class="k">Sin picos${span&&span<6.5*86400?' '+since:' en 7 días'}<span class="sub">El aire adentro no subió más de 6 µg/m³ sobre lo normal con el purificador prendido.</span></span></div>`);return}
+  setH(L,P.slice(-4).reverse().map(p=>rowH(`${dayS(p.tm)}, ${hm(p.tm)} · ${p.max} µg/m³`,p.min!=null?p.min+' min':'Bajando',{sub:`${stName(p.st)}${p.ach!=null?' · '+p.ach.toFixed(1)+' renovaciones por hora':''}`})).join(''));
+}
+/* actividad: órdenes + cambios hechos fuera de la app + picos */
+const SRC={app:'Desde la app',siri:'Siri',smart:'Rutina',sched:'Programación',boost:'Al terminar el Turbo',timer:'Apagado programado',cont:'Contingencia'};
+const truthy=v=>v===true||v==='true';
+function cmdEvents(){
+  const A=((snap&&snap.act)||[]).filter(a=>Array.isArray(a)&&a[1]).slice().sort((a,b)=>a[0]-b[0]),G=[];
+  const cat=c=>c==='lock'?'lock':c==='anion'?'anion':(c==='switch'||c==='mode'||c==='speed')?'run':null;
+  A.forEach(a=>{const c=cat(a[1]);if(!c)return;const k=a[3]||'app',g=G.find(g=>g.k===k&&g.c===c&&a[0]-g.t1<=6&&a[0]>=g.t0);if(g){g.it.push(a);g.t1=a[0]}else G.push({k,c,t0:a[0],t1:a[0],it:[a]})});
+  return G.map(g=>{
+    const last=code=>{const x=g.it.filter(a=>a[1]===code);return x.length?x[x.length-1][2]:undefined},bad=g.it.some(a=>a[4]===false);
+    let ti,icn;
+    if(g.c==='lock'){const v=truthy(last('lock'));ti=v?'Bloqueo activado':'Bloqueo desactivado';icn='lock'}
+    else if(g.c==='anion'){const v=truthy(last('anion'));ti=v?'Ionizador encendido':'Ionizador apagado';icn='atom'}
+    else{const sw=last('switch'),md=last('mode'),sp=last('speed');
+      if(sw!==undefined&&!truthy(sw)){ti='Apagado';icn='power'}
+      else{const what=md==='auto'?'Auto':md==='sleep'?'Sueño':(md==='manual'||md===undefined)&&sp!==undefined?'velocidad '+sp:md==='manual'?'manual':'';
+        if(sw!==undefined){ti='Encendido'+(what?(what[0]==='v'?' en ':' en modo ')+what:'');icn='power'}
+        else if(md==='auto'){ti='Modo Auto';icn='auto'}else if(md==='sleep'){ti='Modo Sueño';icn='moon'}
+        else if(sp!==undefined){ti='Velocidad '+sp;icn='fan'}else{ti='Modo manual';icn='fan'}}}
+    if(g.k==='boost')icn='zap';else if(g.k==='timer')icn='timer';else if(g.k==='sched')icn='clock';
+    return{t:g.t0,ti,icn,src:SRC[g.k]||'Desde la app',bad}})}
+function devEvents(){
+  const R_=rows(),A=((snap&&snap.act)||[]).map(a=>a[0]),E=[];
+  for(let i=1;i<R_.length;i++){const a=R_[i-1],b=R_[i],sa=stOf(a);let sb=stOf(b);
+    if(sa===sb||b[0]-a[0]>1800)continue;
+    /* al prender, el aparato reporta un instante 3/auto: se toma la lectura siguiente */
+    let bt=b[0];if(sa==='off'&&sb!=='off'&&i+1<R_.length&&R_[i+1][0]-b[0]<=30&&R_[i+1][2]){i++;sb=stOf(R_[i]);bt=R_[i][0]}
+    if(A.some(t=>t>=a[0]-60&&t<=bt+60))continue;
+    let ti,icn;if(sb==='off'){ti='Apagado';icn='power'}else if(sa==='off'){ti='Encendido'+(sb==='auto'?' en modo Auto':sb==='sleep'?' en modo Sueño':sb[0]==='m'?' en velocidad '+sb.slice(1):'');icn='power'}
+    else if(sb==='auto'){ti='Modo Auto';icn='auto'}else if(sb==='sleep'){ti='Modo Sueño';icn='moon'}else{ti=stName(sb);icn='fan'}
+    E.push({t:bt,ti,icn,src:'En el aparato o en Smart Life',when:bt-a[0]>150?`entre ${hm(a[0])} y ${hm(bt)}`:null,dev:1})}
+  return E}
+function renderAct(){
+  const L=$('#acL');if(!L||$('#v-historial').hidden||HP!=='act')return;
+  const lim=Date.now()/1e3-3*86400,E=cmdEvents().concat(devEvents(),peaks().map(p=>({t:p.tm,ti:`Subió a ${p.max} µg/m³`,icn:'wind',src:p.min!=null?`Volvió a lo normal en ${p.min} min`:'Sigue bajando',pk:1}))).filter(e=>e.t>=lim).sort((a,b)=>b.t-a.t);
+  if(!E.length){setH(L,'<div class="acE">Sin movimientos en los últimos 3 días.</div>');return}
+  let h='',dk='';
+  E.slice(0,80).forEach(e=>{const k=dayKey(e.t);if(k!==dk){dk=k;h+=`<div class="acD">${esc(dayLab(e.t))}</div>`}
+    h+=`<div class="acR${e.bad?' bad':''}${e.dev?' dev':''}${e.pk?' pk':''}"><span class="acI">${ic(e.icn)}</span><span class="acT"><b>${esc(e.ti)}</b><span>${esc(e.bad?'No se aplicó · '+e.src:e.src)}${e.when?' · '+esc(e.when):''}</span></span><time>${hm(e.t)}</time></div>`});
+  setH(L,h);
+}
+/* exportar */
+const fstamp=t=>{const d=new Date(t*1e3);return dayKey(t)+' '+t2(d.getHours())+':'+t2(d.getMinutes())+':'+t2(d.getSeconds())};
+async function give(name,text){
+  const blob=new Blob(['﻿'+text],{type:'text/csv;charset=utf-8'});
+  try{const f=new File([blob],name,{type:'text/csv'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);hud('Archivo listo')}
+window.csvH=()=>{const R_=rows();if(!R_.length)return hud('Todavía no hay lecturas');
+  give('avera-lecturas-'+dayKey(Date.now()/1e3)+'.csv','fecha_hora,pm25_ugm3,encendido,modo,velocidad\n'+R_.map(r=>[fstamp(r[0]),r[2]?r[1]:'',r[2]?'si':'no',r[2]?({auto:'auto',sleep:'sueño',manual:'manual'}[r[4]]||r[4]||''):'',r[2]&&r[4]==='manual'?r[3]:''].join(',')).join('\n')+'\n')};
+window.csvD=()=>{const D=((snap&&snap.x&&snap.x.days)||[]);if(!D.length)return hud('Todavía no hay días completos');
+  const v=x=>x==null?'':x;
+  give('avera-resumen-por-dia.csv','fecha,horas_con_lecturas,horas_encendido,kwh_estimados,pm25_promedio,pm25_maximo,horas_aire_bueno,horas_noche,pm25_noche_promedio,pm25_noche_maximo,horas_noche_aire_bueno\n'+D.map(d=>d.map(v).join(',')).join('\n')+'\n')};
+function renderData(){const L=$('#dtL');if(!L)return;const n=rows().length,d=((snap&&snap.x&&snap.x.days)||[]).length;
+  setH(L,rowGo('Lecturas',n?n.toLocaleString('es-MX'):'','CSV · cada lectura de PM2.5','dlH')+rowGo('Resumen por día',d?d+' días':'','CSV · un renglón por día','dlD'))}
+window.v17r=()=>{try{renderPeaks();renderAct();renderData()}catch(e){console.error(e)}};
+})();
+
 $$('#hp button').forEach(b=>b.onclick=()=>{if(HP===b.dataset.p)return;HP=b.dataset.p;hpSet();window.scrollTo({top:0})});
 $('#spec').innerHTML=[['Modelo','PHEPA01'],['CADR','200 m³/h'],['Área','14–30 m²'],['Consumo','menos de 40 W'],['Ruido máx.','57 dB'],['Voltaje','110–120 V'],['Filtro','HEPA + carbón'],['Peso','5 kg']].map(r=>`<div class="row"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`).join('');
 
