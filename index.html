@@ -393,10 +393,130 @@ body.ld #pm[data-sk]{display:block;width:104px;height:72px;margin:12px auto 10px
 .row .v .dt{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
 .row.warn .k{color:var(--orange)}
 .row.go .v{display:flex;align-items:center;gap:8px}
+
+/* v14 · orden: cada bloque es una tarjeta con su encabezado, un solo estilo */
+:root{--rc:22px;--gap:12px}
+.mod{background:var(--cell);border-radius:var(--rc);padding:14px 16px 16px;margin-top:var(--gap);overflow:hidden;box-shadow:none}
+.mh{display:flex;align-items:center;gap:7px;min-height:24px;padding-bottom:10px;margin-bottom:12px;border-bottom:.5px solid var(--sep);font-size:13px;font-weight:600;color:var(--sec);letter-spacing:-.08px;text-align:left}
+.mh>.i{width:15px;height:15px;stroke-width:2.2;color:var(--sec)}
+.mh>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mh a{font-weight:500;color:var(--tint);text-decoration:none}
+.mh em{font-style:normal;font-weight:400}
+.inf{width:28px;height:28px;margin:-6px -6px -6px 0;display:grid;place-items:center;color:var(--ter);border-radius:50%;flex:none}
+.inf .i{width:18px;height:18px;stroke-width:2}
+.inf:active{background:var(--fill2)}
+.ft.xh{display:none}
+.mf{margin:10px 0 0;font-size:13px;line-height:18px;color:var(--sec);letter-spacing:-.08px}
+.mf:empty{display:none}
+.mod>.list{margin:-12px -16px -8px;background:none;border-radius:0}
+.mod>.list:empty{display:none}
+.mod>.list+.list{margin-top:8px;border-top:.5px solid var(--sep)}
+.mod>.list+.mf{margin-top:14px}
+.mod>.mh+.list{margin-top:-12px}
+.mod>.list[hidden]+.mf{margin-top:0}
+/* tiras de datos dentro de una tarjeta */
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:14px;padding-top:12px;border-top:.5px solid var(--sep)}
+.strip .st{background:none;border-radius:0;padding:0 12px;position:relative}
+.strip .st:first-child{padding-left:0}
+.strip .st+.st::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:.5px;background:var(--sep)}
+.strip .st b{font-size:22px;line-height:28px}
+.strip.s2{grid-auto-flow:row;grid-template-columns:1fr 1fr;row-gap:16px;margin-top:0;padding-top:0;border-top:0}
+.strip.s2 .st:nth-child(odd){padding-left:0}
+.strip.s2 .st:nth-child(odd)::before{display:none}
+.strip.s2 .st:nth-child(even)::before{display:block}
+/* héroe centrado */
+.hero{text-align:center;padding:4px 0 0}
+.aqv{padding:18px 0 0}
+.aqv .lab{font-size:15px}
+.aqv .r1{display:inline-flex;position:relative;align-items:baseline;margin-top:0}
+.aqv .big{font-size:112px;line-height:112px;font-weight:200;letter-spacing:-5px;margin:0}
+.aqv .u{position:absolute;left:calc(100% + 8px);bottom:18px;white-space:nowrap;font-size:17px}
+.aqv .cat{margin-top:0;font-size:22px}
+.scale{max-width:300px;margin:18px auto 0}
+.sclab{max-width:308px;margin:8px auto 0}
+body.ld #pm[data-sk]{margin:12px auto 10px}
+.glance{display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.88);border-radius:var(--rc);margin-top:24px;padding:12px 0;text-align:left}
+.glance a{display:block;text-decoration:none;color:inherit;padding:2px 14px;position:relative;border-radius:12px}
+.glance a:active{opacity:.6}
+.glance a+a::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:.5px;background:var(--sep)}
+.glance span{display:block;font-size:13px;line-height:16px;color:var(--sec);font-weight:500;letter-spacing:-.08px}
+.glance b{display:flex;align-items:center;font-family:var(--rnd);font-size:22px;line-height:28px;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums}
+.glance b i{width:9px;height:9px;border-radius:50%;margin-right:6px;flex:none}
+.hero .insight{margin-top:var(--gap);background:rgba(255,255,255,.88);border-radius:var(--rc);padding:13px 16px}
+/* purificador: una sola tarjeta con todo el control */
+#devC{background:var(--cell);border-radius:var(--rc);padding:14px 16px 16px;overflow:hidden}
+#devC .dtop{background:none;border-radius:0;padding:0;min-height:0}
+#devC.on .dtop{background:none}
+#devC .dtop:active{transform:none;opacity:.7}
+#devC .fan{width:56px;height:56px;background:var(--fill2)}
+#devC.on .fan{background:var(--tintS);color:var(--tint)}
+#devC .fan svg{width:40px;height:40px}
+#devC .dtop .t b{font-size:20px;line-height:25px;font-weight:600;letter-spacing:-.2px}
+#devC .dtop .t span{font-size:15px;letter-spacing:-.24px}
+#devC .pbtn{width:52px;height:52px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:16px;padding:3px;border-radius:14px;background:var(--fill2)}
+.mb{height:40px;border-radius:11px;background:none;flex-direction:row;gap:6px;font-size:15px;font-weight:600;color:var(--label)}
+.mb .i{width:17px;height:17px}
+.mb[aria-checked=true]{background:#fff;color:var(--tint);box-shadow:0 1px 2px rgba(0,0,0,.08),0 3px 10px rgba(0,0,0,.07)}
+.mb[aria-checked=true] .i{color:var(--tint)}
+#smS{margin:8px 2px 0}
+.spd{margin-top:16px}
+.spd .k{padding:0 2px 8px}
+.bars{height:46px;border-radius:14px;background:var(--fill2)}
+.bars button.f{background:color-mix(in srgb,var(--tint) 16%,#fff)}
+.bars.soft button.f{background:color-mix(in srgb,var(--tint) 9%,#fff)}
+#devC .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:18px -8px 0;padding-top:16px;border-top:.5px solid var(--sep)}
+#devC .tile{background:none;border-radius:0;box-shadow:none;min-height:0;padding:0 2px;flex-direction:column;align-items:center;gap:7px;text-align:center}
+#devC .tile.on{background:none}
+#devC .tile:active{transform:scale(.94)}
+#devC .tile .ic{width:54px;height:54px;background:var(--fill2);color:var(--label)}
+#devC .tile .ic .i{width:22px;height:22px}
+#devC .tile.on .ic{background:var(--c);color:#fff}
+#devC .tile.on.hot .ic .i{fill:none}
+#devC .tile div{min-width:0;width:100%}
+#devC .tile b{font-size:12px;line-height:15px;font-weight:600;letter-spacing:-.1px;white-space:nowrap}
+#devC .tile span{font-size:12px;line-height:15px;letter-spacing:-.1px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#devC .tile.on span{color:var(--c)}
+/* gráficas dentro de tarjetas */
+.mod .sel{min-height:18px}
+.mod .bigv{margin:2px 0 6px}
+.mod .mm{margin-top:10px;padding-top:10px;border-top:.5px solid var(--sep)}
+.mod.hm .sel{margin-bottom:6px}
+.seg.sm{height:28px;width:132px;margin:-4px -4px -4px 0;flex:none}
+.seg.sm button{font-size:12px}
+#hp{margin:4px 0 4px;height:34px}
+#hp button{font-size:14px}
+.pane>.mod:first-child{margin-top:var(--gap)}
+/* afuera */
+.cmp{padding:0}
+.cmp .vs>div{padding:16px 16px 14px}
+.mod .wx{padding:0;gap:18px}
+.mapm .map{height:280px;border-radius:14px;box-shadow:none}
+.mapm .legend{margin:10px 2px 0}
+.mapm>.list{margin-top:6px;border-top:.5px solid var(--sep)}
+/* filtro */
+.flt{text-align:center}
+.flt .ring{margin:8px auto 6px}
+.flt>p#fSum{margin:4px 8px 2px;font-size:15px;color:var(--sec);letter-spacing:-.24px}
+.mod .pre{padding:0}
+/* hoja de información */
+.sheet .ttl.it{font-size:17px;font-weight:600;color:var(--label);letter-spacing:-.41px;padding:16px 16px 6px;text-align:left}
+.sheet .txt.l{font-size:15px;line-height:21px;color:var(--label);letter-spacing:-.24px;text-align:left;white-space:pre-line;padding:0 16px 18px}
+@media(max-width:380px){.glance a{padding:2px 11px}.glance b{font-size:20px}.mb{font-size:14px;gap:4px}.mb .i{width:15px;height:15px}#devC .tile .ic{width:50px;height:50px}.aqv .big{font-size:100px;line-height:104px}}
+.hero .insight{margin-top:20px}
+.glance{margin-top:var(--gap)}
+.glance b em.go{font-style:normal;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:17px;font-weight:500;color:var(--tint)}
+.io .cig{grid-template-columns:1fr 1fr;gap:0;margin-top:14px;padding-top:12px;border-top:.5px solid var(--sep)}
+.io .cig div{background:none;border-radius:0;padding:0 12px;position:relative}
+.io .cig div:first-child{padding-left:0}
+.io .cig div+div::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:.5px;background:var(--sep)}
+.io .cig span{display:block;line-height:18px;margin-top:2px}
+#v-filtro .list{border-radius:var(--rc)}
+
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- Iconos: Lucide (ISC) --><defs><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7" /></symbol><symbol id="i-vent" viewBox="0 0 24 24"><path d="M18 17.5a2.5 2.5 0 1 1-4 2.03V12" /><path d="M6 12H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 8h12" /><path d="M6.6 15.572A2 2 0 1 0 10 17v-5" /></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path d="M16 17v4" /><path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" /></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10" /><path d="M18.4 6.6a9 9 0 1 1-12.77.04" /></symbol><symbol id="i-rot" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /></symbol><symbol id="i-auto" viewBox="0 0 24 24"><path d="M15.6 2.7a10 10 0 1 0 5.7 5.7" /><circle cx="12" cy="12" r="2" /><path d="M13.4 10.6 19 5" /></symbol><symbol id="i-smart" viewBox="0 0 24 24"><path d="M16 2v3"/><path d="M17 15.5v1.7l1 .625"/><path d="M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935"/><path d="M3 9h9.873"/><path d="M8 2v3"/><circle cx="17" cy="17" r="5"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol><symbol id="i-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></symbol><symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1" /><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5" /><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5" /></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></symbol><symbol id="i-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2" /><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" /><path d="M9.8 4.4A2 2 0 1 1 11 8H2" /></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20" /><path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13" /></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- Iconos: Lucide (ISC) --><defs><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7" /></symbol><symbol id="i-vent" viewBox="0 0 24 24"><path d="M18 17.5a2.5 2.5 0 1 1-4 2.03V12" /><path d="M6 12H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 8h12" /><path d="M6.6 15.572A2 2 0 1 0 10 17v-5" /></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path d="M16 17v4" /><path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" /></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10" /><path d="M18.4 6.6a9 9 0 1 1-12.77.04" /></symbol><symbol id="i-rot" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /></symbol><symbol id="i-auto" viewBox="0 0 24 24"><path d="M15.6 2.7a10 10 0 1 0 5.7 5.7" /><circle cx="12" cy="12" r="2" /><path d="M13.4 10.6 19 5" /></symbol><symbol id="i-smart" viewBox="0 0 24 24"><path d="M16 2v3"/><path d="M17 15.5v1.7l1 .625"/><path d="M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935"/><path d="M3 9h9.873"/><path d="M8 2v3"/><circle cx="17" cy="17" r="5"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol><symbol id="i-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></symbol><symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1" /><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5" /><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5" /></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></symbol><symbol id="i-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2" /><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" /><path d="M9.8 4.4A2 2 0 1 1 11 8H2" /></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20" /><path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13" /></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol><symbol id="i-therm" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol><symbol id="i-city" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></symbol><symbol id="i-fan" viewBox="0 0 24 24"><path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z"/><path d="M12 12v.01"/></symbol></defs></svg>
 <div id="sky" aria-hidden="true"></div>
 <div class="app">
 
@@ -406,11 +526,6 @@ body.ld #pm[data-sk]{display:block;width:104px;height:72px;margin:12px auto 10px
   <div class="nav"><div><p><i id="dot"></i><span id="conn">Sin conexión</span></p><h1 id="room">Recámara</h1></div>
     <button class="ib" id="rfr" aria-label="Actualizar"><svg class="i" aria-hidden="true"><use href="#i-rot"/></svg></button></div>
   <div class="hero" id="hero">
-    <div class="chips">
-      <a class="chip" href="#afuera" id="outRow"><span id="sOutL">Afuera</span><b id="sOut" data-sk>—</b></a>
-      <a class="chip" href="#filtro"><span>Filtro</span><b id="sFl" data-sk>—</b></a>
-      <a class="chip" href="#historial"><span id="sDayL">Aire bueno</span><b id="sDay" data-sk>—</b></a>
-    </div>
     <div class="aqv">
       <div class="lab">PM2.5 adentro</div>
       <div class="r1"><span class="big" id="pm" data-sk>--</span><span class="u">µg/m³</span></div>
@@ -419,11 +534,16 @@ body.ld #pm[data-sk]{display:block;width:104px;height:72px;margin:12px auto 10px
       <div class="sclab"><span>Buena</span><span>Moderada</span><span>Mala</span><span>Peligrosa</span></div>
     </div>
     <div class="insight"><span class="ii" id="insI"><svg class="i" aria-hidden="true"><use href="#i-wind"/></svg></span><p id="ins"></p></div>
+    <div class="glance">
+      <a href="#afuera" id="outRow"><span id="sOutL">Afuera</span><b id="sOut" data-sk>—</b></a>
+      <a href="#filtro"><span>Filtro</span><b id="sFl" data-sk>—</b></a>
+      <a href="#historial"><span id="sDayL">Aire bueno</span><b id="sDay" data-sk>—</b></a>
+    </div>
   </div>
   <div id="outL" hidden></div>
 
-  <div class="hd">Purificador</div>
-  <div class="card dev" id="devC">
+  <div class="mod dev" id="devC">
+    <div class="mh"><svg class="i" aria-hidden="true"><use href="#i-fan"/></svg><span>Purificador</span></div>
     <div class="dtop">
       <div class="fan" id="fan"><svg viewBox="0 0 48 48" id="fanR"><g fill="currentColor"><path d="M24 24c-1-6 1-14 7-16 4-1 6 3 3 6-3 3-6 6-10 10z"/><path d="M24 24c-1-6 1-14 7-16 4-1 6 3 3 6-3 3-6 6-10 10z" transform="rotate(72 24 24)"/><path d="M24 24c-1-6 1-14 7-16 4-1 6 3 3 6-3 3-6 6-10 10z" transform="rotate(144 24 24)"/><path d="M24 24c-1-6 1-14 7-16 4-1 6 3 3 6-3 3-6 6-10 10z" transform="rotate(216 24 24)"/><path d="M24 24c-1-6 1-14 7-16 4-1 6 3 3 6-3 3-6 6-10 10z" transform="rotate(288 24 24)"/></g><circle cx="24" cy="24" r="4.2" fill="#fff"/><circle cx="24" cy="24" r="2.4" fill="currentColor"/></svg></div>
       <div class="t"><b id="st" data-sk>—</b><span id="st2" data-sk>—</span></div>
@@ -435,137 +555,121 @@ body.ld #pm[data-sk]{display:block;width:104px;height:72px;margin:12px auto 10px
         <button class="mb" role="radio" data-m="smart" id="swSm"><svg class="i" aria-hidden="true"><use href="#i-smart"/></svg>Rutina</button>
         <button class="mb" role="radio" data-m="sleep"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg>Sueño</button>
       </div>
+      <p class="mf" id="smS" hidden></p>
       <div class="spd"><span class="k">Velocidad<small id="spdS">—</small></span>
         <div class="bars" id="bars" role="radiogroup" aria-label="Velocidad"><button role="radio" data-m="1" aria-label="Velocidad 1"></button><button role="radio" data-m="2" aria-label="Velocidad 2"></button><button role="radio" data-m="3" aria-label="Velocidad 3"></button></div></div>
     </div>
-  </div>
-  <p class="ft" id="smS"></p>
-  <div class="tiles">
+    <div class="tiles">
     <button class="tile hot" id="tBo"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-zap"/></svg></span><div><b>Turbo</b><span id="tBoS">30 min a tope</span></div></button>
-    <button class="tile" id="tmRow"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-timer"/></svg></span><div><b>Temporizador</b><span id="tmV">No</span></div></button>
+    <button class="tile" id="tmRow"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-timer"/></svg></span><div><b>Apagar en</b><span id="tmV">No</span></div></button>
     <button class="tile" id="swAn" role="switch" aria-checked="false"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-atom"/></svg></span><div><b>Ionizador</b><span id="anV">No</span></div></button>
     <button class="tile" id="swLk" role="switch" aria-checked="false"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><div><b>Bloqueo</b><span id="lkV">No</span></div></button>
   </div>
+  </div>
 
-  <div id="amB" hidden><div class="hs">Automático</div>
-  <div class="list" id="amL"></div>
-  <p class="ft" id="amF"></p></div>
+  <div class="mod" id="amB" hidden><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-auto"/></svg><span>Automático</span><button class="inf" data-info="#amF" aria-label="Más información"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></button></div>
+  <div class="list" id="amL"></div><p class="ft xh" id="amF"></p></div>
 
-  <div class="hd">Últimas 24 horas<a href="#historial">Ver más</a></div>
-  <div class="card chart">
+  <div class="mod chart"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg><span>Últimas 24 horas</span><a href="#historial">Historial</a></div>
     <div class="sel" id="dSel">Toca la gráfica para ver cada hora</div>
     <svg id="dcv"></svg>
     <div class="mm" id="dmm"></div>
   </div>
-  <p class="ft" id="upd"></p>
+  <p class="ft xh" id="upd"></p>
 </section>
 
 <section class="view" id="v-afuera" hidden>
   <a class="back" href="#inicio"><svg viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Inicio</a>
   <div class="nav"><div><h1>Afuera</h1><p id="oSrc" style="margin-top:2px">—</p></div></div>
-  <div class="card">
+  <div class="mod cmp">
     <div class="vs">
       <div><span>Afuera</span><b id="oPm">--</b><em><i id="oDot"></i><span id="oCat">—</span></em></div>
       <div><span>Adentro</span><b id="iPm">--</b><em><i id="iDot"></i><span id="iCat">—</span></em></div>
     </div>
     <div class="tip" id="oTip"></div>
   </div>
-  <p class="ft" id="oAqi"></p>
-  <div id="cdB" hidden><div class="hs">Ciudad de México</div>
-  <div class="list" id="cdL"></div>
-  <p class="ft" id="cdF"></p></div>
-  <div id="wxB" hidden>
-  <div class="hd">Clima</div>
-  <div class="card wx"><div class="wt"><b id="wT">--°</b><span id="wD">—</span></div>
-    <div class="wg"><div><span>Sensación</span><b id="wF">—</b></div><div><span>Humedad</span><b id="wH">—</b></div><div><span>Viento</span><b id="wV">—</b></div></div></div>
-  </div>
-  <div class="hs">Para ventilar</div>
-  <div class="list" id="vnL"></div>
-  <p class="ft" id="vnF"></p>
-  <div class="hs">Incendios cerca</div>
-  <div class="list" id="frL"></div>
-  <p class="ft" id="frF"></p>
-  <div class="hd">Mapa</div>
+  <div class="mod" id="cdB" hidden><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-city"/></svg><span>Ciudad de México</span><button class="inf" data-info="#cdF" aria-label="Más información"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></button></div>
+  <div class="list" id="cdL"></div><p class="ft xh" id="cdF"></p></div>
+  <div class="mod" id="wxB" hidden><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-therm"/></svg><span>Clima</span></div>
+  <div class="wx"><div class="wt"><b id="wT">--°</b><span id="wD">—</span></div>
+    <div class="wg"><div><span>Sensación</span><b id="wF">—</b></div><div><span>Humedad</span><b id="wH">—</b></div><div><span>Viento</span><b id="wV">—</b></div></div></div></div>
+  <div class="mod chart"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg><span>Próximas 24 horas</span></div><div class="sel" id="fSel">PM2.5 por hora</div><svg id="fcv"></svg><p class="mf" id="fTxt"></p></div>
+  <div class="mod"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-wind"/></svg><span>Para ventilar</span></div>
+  <div class="list" id="vnL"></div><p class="mf" id="vnF"></p></div>
+  <div class="mod mapm"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>Mapa</span></div>
   <div class="map" id="omap"><div class="msg" id="omsg">Cargando mapa…</div></div>
   <div class="legend"><span><i style="background:var(--green)"></i>Buena</span><span><i style="background:var(--yellow)"></i>Moderada</span><span><i style="background:var(--orange)"></i>Sensibles</span><span><i style="background:var(--red)"></i>Mala</span><span><i style="background:var(--purple)"></i>Muy mala</span><span id="lgF" hidden><i style="background:var(--red);box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px var(--red)"></i>Incendio</span></div>
-  <div class="list" style="margin-top:16px" id="oGeoL"></div>
-  <p class="ft" id="oGeoF"></p>
-  <div class="hd">Próximas 24 horas</div>
-  <div class="card chart"><div class="sel" id="fSel">PM2.5 por hora</div><svg id="fcv"></svg></div>
-  <p class="ft" id="fTxt"></p>
-  <div class="hs">Contaminantes</div>
-  <div class="list" id="oPol"></div>
-  <p class="ft">Datos: modelo CAMS de Copernicus y clima vía Open-Meteo, en cuadros de unos 11 km. Incendios: satélites VIIRS de la NASA (FIRMS). Es un pronóstico, no una estación de medición. Mapa © colaboradores de OpenStreetMap. Tu ubicación solo se usa en este teléfono.</p>
+  <div class="list" id="oGeoL"></div><p class="mf" id="oGeoF"></p></div>
+  <div class="mod"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-flame"/></svg><span>Incendios cerca</span></div>
+  <div class="list" id="frL"></div><p class="mf" id="frF"></p></div>
+  <div class="mod"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span>Contaminantes</span><button class="inf" data-info="#oAqi,#srcF" aria-label="Más información"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></button></div>
+  <div class="list" id="oPol"></div><p class="ft xh" id="oAqi"></p>
+  <p class="ft xh" id="srcF">Datos: modelo CAMS de Copernicus y clima vía Open-Meteo, en cuadros de unos 11 km. Incendios: satélites VIIRS de la NASA (FIRMS). Es un pronóstico, no una estación de medición. Mapa © colaboradores de OpenStreetMap. Tu ubicación solo se usa en este teléfono.</p></div>
 </section>
 
 <section class="view" id="v-historial" hidden>
   <div class="nav"><div><h1>Historial</h1></div></div>
-  <div class="seg" id="rng" role="radiogroup" style="margin:4px 0 14px"><span class="th"></span><button role="radio" data-r="24" aria-checked="true">24 h</button><button role="radio" data-r="168">7 días</button></div>
-  <div class="card chart">
+  <div class="seg" id="hp" role="radiogroup" aria-label="Sección"><span class="th"></span><button role="radio" data-p="aire" aria-checked="true">Aire</button><button role="radio" data-p="salud">Salud</button><button role="radio" data-p="mes">Mes</button></div>
+  <div class="pane" data-p="aire">
+  <div class="mod chart"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg><span>PM2.5 adentro</span><div class="seg sm" id="rng" role="radiogroup" aria-label="Periodo"><span class="th"></span><button role="radio" data-r="24" aria-checked="true">24 h</button><button role="radio" data-r="168">7 días</button></div></div>
     <div class="sel" id="cSel">Promedio</div>
     <div class="bigv"><span id="cVal">—</span><small>µg/m³</small></div>
     <svg id="cv"></svg>
+    <div class="strip" id="sum"></div>
   </div>
-  <div class="g3" id="sum" style="margin-top:10px"></div>
-  <div class="hd">Límite de la OMS</div>
-  <div class="card chart dch">
-    <div class="sel" id="whoS">Promedio de 7 días</div>
-    <div class="bigv"><span id="whoV">—</span><small>µg/m³</small></div>
-    <svg id="whov" height="150"></svg>
-  </div>
-  <div class="g2" id="whoG" style="margin-top:10px"></div>
-  <p class="ft" id="whoF"></p>
-  <div class="hd">Noches</div>
-  <div class="list" id="ngL"></div>
-  <p class="ft" id="ngF"></p>
-  <div class="hd">Adentro y afuera</div>
-  <div class="card chart io" id="ioC">
+  <div class="mod"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-bars"/></svg><span>Tiempo por nivel</span></div><div class="stack" id="lvS"></div><div class="lgd" id="lv"></div></div>
+  <div class="mod hm"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg><span>Hora por hora</span><button class="inf" data-info="#hmF" aria-label="Más información"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></button></div><div class="sel" id="hmS">Toca un cuadro para ver la hora</div><svg id="hmv"></svg>
+  <p class="ft xh" id="hmF">Cada fila es un día y cada cuadro una hora del aire adentro. Sirve para ver a qué horas se ensucia tu casa.</p></div>
+  <div class="mod chart io" id="ioC"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-house"/></svg><span>Adentro y afuera</span><button class="inf" data-info="#ioF" aria-label="Más información"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></button></div>
     <div class="sel" id="ioT">Comparando con el aire de afuera</div>
     <svg id="iov"></svg>
     <div class="lg2"><span><i style="background:var(--tint)"></i>Adentro</span><span><i style="background:rgba(60,60,67,.45)"></i>Afuera</span></div>
     <div class="cig" id="ioG"></div>
+    <p class="ft xh" id="ioF">Un día respirando 22 µg/m³ de PM2.5 equivale más o menos a fumar un cigarro (Berkeley Earth). Afuera según Open-Meteo para tu zona.</p>
   </div>
-  <p class="ft" id="ioF">Un día respirando 22 µg/m³ de PM2.5 equivale más o menos a fumar un cigarro (Berkeley Earth). Afuera según Open-Meteo para tu zona.</p>
-  <div class="hd">Hora por hora</div>
-  <div class="card hm"><div class="sel" id="hmS">Toca un cuadro para ver la hora</div><svg id="hmv"></svg></div>
-  <p class="ft">Cada fila es un día y cada cuadro una hora del aire adentro. Sirve para ver a qué horas se ensucia tu casa.</p>
-  <div class="hd">Tiempo por nivel</div>
-  <div class="card" style="padding:14px 16px"><div class="stack" id="lvS"></div><div class="lgd" id="lv"></div></div>
-  <div class="hd" id="wkH">Últimos 7 días</div>
-  <div class="g2" id="wk"></div>
-  <div class="hd">Racha</div>
-  <div class="g2" id="rkG"></div>
-  <p class="ft">Días completos seguidos con el promedio bajo 15 µg/m³. Cuenta un día cuando hay al menos 6 horas de lecturas.</p>
+  </div>
+  <div class="pane" data-p="salud" hidden>
+  <div class="mod chart dch"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span>Límite de la OMS</span><button class="inf" data-info="#whoF" aria-label="Más información"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></button></div>
+    <div class="sel" id="whoS">Promedio de 7 días</div>
+    <div class="bigv"><span id="whoV">—</span><small>µg/m³</small></div>
+    <svg id="whov" height="150"></svg>
+    <div class="strip" id="whoG"></div>
+    <p class="ft xh" id="whoF"></p>
+  </div>
+  <div class="mod"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg><span>Noches</span><button class="inf" data-info="#ngF" aria-label="Más información"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></button></div><div class="list" id="ngL"></div><p class="ft xh" id="ngF"></p></div>
+  <div class="mod"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-calc"/></svg><span>Racha</span><button class="inf" data-info="#rkF" aria-label="Más información"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></button></div><div class="strip" id="rkG"></div>
+  <p class="ft xh" id="rkF">Días completos seguidos con el promedio bajo 15 µg/m³, el límite diario de la OMS. Cuenta un día cuando hay al menos 6 horas de lecturas.</p></div>
+  <div class="mod" id="pkB" hidden><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span>Hora pico</span></div><div class="list" id="pkL"></div></div>
+  </div>
+  <div class="pane" data-p="mes" hidden>
+  <div class="mod"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg><span><span id="wkH">Últimos 7 días</span></span></div><div class="strip s2" id="wk"></div></div>
   <div id="msB"></div>
-  <div class="hd">Luz</div>
-  <div class="list" id="lzL"></div>
-  <div class="list" style="margin-top:10px"><label class="row"><span class="k">Tarifa por kWh</span><input type="number" id="kwh2" inputmode="decimal" step="0.01" min="0"></label></div>
-  <p class="ft">Lo de cada velocidad es el precio si se queda prendido todo el mes. Watts estimados: Avera no publica el consumo del PHEPA01 por velocidad. Pon la tarifa por kWh de tu recibo de CFE.</p>
-  </section>
+  <div class="mod"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg><span>Luz</span><button class="inf" data-info="#lzF" aria-label="Más información"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></button></div><div class="list" id="lzL"></div>
+  <div class="list"><label class="row"><span class="k">Tarifa por kWh</span><input type="number" id="kwh2" inputmode="decimal" step="0.01" min="0"></label></div>
+  <p class="ft xh" id="lzF">Lo de cada velocidad es el precio si se queda prendido todo el mes. Los watts son estimados: Avera no publica el consumo del PHEPA01 por velocidad. Pon la tarifa por kWh de tu recibo de CFE.</p></div>
+  </div>
+</section>
 
 <section class="view" id="v-filtro" hidden>
   <div class="nav"><div><h1>Filtro</h1></div></div>
-  <div class="card flt">
+  <div class="mod flt"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-vent"/></svg><span>HEPA + carbón activado</span><button class="inf" data-info="#flF" aria-label="Más información"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></button></div>
     <div class="ring"><svg viewBox="0 0 184 184"><circle cx="92" cy="92" r="80" fill="none" stroke="rgba(118,118,128,.14)" stroke-width="14"/><circle id="fArc" cx="92" cy="92" r="80" fill="none" stroke="var(--green)" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 503"/></svg>
       <div class="c"><b><span id="fLife">—</span><small>%</small></b><span>de vida</span></div></div>
-    <h3>HEPA + carbón activado</h3>
     <p id="fSum">—</p>
+    <p class="ft xh" id="flF">Vida útil: 1,500 h de uso normal o 6 meses, lo que pase primero. En velocidad 3 y con aire sucio se gasta más rápido; en sueño, más lento. Reinicia el contador solo cuando pongas un filtro nuevo.</p>
   </div>
-  <div class="list" style="margin-top:20px">
+  <div class="list" style="margin-top:12px">
     <div class="row"><span class="k">Horas encendido</span><span class="v" id="fH">—</span></div>
     <div class="row two"><span class="k">Desgaste<span class="sub" id="fWs">—</span></span><span class="v" id="fW">—</span></div>
     <div class="row"><span class="k">Cambio estimado</span><span class="v" id="fEst">—</span></div>
     <div class="row"><span class="k">Repuesto</span><span class="v">FRPHEPA01</span></div>
     <button class="row tap danger" id="fRst"><span class="k">Reiniciar contador</span></button>
   </div>
-  <p class="ft">Vida útil: 1,500 h de uso normal o 6 meses, lo que pase primero. En velocidad 3 y con aire sucio se gasta más rápido; en sueño, más lento. Reinicia el contador solo cuando pongas un filtro nuevo.</p>
-  <div class="hd">Prefiltro</div>
-  <div class="card pre">
+  <div class="mod"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-wind"/></svg><span>Prefiltro</span></div><div class="pre">
     <div class="mini"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" fill="none" stroke="rgba(118,118,128,.14)" stroke-width="6"/><circle id="pArc" cx="30" cy="30" r="25" fill="none" stroke="var(--tint)" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 158"/></svg><b id="pL">—</b></div>
     <div class="t"><b id="pN">—</b><span id="pD">—</span></div>
     <button class="btnp" id="pCln">Ya lo limpié</button>
-  </div>
-  <p class="ft" id="pF">Cada 14 días. Aspiradora o agua; secar por completo.</p>
+  </div><p class="mf" id="pF">Cada 14 días. Aspiradora o agua; secar por completo.</p></div>
 </section>
 
 <section class="view" id="v-ajustes" hidden>
@@ -780,7 +884,7 @@ Script.complete();
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const PROJ='amloxigjxnyhikfyoqae',SRV='Supabase',FN='https://amloxigjxnyhikfyoqae.supabase.co/functions/v1/avera-bridge',KK='avera-app-key',PK='avera-aire-v2';
 const STANDALONE=typeof window.claude==='undefined';
-const VER=13;
+const VER=14;
 const t2=n=>String(n).padStart(2,'0'),hhmm=d=>t2(d.getHours())+':'+t2(d.getMinutes());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -919,8 +1023,8 @@ function render(){
   $('#cat').textContent=a?a.n:'Sin lectura';$('#aqi').textContent=a?` · ICA ${a.v}`:'';
   gauge(a);
   const o=outNow(),oa=o!=null?aqi(o):null;
-  $('#sOut').innerHTML=oa?`<i style="background:${AQX[oa.k]}"></i>${Math.round(o)}`:'—';
-  $('#sOutL').textContent=o!=null?'Afuera':'Ver afuera';
+  $('#sOut').innerHTML=oa?`<i style="background:${AQX[oa.k]}"></i>${Math.round(o)}`:'<em class="go">Ver</em>';
+  $('#sOutL').textContent='Afuera';
   const dg=dayGood();$('#sDay').textContent=dg==null?'—':fmtHs(dg);
   const life=Math.max(0,100-s.wear/1500*100);$('#sFl').textContent=Math.round(life)+'%';$('#sFl').style.color=life<10?'var(--red)':life<25?'var(--orange)':'';
   $('#ins').textContent=LD?'Leyendo el purificador…':insight(s,a,o);if(LD)$('#cat').textContent='Midiendo';{const fc=fireClose(),ii=$('#insI');ii.classList.toggle('fz',!!fc);const w=fc?'flame':a&&a.k===0?'leaf':'wind';if(ii.dataset.w!==w){ii.dataset.w=w;ii.firstChild.firstChild.setAttribute('href','#i-'+w)}}
@@ -941,10 +1045,10 @@ function render(){
   $$('#bars button').forEach(b=>{const n=+b.dataset.m;b.classList.toggle('f',s.on&&s.mode!=='sleep'&&n<=s.speed);b.setAttribute('aria-checked',man&&n===s.speed)});
   $('#bars').classList.toggle('soft',!man);
   $('#spdS').textContent=!s.on?'Apagado':s.mode==='sleep'?'Mínima en sueño':bo?'Máxima por Turbo':man?'Manual':'La elige el purificador';
-  $('#tBo').classList.toggle('on',!!bo);$('#tBoS').textContent=bo?`Termina ${hhmm(new Date(bo))}`:'30 min a tope';
-  $('#tmRow').classList.toggle('on',!!(s.on&&s.timerAt));$('#tmV').textContent=s.on&&s.timerAt?`Apaga en ${fmtLeft(s.timerAt-Date.now())}`:'No';
+  $('#tBo').classList.toggle('on',!!bo);$('#tBoS').textContent=bo?`Hasta ${hhmm(new Date(bo))}`:'30 min';
+  $('#tmRow').classList.toggle('on',!!(s.on&&s.timerAt));$('#tmV').textContent=s.on&&s.timerAt?fmtLeft(s.timerAt-Date.now()):'No';
   $('#swAn').classList.toggle('on',s.anion);$('#swAn').setAttribute('aria-checked',s.anion);$('#anV').textContent=s.anion?'Encendido':'Apagado';
-  $('#swLk').classList.toggle('on',s.lock);$('#swLk').setAttribute('aria-checked',s.lock);$('#lkV').textContent=s.lock?'Botones bloqueados':'Apagado';
+  $('#swLk').classList.toggle('on',s.lock);$('#swLk').setAttribute('aria-checked',s.lock);$('#lkV').textContent=s.lock?'Activo':'Apagado';
   $('#upd').textContent=s.at?`Última lectura ${ago(s.at).toLowerCase()}. El purificador mide cada 10 minutos.`:'';
   if(!$('#v-inicio').hidden)dayChart();
   // filtro
@@ -1043,7 +1147,8 @@ function dayChart(){
   const pm=pts.map(p=>p.pm);
   $('#dmm').innerHTML=pm.length?`<span>Mín <b>${Math.min(...pm)}</b></span><span>Promedio <b>${Math.round(pm.reduce((a,b)=>a+b,0)/pm.length)}</b></span><span>Máx <b>${Math.max(...pm)}</b></span>`:'';
 }
-let R=24;
+let R=24,HP='aire';
+function hpSet(){$$('#v-historial .pane').forEach(p=>p.hidden=p.dataset.p!==HP);segSet($('#hp'),b=>b.dataset.p===HP);if(HP==='aire')segSet($('#rng'),b=>+b.dataset.r===R);chart();ioChart();heat()}
 function chart(){
   const t0=Date.now()-R*3600e3,pts=hist().filter(p=>p.t>=t0),pm=pts.map(p=>p.pm),avg=pm.length?Math.round(pm.reduce((a,b)=>a+b,0)/pm.length):null;
   const base=()=>{$('#cSel').textContent=R===24?'Promedio · últimas 24 h':'Promedio · 7 días';$('#cVal').textContent=avg??'—'};base();
@@ -1090,7 +1195,7 @@ function renderX(s){
   // modo inteligente
   const sm=(x&&x.smart)||{on:false,n1:'23:00',n2:'07:00'};
   $('#swSm2').setAttribute('aria-checked',!!sm.on);
-  $('#smS').textContent=smartTxt(x);$('#smS').hidden=!$('#smS').textContent;
+  {const t=smartTxt(x);$('#smS').textContent=/^Rutina en pausa/.test(t)?t:'';$('#smS').hidden=!$('#smS').textContent;}
   if(document.activeElement!==$('#n1'))$('#n1').value=sm.n1;if(document.activeElement!==$('#n2'))$('#n2').value=sm.n2;
   $('#smF').textContent=xs||STANDALONE?'Sube la velocidad cuando empeora el aire y de noche lo deja en sueño. Un cambio a mano la pausa 2 horas.'+(learnTxt(x)?' '+learnTxt(x):''):'Se configura desde la app instalada.';
   // avisos
@@ -1154,7 +1259,7 @@ function contNow(){const x=X(),c=x&&x.cont;if(!c||!c.on||!STANDALONE)return'';
 const chev='<svg class="chev" viewBox="0 0 8 13"><path d="M1 1l5.5 5.5L1 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const rowGo=(k,v,sub,act,arg)=>`<button class="row tap go${sub?' two':''}" data-act="${act}" data-arg="${esc(arg||'')}"><span class="k">${esc(k)}${sub?`<span class="sub">${esc(sub)}</span>`:''}</span><span class="v">${v||''}${chev}</span></button>`;
 function renderAuto(){
-  const x=X(),xs=XS();$('#amB').hidden=!xs;if(!xs)return;
+  const x=X(),xs=XS();$('#amB').hidden=!xs;if(!xs){$('#pkB').hidden=true;return}
   const pr=x.prefs||{},sm=x.smart||{on:false,n1:'23:00',n2:'07:00'},paused=sm.on&&x.pause&&x.pause>Date.now();
   const sp=x.spike,ct=x.cont||{},lr=x.learn,fr=x.fires,ep=localStorage.getItem(EPK);
   let h='';
@@ -1168,12 +1273,8 @@ function renderAuto(){
   else cs=x.loc?'Solo en el Valle de México':'Agrega tu zona en Ajustes';
   h+=rowH('Contingencia','',{sw:pr.cont!==false,swact:'amSw',arg:'cont',sub:cs,cls:ct.on?'warn':''});
   const sl=lr&&lr.slots&&lr.slots.length?lr.slots[0].hm:null;
-  h+=rowH('Hora pico',sl||(lr?`${lr.days||0} de 4 días`:'—'),{sub:sl?`Suele empeorar a las ${learnSlots(x)} · sube 15 min antes`:'Se calcula con 4 días completos'});
-  const fv=!fr?'—':fr.nokey?'Falta la clave':fr.bad?'Clave no válida':fr.n?`${fr.n} · a ${r1(fr.near)} km`:'Ninguno';
-  h+=rowGo('Incendios a 60 km',fv,'','amGo','afuera');
-  const pOk=ep&&'Notification' in window&&Notification.permission==='granted';
-  h+=rowGo('Avisos',pOk?'Activos':'Apagados','','amGo','ntL');
-  h+=rowGo('Siri y widget',x.siri?'Listos':'Sin configurar','','amGo','siL');
+  $('#pkB').hidden=false;
+  setH($('#pkL'),rowH(sl?'Suele empeorar':'Calculando',sl?esc(learnSlots(x)):(lr?`${lr.days||0} de 4 días`:'—'),{sub:sl?'Con la rutina prendida, sube la velocidad 15 min antes':'Sale con 4 días completos de lecturas'}));
   setH($('#amL'),h);
   $('#amF').textContent=`El purificador se lee cada 10 minutos.${ct.on&&ct.raised?' Al terminar la contingencia vuelve a como estaba.':''}`;
 }
@@ -1193,7 +1294,7 @@ function renderDays(){
   const n=14,end=dParse(today),days=[];
   for(let i=n-1;i>=0;i--){const d=new Date(end);d.setDate(d.getDate()-i);const k=dKey(d);days.push({d,k,r:D.find(r=>r.d===k)})}
   const last7=days.slice(-7).map(z=>z.r).filter(Boolean),av=wavg(last7),full7=last7.filter(FULL),under=full7.filter(r=>r.pm<=15).length;
-  const base=()=>{$('#whoS').textContent='Promedio de 7 días · límite diario 15';$('#whoV').textContent=av==null?'—':r1(av);$('#whoV').style.color=av==null?'':pmC(av)};base();
+  const base=()=>{$('#whoS').textContent='Promedio de 7 días · el límite es 15';$('#whoV').textContent=av==null?'—':r1(av);$('#whoV').style.color=av==null?'':pmC(av)};base();
   const svg=$('#whov'),W=Math.max(280,svg.clientWidth||340),H=150,pt=14,pb=20,gap=W/n,bw=gap*.56;
   const mx=Math.max(30,...days.map(z=>z.r&&z.r.pm!=null?z.r.pm:0))*1.12,y=v=>pt+(H-pt-pb)*(1-v/mx);
   let g='';days.forEach((z,i)=>{const cx=gap*i+gap/2,p=z.r&&z.r.pm;
@@ -1226,8 +1327,8 @@ function renderDays(){
   const ym=today.slice(0,7),pd=new Date(dParse(today));pd.setDate(1);pd.setMonth(pd.getMonth()-1);const pym=dKey(pd).slice(0,7);
   const month=(k,cur)=>{const M=D.filter(r=>r.d.startsWith(k));if(!M.length)return'';const MF=M.filter(FULL),u=MF.filter(r=>r.pm<=15).length,a=wavg(M),on=M.reduce((s,r)=>s+r.on,0),kw=M.reduce((s,r)=>s+r.kwh,0);
     const name=dParse(k+'-01').toLocaleDateString('es-MX',{month:'long'});
-    return`<div class="hd">${esc(name.charAt(0).toUpperCase()+name.slice(1))}${cur?'<small style="font-size:15px;font-weight:400;color:var(--sec)">hasta hoy</small>':''}</div><div class="list">`+
-      rowH('Días con lecturas',String(M.length))+rowH('PM2.5 promedio',a==null?'—':`${dot(pmC(a))}${r1(a)} µg/m³`)+rowH('Días bajo el límite de la OMS',MF.length?`${u} de ${MF.length}`:'—')+rowH('Encendido',fmtH(on))+rowH('Luz',`${money(kw*kwhRate())} · ${kw.toFixed(2)} kWh`)+'</div>'};
+    return`<div class="mod"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg><span>${esc(name.charAt(0).toUpperCase()+name.slice(1))}</span>${cur?'<em>hasta hoy</em>':''}</div><div class="list">`+
+      rowH('Días con lecturas',String(M.length))+rowH('PM2.5 promedio',a==null?'—':`${dot(pmC(a))}${r1(a)} µg/m³`)+rowH('Días bajo el límite de la OMS',MF.length?`${u} de ${MF.length}`:'—')+rowH('Encendido',fmtH(on))+rowH('Luz',`${money(kw*kwhRate())} · ${kw.toFixed(2)} kWh`)+'</div></div>'};
   setH($('#msB'),month(ym,true)+month(pym,false));
   // luz
   const rate=kwhRate(),per=w=>w*24*30/1000;
@@ -1240,17 +1341,21 @@ function renderDays(){
 
 /* hojas */
 function sheet(title,opts){
+  $('#sheetX').textContent='Cancelar';
   $('#sheetG').innerHTML=(title?`<div class="ttl">${esc(title)}</div>`:'')+opts.map((o,k)=>`<button class="opt${o.red?' red':''}${o.sel?' sel':''}" data-k="${k}">${esc(o.t)}</button>`).join('');
   $('#sheetG').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{closeSheet();opts[+b.dataset.k].f()});
   if(!title)$('#sheetG').querySelector('.opt')&&($('#sheetG').querySelector('.opt').style.borderTop='0');
   $('#scrim').classList.add('show');$('#sheet').classList.add('show');$('#sheetX').hidden=false;
 }
+function info(t,txt){$('#sheetG').innerHTML=`<div class="ttl it">${esc(t)}</div><div class="txt l">${esc(txt)}</div>`;$('#sheetX').textContent='Listo';$('#sheetX').hidden=false;$('#scrim').classList.add('show');$('#sheet').classList.add('show')}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.inf');if(!b)return;e.preventDefault();e.stopPropagation();const mh=b.closest('.mh'),t=mh?mh.textContent.trim():'';info(t,b.dataset.info.split(',').map(q=>{const el=$(q);return el?el.textContent.trim():''}).filter(Boolean).join('\n\n'))});
 function closeSheet(){$('#scrim').classList.remove('show');$('#sheet').classList.remove('show')}
 $('#scrim').onclick=$('#sheetX').onclick=closeSheet;
 let hudT=0;function hud(m){const h=$('#hud');h.textContent=m;h.classList.add('show');clearTimeout(hudT);hudT=setTimeout(()=>h.classList.remove('show'),2000)}
 
 /* clave (app instalada) */
 function askKey(msg){
+  $('#sheetX').textContent='Cancelar';
   $('#sheetG').innerHTML=`<div class="ttl" style="font-size:17px;font-weight:600;color:#000;padding-bottom:4px">Clave</div><div class="ttl" style="padding-top:0">${localStorage.getItem('avera-claimed')?'Escribe tu clave.':'La primera clave que escribas queda guardada. Mínimo 6 caracteres.'}</div>
   <form class="fld" id="kf"><input id="ki" type="password" autocomplete="current-password" minlength="6" required aria-label="Clave"><div class="err" id="ke">${esc(msg||'')}</div></form><button class="opt sel" id="kok">Entrar</button>`;
   $('#scrim').classList.add('show');$('#sheet').classList.add('show');
@@ -1517,11 +1622,12 @@ $('#kwhIn').value=P.kwh;$('#kwhIn').onchange=e=>{const v=parseFloat(e.target.val
 $('#rfr').onclick=$('#cRf').onclick=()=>{if(STANDALONE&&!localStorage.getItem(KK)){askKey();return}refresh(true);load()};
 $('#cKey').onclick=()=>{localStorage.removeItem(KK);live=false;render();askKey()};
 $$('#rng button').forEach(b=>b.onclick=()=>{R=+b.dataset.r;segSet($('#rng'),x=>x===b);chart();ioChart()});
+$$('#hp button').forEach(b=>b.onclick=()=>{if(HP===b.dataset.p)return;HP=b.dataset.p;hpSet();window.scrollTo({top:0})});
 $('#spec').innerHTML=[['Modelo','PHEPA01'],['CADR','200 m³/h'],['Área','14–30 m²'],['Consumo','menos de 40 W'],['Ruido máx.','57 dB'],['Voltaje','110–120 V'],['Filtro','HEPA + carbón'],['Peso','5 kg']].map(r=>`<div class="row"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`).join('');
 
 /* navegación */
 const VIEWS=['inicio','historial','filtro','ajustes','afuera'];
-function showNow(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';VIEWS.forEach(n=>$('#v-'+n).hidden=n!==v);{const B=document.body.classList;[...B].filter(c=>c.startsWith('vw-')).forEach(c=>B.remove(c));B.add('vw-'+v)}$$('.tabs a').forEach(a=>a.classList.toggle('cur',a.dataset.t===(v==='afuera'?'inicio':v)));window.scrollTo(0,0);render();if(v==='afuera')outOpen();if(v==='historial'){segSet($('#rng'),b=>+b.dataset.r===R);histOut()}return v}
+function showNow(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';VIEWS.forEach(n=>$('#v-'+n).hidden=n!==v);{const B=document.body.classList;[...B].filter(c=>c.startsWith('vw-')).forEach(c=>B.remove(c));B.add('vw-'+v)}$$('.tabs a').forEach(a=>a.classList.toggle('cur',a.dataset.t===(v==='afuera'?'inicio':v)));window.scrollTo(0,0);render();if(v==='afuera')outOpen();if(v==='historial'){hpSet();histOut()}return v}
 function show(e){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(e&&!rm&&document.startViewTransition&&!document.hidden){try{document.startViewTransition(showNow);return}catch(_){}}
   const v=showNow();if(e&&!rm){const el=$('#v-'+v);el.classList.remove('vin');void el.offsetWidth;el.classList.add('vin')}}
