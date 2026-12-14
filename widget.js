@@ -9,7 +9,7 @@ const fam = config.widgetFamily || "medium";
 
 const qp = (typeof args !== "undefined" && args.queryParameters) || {};
 if (qp.do === "turbo") {
-  let msg = "No pude hablar con el purificador.";
+  let msg = "No hay conexión con el purificador.";
   try { const r = new Request(BASE + "&do=turbo"); r.timeoutInterval = 20; msg = await r.loadString(); } catch (e) { /* sin red */ }
   const al = new Alert(); al.title = "Turbo"; al.message = msg; al.addAction("Listo"); await al.present();
 }
