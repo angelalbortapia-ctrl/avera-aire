@@ -42,6 +42,11 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .row.btn .k{color:var(--blue)}
 .row.danger .k{color:var(--red)}
 .row:active.tap{background:#e5e5ea}
+.row.two{min-height:60px;padding-top:9px;padding-bottom:9px}
+.sub{display:block;font-size:13px;line-height:18px;color:var(--sec);letter-spacing:-.08px;margin-top:2px}
+.row .v i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.row.dis .k{color:var(--ter)}
+.sheet .txt{padding:0 16px 14px;font-size:13px;color:var(--sec);text-align:center;letter-spacing:-.08px}
 .row input[type=time],.row input[type=number],.row input[type=text]{border:0;background:var(--fill);border-radius:7px;padding:6px 10px;text-align:right;min-width:0;font-variant-numeric:tabular-nums}
 .row input[type=time]{-webkit-appearance:none;appearance:none;min-height:34px}
 .row input[type=time]::-webkit-calendar-picker-indicator{display:none}
@@ -138,6 +143,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
     <div class="sparkl"><span id="spL">24 h</span><span id="spR">Ahora</span></div>
   </div>
 
+  <div class="list" style="margin-top:20px" id="outL" hidden><button class="row tap two" id="outRow"><span class="k"><span id="outK">Aire de afuera</span><span class="sub" id="outS"></span></span><span class="v" id="outV"></span><svg class="chev" viewBox="0 0 8 13"><path d="M1 1l5.5 5.5L1 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   <div class="hd">Purificador</div>
   <div class="card">
     <div class="pw"><button class="pbtn" id="pwr" aria-label="Encendido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button>
@@ -146,6 +152,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
       <button role="radio" data-m="auto">Auto</button><button role="radio" data-m="1">1</button><button role="radio" data-m="2">2</button><button role="radio" data-m="3">3</button><button role="radio" data-m="sleep">Sueño</button></div></div>
   </div>
   <div class="list" style="margin-top:20px">
+    <div class="row two"><span class="k">Modo inteligente<span class="sub" id="smS"></span></span><button class="sw" role="switch" id="swSm" aria-checked="false" aria-label="Modo inteligente"></button></div>
     <button class="row tap" id="tmRow"><span class="k">Temporizador</span><span class="v" id="tmV">No</span><svg class="chev" viewBox="0 0 8 13"><path d="M1 1l5.5 5.5L1 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="row"><span class="k">Ionizador</span><button class="sw" role="switch" id="swAn" aria-checked="false" aria-label="Ionizador"></button></div>
     <div class="row"><span class="k">Bloqueo de botones</span><button class="sw" role="switch" id="swLk" aria-checked="false" aria-label="Bloqueo de botones"></button></div>
@@ -165,9 +172,9 @@ button{background:none;border:0;padding:0;cursor:pointer}
   <div class="list" id="sum"></div>
   <div class="hd">Tiempo por nivel</div>
   <div class="list" id="lv"></div>
-  <div class="hd">Energía</div>
-  <div class="list" id="en"></div>
-  <p class="ft">43 W a velocidad máxima. Estimado con 75% de uso.</p>
+  <div class="hd" id="wkH">Últimos 7 días</div>
+  <div class="list" id="wk"></div>
+  <p class="ft">Luz estimada por velocidad: 8 W en sueño, 15 W en 1, 26 W en 2 y 43 W en 3.</p>
 </section>
 
 <section class="view" id="v-filtro" hidden>
@@ -190,7 +197,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
     <div class="row"><span class="k">Siguiente</span><span class="v" id="pN">—</span></div>
     <button class="row tap btn" id="pCln"><span class="k">Marcar como limpio</span></button>
   </div>
-  <p class="ft">Cada 2 semanas. Aspiradora o agua; secar por completo.</p>
+  <p class="ft" id="pF">Cada 14 días. Aspiradora o agua; secar por completo.</p>
 </section>
 
 <section class="view" id="v-ajustes" hidden>
@@ -203,8 +210,22 @@ button{background:none;border:0;padding:0;cursor:pointer}
     <div class="row" style="display:block;padding:0"><div class="days" id="days"></div></div>
   </div>
   <p class="ft">Se ejecuta en el servidor.</p>
+  <div class="hd">Modo inteligente</div>
+  <div class="list">
+    <div class="row"><span class="k">Activar</span><button class="sw" role="switch" id="swSm2" aria-checked="false" aria-label="Modo inteligente"></button></div>
+    <label class="row"><span class="k">Noche desde</span><input type="time" id="n1" value="23:00"></label>
+    <label class="row"><span class="k">Hasta</span><input type="time" id="n2" value="07:00"></label>
+  </div>
+  <p class="ft" id="smF">Sube la velocidad cuando empeora el aire y de noche la baja. Si la cambias a mano, se pausa 2 horas.</p>
+  <div class="hd">Avisos</div>
+  <div class="list" id="ntL"></div>
+  <p class="ft" id="ntF"></p>
+  <div class="hd">Siri</div>
+  <div class="list" id="siL"></div>
+  <p class="ft" id="siF"></p>
   <div class="hd">General</div>
   <div class="list">
+    <button class="row tap" id="locRow"><span class="k">Zona</span><span class="v" id="locV">—</span><svg class="chev" viewBox="0 0 8 13"><path d="M1 1l5.5 5.5L1 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <label class="row"><span class="k">Habitación</span><input type="text" id="roomIn" maxlength="24" autocomplete="off"></label>
     <label class="row"><span class="k">Tarifa por kWh</span><input type="number" id="kwhIn" inputmode="decimal" step="0.01" min="0"></label>
   </div>
@@ -293,8 +314,13 @@ const T={
   async send(code,value){if(STANDALONE)return api({app:'send',code,value});return sql(`select avera.send(${q(code)}, ${q(JSON.stringify(value))}::jsonb)`)},
   async timer(h){if(STANDALONE)return api({app:'timer',hours:h});return sql(`select avera.timer(${+h})`)},
   async sched(s){if(STANDALONE)return api({app:'sched',sched:s});return sql(`select avera.set_schedule(${q(JSON.stringify(s))}::jsonb)`)},
-  async refresh(){if(STANDALONE)return api({app:'refresh'});return sql('select avera.refresh()')}
+  async refresh(){if(STANDALONE)return api({app:'refresh'});return sql('select avera.refresh()')},
+  set:o=>api(Object.assign({app:'set'},o)),loc:o=>api(Object.assign({app:'loc'},o)),
+  push:o=>api(Object.assign({app:'push'},o)),siri:o=>api(Object.assign({app:'siri'},o))
 };
+const X=()=>(snap&&snap.x)||null;
+const XS=()=>STANDALONE&&!!X();   // funciones que solo da la app instalada
+const kwhRate=()=>{const x=X();return x&&x.prefs&&typeof x.prefs.kwh==='number'?x.prefs.kwh:P.kwh};
 
 /* órdenes */
 function cmdsFor(code,val){
@@ -330,9 +356,16 @@ async function load(){
   if(!STANDALONE&&!mcp)return;
   if(STANDALONE&&!localStorage.getItem(KK))return;
   $('#rfr').classList.add('spin');
-  loading=(async()=>{try{const s=await T.snapshot();if(s){snap=s;spec=(s.state&&s.state.spec)||spec;live=!!(s.linked&&s.state&&s.state.norm&&!s.state.error);err=s.state&&s.state.error?'Error del servidor':'';P.snap=s;saveP();checkCmds(s)}}
+  loading=(async()=>{try{const s=await T.snapshot();if(s){snap=s;spec=(s.state&&s.state.spec)||spec;live=!!(s.linked&&s.state&&s.state.norm&&!s.state.error);err=s.state&&s.state.error?'Error del servidor':'';P.snap=s;saveP();checkCmds(s);afterLoad(s)}}
     catch(e){onErr(e)}finally{loading=null;$('#rfr').classList.remove('spin');render()}})();
   return loading;
+}
+function afterLoad(s){const x=s.x;if(!x||!STANDALONE)return;const pr=x.prefs||{};
+  if(!P.mig2){P.mig2=1;saveP();const o={room:P.room,kwh:P.kwh};if(!pr.pre_at&&P.pre>1.7e12&&P.pre<=Date.now())o.pre_at=P.pre;T.set(o).catch(()=>{P.mig2=0;saveP()})}
+  else{if(pr.room&&document.activeElement!==$('#roomIn')){P.room=pr.room;$('#roomIn').value=pr.room}if(typeof pr.kwh==='number'&&document.activeElement!==$('#kwhIn')){P.kwh=pr.kwh;$('#kwhIn').value=pr.kwh}}
+  if(pr.pre_at)P.pre=pr.pre_at;saveP();
+  if(x.push===0&&localStorage.getItem(EPK))localStorage.removeItem(EPK);
+  if(!x.siri&&localStorage.getItem(SIK))localStorage.removeItem(SIK);
 }
 let seen=0;
 function checkCmds(s){const c=(s.commands||[]).filter(x=>x.done&&x.id>seen);if(!seen){seen=Math.max(0,...(s.commands||[]).map(x=>x.id));return}
@@ -377,7 +410,8 @@ function render(){
   $('#fLife').textContent=Math.round(life);$('#fBar').style.width=life+'%';$('#fBar').style.background=life<10?'var(--red)':life<25?'var(--orange)':'var(--label)';
   $('#fH').textContent=`${Math.round(s.filterH).toLocaleString('es-MX')} de 1,500 h`;
   const rem=Math.max(0,1500-s.filterH);$('#fEst').textContent=rem<=0?'Ya':new Date(Date.now()+rem/12*864e5).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'});
-  const pd=Math.floor((Date.now()-P.pre)/864e5),pl=14-pd;
+  const x=X(),pdays=(x&&x.prefs&&x.prefs.pre_days)||14,pre=(x&&x.prefs&&x.prefs.pre_at)||P.pre;
+  const pd=Math.floor((Date.now()-pre)/864e5),pl=pdays-pd;$('#pF').textContent=`Cada ${pdays} días. Aspiradora o agua; secar por completo.`;
   $('#pD').textContent=pd<1?'Hoy':pd===1?'Ayer':`Hace ${pd} días`;$('#pN').textContent=pl<=0?'Ya':pl===1?'Mañana':`En ${pl} días`;$('#pN').style.color=pl<=0?'var(--red)':'';
   // ajustes
   const sc=s.sched;$('#swSc').setAttribute('aria-checked',!!sc.on);
@@ -387,7 +421,58 @@ function render(){
   $('#cLr').textContent=ago(s.at);
   $('#cMsg').textContent=err&&!live?err:'';
   $('#cKey').hidden=!STANDALONE;
+  renderX(s,a);
   if(!$('#v-historial').hidden)chart();
+}
+const setH=(el,h)=>{if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}};
+const OUTTIP=['Buen momento para ventilar','Ventila poco rato','Cierra las ventanas','Cierra las ventanas','Cierra las ventanas','Cierra las ventanas'];
+const NT=[['pm','Aire de la casa malo'],['out','Aire de afuera malo'],['pre','Limpiar el prefiltro'],['filter','Cambiar el filtro'],['off','Purificador sin señal'],['week','Resumen del domingo']];
+const SIRI=[['on','Prender','Prende el purificador'],['off','Apagar','Apaga el purificador'],['1','Velocidad 1','Purificador en 1'],['2','Velocidad 2','Purificador en 2'],['3','Velocidad 3','Purificador en 3'],['auto','Automático','Purificador en automático'],['noche','Modo noche','Purificador en modo noche'],['inteligente','Modo inteligente','Purificador inteligente'],['estado','Cómo está el aire','Cómo está el aire']];
+const EPK='avera-push-ep',SIK='avera-siri';
+const rowH=(k,v,o={})=>`<${o.tap?'button':'div'} class="row${o.tap?' tap':''}${o.cls?' '+o.cls:''}${o.sub?' two':''}"${o.act?` data-act="${o.act}"`:''}${o.arg!=null?` data-arg="${esc(o.arg)}"`:''}><span class="k">${esc(k)}${o.sub?`<span class="sub">${esc(o.sub)}</span>`:''}</span>${o.sw!=null?`<button class="sw" role="switch" aria-checked="${!!o.sw}" aria-label="${esc(k)}" data-act="${o.swact}" data-arg="${esc(o.arg)}"></button>`:v?`<span class="v">${v}</span>`:''}</${o.tap?'button':'div'}>`;
+function smartTxt(x){
+  if(!x||!x.smart||!x.smart.on)return STANDALONE?'Ajusta la velocidad según el aire':'Se activa desde la app instalada';
+  if(x.pause&&x.pause>Date.now())return`En pausa hasta las ${hhmm(new Date(x.pause))} porque la cambiaste a mano`;
+  return`Activo. De ${x.smart.n1} a ${x.smart.n2} lo baja para dormir`;
+}
+function renderX(s){
+  const x=X(),xs=XS();
+  // afuera
+  const o=x&&x.out;
+  $('#outL').hidden=!(xs||(x&&x.loc));
+  if(x&&x.loc){const oa=o&&typeof o.pm25==='number'?aqi(o.pm25):null;
+    $('#outK').textContent='Afuera · '+x.loc;
+    $('#outS').textContent=oa?OUTTIP[oa.k]+(s.pm!=null&&oa.k===0&&s.pm>o.pm25+5?', está más limpio que adentro':''):'Sin datos todavía';
+    $('#outV').innerHTML=oa?`<i style="background:${oa.c}"></i>${Math.round(o.pm25)} µg/m³`:'';
+  }else{$('#outK').textContent='Aire de afuera';$('#outS').textContent='Agrega tu colonia o alcaldía';$('#outV').innerHTML=''}
+  $('#locV').textContent=x&&x.loc?x.loc:'Agregar';
+  // modo inteligente
+  const sm=(x&&x.smart)||{on:false,n1:'23:00',n2:'07:00'};
+  $('#swSm').setAttribute('aria-checked',!!sm.on);$('#swSm2').setAttribute('aria-checked',!!sm.on);
+  $('#smS').textContent=smartTxt(x);
+  if(document.activeElement!==$('#n1'))$('#n1').value=sm.n1;if(document.activeElement!==$('#n2'))$('#n2').value=sm.n2;
+  $('#smF').textContent=xs||STANDALONE?'Sube la velocidad cuando empeora el aire y de noche la baja. Si la cambias a mano, se pausa 2 horas.':'Se configura desde la app instalada.';
+  // avisos
+  const ntL=$('#ntL'),ep=localStorage.getItem(EPK);
+  const can='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+  const inst=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+  let h='',f='';
+  if(!xs){h='';f=STANDALONE?'':'Se activan desde la app instalada.'}
+  else if(!can||!inst){h=rowH('Activar avisos','',{cls:'dis'});f='Primero agrega la app a tu pantalla de inicio: en Safari toca Compartir y luego Agregar a inicio. Necesita iOS 16.4 o más nuevo.'}
+  else if(Notification.permission==='denied'){h=rowH('Activar avisos','',{cls:'dis'});f='Los avisos están bloqueados. Actívalos en Configuración, Notificaciones, Avera Aire.'}
+  else if(ep&&Notification.permission==='granted'){const nf=(x.prefs&&x.prefs.notif)||{};
+    h=NT.map(([k,l])=>rowH(l,'',{sw:nf[k]!==false,swact:'nt',arg:k})).join('')+rowH('Enviar prueba','',{tap:1,cls:'btn',act:'ntTest'})+rowH('Desactivar avisos','',{tap:1,cls:'danger',act:'ntOff'});
+    f='Llegan aunque la app esté cerrada. El resumen sale los domingos en la noche.'}
+  else{h=rowH('Activar avisos','',{tap:1,cls:'btn',act:'ntOn'});f='Te aviso cuando el aire se pone malo, cuando toca limpiar el prefiltro o cambiar el filtro, y los domingos con el resumen de la semana.'}
+  ntL.hidden=!h;setH(ntL,h);$('#ntF').textContent=f;
+  // siri
+  const siL=$('#siL'),tok=localStorage.getItem(SIK);h='';
+  if(!xs)f=STANDALONE?'':'Se configura desde la app instalada.';
+  else if(tok){h=SIRI.map(([d,l,n])=>rowH(l,'Copiar',{tap:1,act:'siCopy',arg:d,sub:'Atajo: '+n})).join('')+rowH('Desactivar enlaces','',{tap:1,cls:'danger',act:'siOff'});
+    f='Para cada frase: abre Atajos, toca +, busca «URL» y elige «Obtener contenido de URL». Pega el enlace y agrega «Mostrar resultado». Ponle al atajo el nombre de arriba y díselo a Siri. Cada enlace sirve como clave, no lo compartas.'}
+  else if(x.siri){h=rowH('Crear enlaces nuevos','',{tap:1,cls:'btn',act:'siNew'})+rowH('Desactivar enlaces','',{tap:1,cls:'danger',act:'siOff'});f='Ya hay enlaces hechos en otro teléfono. Si creas nuevos, los anteriores dejan de servir.'}
+  else{h=rowH('Crear enlaces','',{tap:1,cls:'btn',act:'siNew'});f='Para decirle a Siri «Purificador en 3» o «Apaga el purificador». Se hace una vez con la app Atajos.'}
+  siL.hidden=!h;setH(siL,h);$('#siF').textContent=f;
 }
 function spark(){
   const svg=$('#spark'),W=svg.clientWidth||320,H=56,h=hist().filter(p=>p.t>Date.now()-24*3600e3);
@@ -431,9 +516,18 @@ function chart(){
   rows('#sum',[['Promedio',avg!=null?avg+' µg/m³':'—'],['Máximo',hi?`${mxp} µg/m³ · ${R===24?t2(new Date(hi.t).getHours())+':00':new Date(hi.t).toLocaleDateString('es-MX',{weekday:'short',day:'numeric'})}`:'—'],['Mínimo',pm.length?Math.min(...pm)+' µg/m³':'—']]);
   const cnt=[0,0,0,0,0,0];pts.forEach(p=>cnt[aqi(p.pm).k]++);
   $('#lv').innerHTML=AQ.map((b,k)=>[b,k]).filter(([b,k])=>k<2||cnt[k]).map(([b,k])=>`<div class="row"><span class="k"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(${b[4]});margin-right:10px;vertical-align:1px"></span>${b[3]}</span><span class="v">${cnt[k]} h</span></div>`).join('');
-  const onH=pts.filter(p=>p.on).length,kw=onH*43*.75/1000,per=pts.length?720/Math.max(1,R):0;
-  rows('#en',[['Horas encendido',onH+' h'],['Consumo',kw.toFixed(2)+' kWh'],['Costo',money(kw*P.kwh)],['Costo al mes',money(kw*P.kwh*(720/R))]]);
+  const w=week(),s=cur(),life=Math.max(0,100-s.filterH/1500*100);
+  $('#wkH').textContent=w.span&&w.span<6.5*86400?'Desde el '+new Date(Date.now()-w.span*1e3).toLocaleDateString('es-MX',{day:'numeric',month:'short'}):'Últimos 7 días';
+  rows('#wk',w.span?[['Encendido',fmtH(w.on)],['Aire promedio',w.pm!=null?`${Math.round(w.pm)} µg/m³ · ${aqi(w.pm).n}`:'—'],['Luz',`${w.kwh.toFixed(2)} kWh · ${money(w.kwh*kwhRate())}`],['Luz al mes',money(w.kwh*kwhRate()*(30*86400/Math.max(w.span,3600)))],['Filtro',`${Math.round(life)}% · quedan ${Math.round(Math.max(0,1500-s.filterH)).toLocaleString('es-MX')} h`]]:[['Sin datos todavía','']]);
 }
+const WATT=(m,sp)=>/sleep/i.test(m||'')?8:String(sp)==='1'?15:String(sp)==='3'?43:26;
+function week(){
+  const now=Date.now()/1e3,t0=now-7*86400,e=((snap&&snap.history)||[]).filter(r=>r[0]>=t0).sort((a,b)=>a[0]-b[0]);
+  let on=0,wh=0,ps=0,pw=0;
+  e.forEach((r,i)=>{const dt=Math.min(900,(i+1<e.length?e[i+1][0]:now)-r[0]);if(dt<=0)return;if(r[2]){on+=dt;wh+=WATT(r[4],r[3])*dt/3600}if(typeof r[1]==='number'){ps+=r[1]*dt;pw+=dt}});
+  return{on:on/3600,kwh:wh/1000,pm:pw?ps/pw:null,span:e.length?now-e[0][0]:0};
+}
+const fmtH=h=>h<1?Math.round(h*60)+' min':(Math.round(h*10)/10).toLocaleString('es-MX')+' h';
 const money=n=>'$'+n.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
 
 /* hojas */
@@ -463,19 +557,68 @@ function askKey(msg){
 /* controles */
 $('#pwr').onclick=()=>{const s=cur();send('switch',!s.on)};
 $$('#modes button').forEach(b=>b.onclick=()=>{const m=b.dataset.m,s=cur();if(s.on&&s.mode===m)return;
+  const x=X();if(x&&x.smart&&x.smart.on&&STANDALONE)x.pause=Date.now()+2*3600e3;
   act('mode','mode',m,async()=>{if(!s.on){OV('switch',true);await T.send(fn(['switch'])?.code||'switch',true)}for(const [c,v] of cmdsFor('mode',m))await T.send(c,v)})});
 $('#swAn').onclick=()=>send('anion',!cur().anion);
 $('#swLk').onclick=()=>send('lock',!cur().lock);
 $('#tmRow').onclick=()=>{const s=cur();sheet('Apagar en',[1,2,4,8].map(h=>({t:h+(h===1?' hora':' horas'),f:()=>act('timer','timer',Date.now()+h*3600e3,()=>T.timer(h))})).concat(s.timerAt?[{t:'Quitar temporizador',red:1,f:()=>act('timer','timer',0,()=>T.timer(0))}]:[]))};
 $('#fRst').onclick=()=>sheet('Hazlo solo con un filtro nuevo.',[{t:'Reiniciar contador',red:1,f:()=>act('filter','filter',0,()=>T.send('filter_reset',true))}]);
-$('#pCln').onclick=()=>{P.pre=Date.now();saveP();render();hud('Listo')};
+$('#pCln').onclick=()=>{P.pre=Date.now();saveP();const x=X();if(XS()){x.prefs=Object.assign({},x.prefs,{pre_at:P.pre});T.set({pre:'now'}).catch(e=>onErr(e,true))}render();hud('Listo')};
+async function xdo(mut,call,ok){if(!XS()){hud('Desde la app instalada');return}const x=X();mut&&mut(x);render();
+  try{const j=await call();if(ok)hud(typeof ok==='function'?ok(j):ok);return j}catch(e){onErr(e,true)}finally{load()}}
+const smartSet=o=>xdo(x=>{x.smart=Object.assign({},x.smart,o);if(o.on)x.pause=null},()=>T.set({smart:o}),o.on===true?'Modo inteligente activado':o.on===false?'Modo inteligente apagado':'Guardado');
+$('#swSm').onclick=$('#swSm2').onclick=()=>{const x=X();smartSet({on:!(x&&x.smart&&x.smart.on)})};
+['#n1','#n2'].forEach((id,i)=>$(id).onchange=e=>{if(/^\d\d:\d\d$/.test(e.target.value))smartSet({[i?'n2':'n1']:e.target.value})});
+function formSheet(o){
+  $('#sheetG').innerHTML=`<div class="ttl" style="font-size:17px;font-weight:600;color:#000;padding-bottom:4px">${esc(o.title)}</div><div class="txt">${esc(o.text)}</div>
+  <form class="fld" id="ff"><input id="fi" type="text" autocomplete="off" enterkeyhint="done" placeholder="${esc(o.ph||'')}" value="${esc(o.val||'')}" aria-label="${esc(o.title)}"><div class="err" id="fe"></div></form><button class="opt sel" id="fok">${esc(o.btn)}</button>`;
+  $('#scrim').classList.add('show');$('#sheet').classList.add('show');
+  const go=async e=>{e&&e.preventDefault();$('#fok').disabled=true;$('#fe').textContent='';const m=await o.submit($('#fi').value.trim());$('#fok')&&($('#fok').disabled=false);if(m)$('#fe').textContent=m;else closeSheet()};
+  $('#ff').onsubmit=go;$('#fok').onclick=go;setTimeout(()=>$('#fi').focus(),300);
+}
+function askLoc(){formSheet({title:'Tu zona',text:'Solo la colonia o la alcaldía. Sirve para comparar con el aire de afuera.',ph:'Ej. Coyoacán',val:'',btn:'Guardar',submit:async v=>{
+  if(v.length<3)return'Escribe al menos 3 letras';
+  try{const j=await T.loc({q:v});const x=X();x.loc=j.name;x.out=j.out||null;render();hud(j.name);load();return''}
+  catch(e){return{no_encontrada:'No la encontré. Prueba con la alcaldía.',corto:'Escribe al menos 3 letras',red:'Sin internet'}[e.code]||'No se pudo guardar'}}})}
+function locMenu(){const x=X();if(!XS()){hud('Desde la app instalada');return}if(!x.loc){askLoc();return}
+  sheet(x.loc,[{t:'Cambiar zona',f:askLoc},{t:'Quitar zona',red:1,f:()=>xdo(x=>{x.loc=null;x.out=null},()=>T.loc({clear:true}),'Zona quitada')}])}
+$('#outRow').onclick=$('#locRow').onclick=locMenu;
+const u8=b=>{const s=atob(b.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((b.length+3)%4));return Uint8Array.from(s,c=>c.charCodeAt(0))};
+async function pushOn(){
+  let perm;try{perm=await Notification.requestPermission()}catch(e){perm='default'}
+  if(perm!=='granted'){render();hud('Sin permiso para avisos');return}
+  try{
+    const reg=await navigator.serviceWorker.ready;let key=X()&&X().vapid;if(!key)key=(await T.push({key:true})).key;
+    let sub=await reg.pushManager.getSubscription();
+    if(sub){const k=sub.options&&sub.options.applicationServerKey;const kb=k?new Uint8Array(k):null,want=u8(key);if(!kb||kb.length!==want.length||kb.some((v,i)=>v!==want[i])){await sub.unsubscribe();sub=null}}
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(key)});
+    const j=sub.toJSON();await T.push({sub:{endpoint:j.endpoint,keys:j.keys}});localStorage.setItem(EPK,j.endpoint);
+    const x=X();if(x)x.push=Math.max(1,x.push||0);render();hud('Avisos activados');
+    T.push({test:j.endpoint}).catch(()=>{});
+  }catch(e){hud('No se pudieron activar');render()}finally{load()}
+}
+async function pushOff(){const ep=localStorage.getItem(EPK);localStorage.removeItem(EPK);render();
+  try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe()}catch(e){}
+  try{if(ep)await T.push({off:ep});hud('Avisos desactivados')}catch(e){onErr(e,true)}finally{load()}}
+async function copy(t){try{await navigator.clipboard.writeText(t);hud('Enlace copiado')}catch(e){
+  $('#sheetG').innerHTML=`<div class="ttl">Copia el enlace</div><div class="fld"><input id="ci" type="text" readonly value="${esc(t)}"></div>`;$('#scrim').classList.add('show');$('#sheet').classList.add('show');setTimeout(()=>{const i=$('#ci');i.focus();i.select()},300)}}
+async function siriNew(){const j=await xdo(x=>{x.siri=true},()=>T.siri({}),'Enlaces listos');if(j&&j.token){localStorage.setItem(SIK,j.token);render()}}
+$('#v-ajustes').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,arg=b.dataset.arg;
+  if(a==='ntOn')pushOn();
+  else if(a==='ntOff')sheet('Dejarás de recibir avisos en este teléfono.',[{t:'Desactivar avisos',red:1,f:pushOff}]);
+  else if(a==='ntTest'){const ep=localStorage.getItem(EPK);T.push({test:ep}).then(()=>hud('Prueba enviada')).catch(()=>hud('No llegó. Desactiva y vuelve a activar.'))}
+  else if(a==='nt'){const x=X(),nf=Object.assign({},x.prefs&&x.prefs.notif);nf[arg]=nf[arg]===false;xdo(x=>{x.prefs=Object.assign({},x.prefs,{notif:nf})},()=>T.set({notif:{[arg]:nf[arg]}}))}
+  else if(a==='siNew'){if(X()&&X().siri)sheet('Los enlaces anteriores dejan de servir.',[{t:'Crear enlaces nuevos',f:siriNew}]);else siriNew()}
+  else if(a==='siOff')sheet('Siri ya no podrá controlar el purificador.',[{t:'Desactivar enlaces',red:1,f:()=>{localStorage.removeItem(SIK);xdo(x=>{x.siri=false},()=>T.siri({off:true}),'Enlaces desactivados')}}]);
+  else if(a==='siCopy'){const t=localStorage.getItem(SIK);if(t)copy(`${FN}?s=${encodeURIComponent(t)}&do=${encodeURIComponent(arg)}`)}
+});
 const pushSch=ns=>act('sched','sched',ns,()=>T.sched(ns));
 $('#swSc').onclick=()=>{const s=cur().sched;pushSch({...s,on:!s.on})};
 ['#scA','#scB'].forEach((id,i)=>$(id).onchange=e=>{const s=cur().sched;if(/^\d\d:\d\d$/.test(e.target.value))pushSch({...s,[i?'b':'a']:e.target.value})});
 $('#days').innerHTML=['L','M','M','J','V','S','D'].map((d,k)=>`<button data-i="${k}" aria-label="${['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'][k]}">${d}</button>`).join('');
 $('#days').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=cur().sched,d=s.d.slice();d[b.dataset.i]=d[b.dataset.i]?0:1;pushSch({...s,d})};
-$('#roomIn').value=P.room;$('#roomIn').onchange=e=>{P.room=e.target.value.trim()||'Recámara';saveP();render()};
-$('#kwhIn').value=P.kwh;$('#kwhIn').onchange=e=>{const v=parseFloat(e.target.value);if(v>=0){P.kwh=v;saveP();render()}};
+$('#roomIn').value=P.room;$('#roomIn').onchange=e=>{P.room=e.target.value.trim()||'Recámara';saveP();render();if(XS()){X().prefs.room=P.room;T.set({room:P.room}).catch(()=>{})}};
+$('#kwhIn').value=P.kwh;$('#kwhIn').onchange=e=>{const v=parseFloat(e.target.value);if(v>=0&&v<100){P.kwh=v;saveP();if(XS()){X().prefs.kwh=v;T.set({kwh:v}).catch(()=>{})}render()}};
 $('#rfr').onclick=$('#cRf').onclick=()=>{if(STANDALONE&&!localStorage.getItem(KK)){askKey();return}refresh(true);load()};
 $('#cKey').onclick=()=>{localStorage.removeItem(KK);live=false;render();askKey()};
 $$('#rng button').forEach(b=>b.onclick=()=>{R=+b.dataset.r;segSet($('#rng'),x=>x===b);chart()});

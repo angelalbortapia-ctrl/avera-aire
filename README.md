@@ -4,11 +4,16 @@ App personal para el purificador Avera PHEPA01. Se instala en el iPhone desde Sa
 
 - Encendido, Auto, velocidades 1–3, Sueño, temporizador, ionizador, bloqueo y programación.
 - PM2.5 en vivo con índice EPA, historial por hora (24 h y 7 días), consumo, vida del filtro y prefiltro.
+- Modo inteligente: sube la velocidad cuando empeora el aire y la baja de noche. Se pausa 2 horas si la cambias a mano.
+- Aire de afuera de tu zona (Open-Meteo) para saber cuándo ventilar o cerrar ventanas.
+- Avisos en el iPhone (Web Push, iOS 16.4+ con la app en la pantalla de inicio): aire malo, prefiltro, filtro, sin señal y resumen del domingo.
+- Siri con la app Atajos: un enlace por orden («Purificador en 3», «Apaga el purificador», «Cómo está el aire»).
 - Habla con un puente en Supabase protegido con una clave que eliges en el primer uso. Este código no tiene claves.
 
 ## Créditos
 
 - Mapa de funciones Tuya de purificadores (categoría `kj`): confirmado con [tuya-local](https://github.com/make-all/tuya-local) (MIT).
+- Aire de afuera: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
 - Índice de calidad del aire: tabla de PM2.5 de la EPA de EE. UU., revisión de 2024 (dominio público).
 
 No se copió código de esos proyectos.
