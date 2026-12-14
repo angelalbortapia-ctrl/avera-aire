@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Avera Aire</title>
+<meta name="claude:search" content="App en español, en tema claro, para controlar un purificador de aire de torre Avera PHEPA01 conectado por Tuya y ver toda su información: calidad del aire por color, PM2.5 en vivo, encendido, modo automático, velocidades y sueño, ionizador, bloqueo para niños, temporizador, horario semanal, vida del filtro HEPA, limpieza del prefiltro, consumo de luz, historial con gráficas, ficha técnica, luces, botones y solución de problemas. Diseño limpio de aparato premium con el purificador dibujado.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f5f7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Avera Aire">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--page:#f4f5f7;--card:#ffffff;--ink:#15171a;--mut:#6a7079;--soft:#eef0f3;--line:#e6e8ec;--q:#16a36a;--blue:#2563eb;--warn:#e0362c;--amber:#e0a100;--qc:#16a36a;
+--sh:0 1px 2px rgba(16,24,40,.04),0 10px 30px rgba(16,24,40,.06);--r:26px}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--page);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.big{font-family:Outfit,Inter,system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4.4vw,40px);font-weight:500;letter-spacing:-.02em}
+h3{font-size:18px;font-weight:500}
+p{margin:.4em 0}
+button{font:inherit;color:inherit}
+.band{padding-block:clamp(20px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+
+/* encabezado */
+header.top{padding-top:max(12px,env(safe-area-inset-top,0px));padding-bottom:12px;position:sticky;top:0;background:rgba(244,245,247,.96);z-index:5}
+.topin{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{font-family:Outfit,sans-serif;font-size:22px;font-weight:600;letter-spacing:-.01em;display:block;line-height:1.1}
+.brand small{display:block;color:var(--mut);font-size:13px;line-height:1.3}
+.logo{width:40px;height:40px;border-radius:13px;background:#fff;box-shadow:var(--sh);display:grid;place-items:center;flex:none}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;background:#fff;box-shadow:var(--sh);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);display:inline-block;flex:none}
+.pill .dot{box-shadow:0 0 0 4px color-mix(in srgb,currentColor 0%,transparent)}
+nav.tabs{display:flex;gap:4px;background:#fff;border-radius:99px;padding:5px;box-shadow:var(--sh)}
+nav.tabs a{flex:none;text-decoration:none;color:var(--mut);font-weight:600;font-size:14px;padding:0 14px;border-radius:99px;min-height:40px;display:flex;align-items:center;gap:7px}
+nav.tabs a svg{width:18px;height:18px;flex:none}
+nav.tabs a.cur{background:var(--ink);color:#fff}
+
+/* inicio */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3.5vw,44px);align-items:center}
+.stage{position:relative;border-radius:34px;aspect-ratio:1/1.02;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 90% at 50% 8%,#ffffff 0%,#f3f5f8 55%,#e7ebf0 100%);box-shadow:var(--sh)}
+.halo{position:absolute;left:50%;top:56%;width:78%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,color-mix(in srgb,var(--qc) 30%,transparent) 0%,color-mix(in srgb,var(--qc) 10%,transparent) 45%,transparent 70%);transition:background .8s,opacity .8s;animation:breathe 6s ease-in-out infinite}
+.stage.off .halo{opacity:0}
+@keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(.94)}50%{transform:translate(-50%,-50%) scale(1.04)}}
+.stage svg#dev{position:relative;width:88%;height:88%}
+.ledchip{position:absolute;left:16px;top:16px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.9);border-radius:99px;padding:8px 14px 8px 10px;font-size:13px;font-weight:600;box-shadow:var(--sh)}
+.ledchip i{width:12px;height:12px;border-radius:50%;background:var(--qc);box-shadow:0 0 0 4px color-mix(in srgb,var(--qc) 22%,transparent)}
+.ringbox{position:absolute;right:16px;bottom:16px;background:rgba(255,255,255,.92);border-radius:18px;padding:10px 14px;box-shadow:var(--sh);font-size:13px;color:var(--mut);max-width:62%}
+.ringbox b{display:block;color:var(--ink);font-size:15px;font-weight:600}
+.read{display:grid;gap:20px}
+.cat{font-family:Outfit,sans-serif;font-size:clamp(60px,10vw,100px);font-weight:300;letter-spacing:-.045em;line-height:.95;transition:color .6s}
+.pmline{display:flex;align-items:baseline;gap:10px;margin-top:10px;flex-wrap:wrap}
+.pmline b{font-family:Outfit,sans-serif;font-size:34px;font-weight:400;letter-spacing:-.02em}
+.pmline span{color:var(--mut);font-size:15px}
+.scale{display:flex;height:8px;border-radius:99px;position:relative;gap:4px}
+.scale i{flex:1;border-radius:99px}
+.mark{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translate(-50%,-50%);transition:left .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.scalelab{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;margin-top:8px}
+.panel{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:clamp(16px,2.4vw,22px)}
+.ctrlhead{display:flex;align-items:center;gap:14px}
+.ctrlhead div{flex:1}
+.ctrlhead b{display:block;font-size:17px;font-weight:600}
+.ctrlhead span{color:var(--mut);font-size:14px}
+.power{width:68px;height:68px;flex:none;border:0;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(21,23,26,.25);transition:transform .15s,background .3s,box-shadow .3s}
+.power:active{transform:scale(.94)}
+.power.off{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line),var(--sh)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border-radius:20px;padding:14px 16px;box-shadow:var(--sh)}
+.stat span{display:block;color:var(--mut);font-size:13px}
+.stat b{font-family:Outfit,sans-serif;font-size:26px;font-weight:400;letter-spacing:-.02em}
+.stat small{color:var(--mut);font-size:13px;margin-left:3px}
+
+/* tarjetas y controles */
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.card{background:var(--card);border-radius:var(--r);padding:clamp(18px,2.4vw,24px);box-shadow:var(--sh)}
+.card h3{margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 small{font-family:Inter,sans-serif;font-weight:500;color:var(--mut);font-size:14px}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:18px;padding:4px}
+.seg button{border:0;background:transparent;border-radius:14px;min-height:54px;font-weight:600;font-size:15px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:background .25s,color .25s,box-shadow .25s}
+.seg button small{font-weight:500;font-size:12px;color:var(--mut)}
+.seg button.sel{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.08),0 4px 12px rgba(16,24,40,.08)}
+.seg button.sel small{color:var(--qc)}
+.seg button.busy{opacity:.55}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;border-top:1px solid var(--line);padding-block:6px}
+.row:first-of-type{border-top:0}
+.row .ic{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none}
+.row > div{flex:1}
+.row div span{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.sw{position:relative;width:54px;height:32px;flex:none;border:0;border-radius:99px;background:#d9dde3;cursor:pointer;transition:background .25s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.18);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.sw[aria-checked=true]{background:var(--ink)}
+.sw[aria-checked=true]::after{transform:translateX(22px)}
+.fan{margin:18px 0 6px;display:flex;gap:8px;align-items:flex-end;height:54px}
+.fan i{flex:1;background:var(--soft);border-radius:10px;transition:background .4s}
+.fan i.on{background:var(--ink)}
+.note{color:var(--mut);font-size:14px}
+.btn{border:0;border-radius:99px;min-height:46px;padding:0 20px;font-weight:600;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.dark{background:var(--ink);color:#fff;box-shadow:none}
+input[type=time],input[type=number],select{font:inherit;font-size:16px;min-height:46px;border-radius:14px;border:0;background:var(--soft);padding:0 12px;color:var(--ink)}
+input[type=number]{width:96px}
+label{display:inline-flex;gap:8px;align-items:center}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.times label{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:600}
+.times input{width:100%;font-size:22px;font-family:Outfit,sans-serif;text-align:center}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.days button{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-weight:600;cursor:pointer;color:var(--mut);transition:background .2s,color .2s}
+.days button.sel{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.filter{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.gauge{width:140px;height:140px}
+.charts{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+.chart{width:100%;height:220px;display:block}
+.chips{display:flex;gap:4px;background:#fff;border-radius:99px;padding:4px;box-shadow:var(--sh)}
+.chips button{border:0;border-radius:99px;min-height:40px;padding:0 16px;font-weight:600;background:transparent;cursor:pointer;font-size:14px;color:var(--mut)}
+.chips button.sel{background:var(--ink);color:#fff}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.hbar{display:grid;grid-template-columns:90px minmax(0,1fr) 64px;gap:10px;align-items:center;padding:8px 0;font-size:15px}
+.hbar i{display:block;height:12px;border-radius:99px;transition:width .6s}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.spec div{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--sh)}
+.spec span{display:block;color:var(--mut);font-size:13px}
+.spec b{font-family:Outfit,sans-serif;font-size:22px;font-weight:400;letter-spacing:-.01em}
+.steps{display:grid;gap:10px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--sh)}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--ink);display:grid;place-items:center;font-weight:600;font-family:Outfit,sans-serif}
+.steps li b{display:block;margin-bottom:2px}
+.card .steps li{background:var(--soft);box-shadow:none}
+.card .steps li::before{background:#fff}
+details{background:var(--card);border-radius:20px;padding:2px 18px;margin-top:10px;box-shadow:var(--sh)}
+summary{cursor:pointer;font-weight:600;min-height:54px;display:flex;align-items:center;justify-content:space-between;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+details[open] summary::after{transform:rotate(-135deg)}
+.log{font-size:14px;color:var(--mut);display:grid;gap:2px;max-height:260px;overflow:auto}
+.log div{padding:8px 0;border-top:1px solid var(--line)}
+.log div:first-child{border-top:0}
+.log b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;margin-right:6px}
+.demo{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff6df;border-radius:20px;padding:12px 12px 12px 18px;font-size:14px}
+.demo.ok{background:#e7f6ee}
+.warnbox{background:#fdecea;color:#8f1d16;border-radius:20px;padding:14px 18px;font-size:15px;display:none}
+.warnbox.show{display:block}
+dialog{border:0;border-radius:28px;padding:26px;max-width:420px;width:calc(100% - 32px);box-shadow:0 24px 60px rgba(16,24,40,.2)}
+dialog::backdrop{background:rgba(21,23,26,.3)}
+.toast{position:fixed;left:50%;bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 72px);transform:translate(-50%,180px);background:var(--ink);color:#fff;border-radius:99px;padding:12px 20px;font-weight:600;font-size:15px;transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:9;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
+.toast.show{transform:translate(-50%,0)}
+section[hidden]{display:none}
+section:not([hidden]) .wrap{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+footer{color:var(--mut);font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:11px 8px;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px;border-top:0}
+.layer{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.layer:first-child{border-top:0}
+.layer i{width:44px;height:44px;border-radius:14px;display:block}
+.layer span{display:block;color:var(--mut);font-size:14px}
+@keyframes rise{from{transform:translateY(0);opacity:0}25%{opacity:.75}to{transform:translateY(-70px);opacity:0}}
+.air{animation:rise 3.4s ease-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 1s linear infinite;transform-origin:center}
+@media(prefers-reduced-motion:reduce){.air{animation:none;opacity:0}.halo{animation:none}*{transition:none!important}section:not([hidden]) .wrap{animation:none}}
+@media(min-width:861px){.topin{display:grid;grid-template-columns:auto 1fr auto}nav.tabs{justify-self:center}}
+@media(max-width:860px){
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;border-radius:0;padding:6px max(6px,env(safe-area-inset-left,0px)) max(6px,env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;box-shadow:0 -1px 0 var(--line),0 -8px 24px rgba(16,24,40,.05);z-index:6}
+  nav.tabs a{flex-direction:column;gap:2px;font-size:11px;font-weight:600;padding:6px 0 4px;min-height:52px;justify-content:center;border-radius:14px}
+  nav.tabs a svg{width:22px;height:22px}
+  nav.tabs a.cur{background:transparent;color:var(--ink)}
+  nav.tabs a.cur svg{stroke-width:2.2}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .hero,.grid2,.charts{grid-template-columns:minmax(0,1fr)}
+  .spec{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stage{aspect-ratio:auto;height:min(50vh,440px)}
+  .stage svg#dev{height:94%}
+}
+@media(max-width:420px){.seg button{font-size:14px}.stat{padding:12px}.stat b{font-size:22px}.filter{grid-template-columns:minmax(0,1fr)}.gauge{margin:0 auto}.brand small{max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack tr:first-child{border-top:0}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:13px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top band">
+  <div class="wrap topin">
+    <div class="brand">
+      <span class="logo"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#15171a" stroke-width="1.8" stroke-linecap="round"><rect x="7.5" y="3" width="9" height="18" rx="3"/><path d="M10 7h4M10 10.5h4M10 14h4"/></svg></span>
+      <div><b>Avera Aire</b><small id="devName">PHEPA01 · Recámara</small></div>
+    </div>
+    <nav class="tabs" aria-label="Secciones">
+      <a href="#inicio" data-t="inicio" class="cur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+      <a href="#control" data-t="control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Control</a>
+      <a href="#filtro" data-t="filtro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 3v18M13 3v18"/></svg>Filtro</a>
+      <a href="#historial" data-t="historial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="m5 15 4-5 4 3 6-7"/></svg>Historial</a>
+      <a href="#info" data-t="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Info</a>
+      <a href="#conectar" data-t="conectar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 9.5a10 10 0 0 1 14 0M8 13a5.5 5.5 0 0 1 8 0"/><circle cx="12" cy="17" r="1.4" fill="currentColor"/></svg>Conectar</a>
+    </nav>
+    <span class="pill"><i class="dot" id="pillDot"></i><span id="pillTxt">Demostración</span></span>
+  </div>
+</header>
+
+<main>
+<section id="v-inicio" class="band" style="padding-top:8px"><div class="wrap">
+  <div class="hero">
+    <div class="stage" id="stage">
+      <div class="halo" aria-hidden="true"></div>
+      <svg id="dev" viewBox="0 0 340 380" role="img" aria-label="Purificador de torre encendido">
+        <defs>
+          <linearGradient id="gf" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f4f6f8"/><stop offset="1" stop-color="#e9edf1"/></linearGradient>
+          <linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#d9dee4"/><stop offset="1" stop-color="#bfc6ce"/></linearGradient>
+          <linearGradient id="gt" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3a3f46"/><stop offset="1" stop-color="#1b1e22"/></linearGradient>
+          <linearGradient id="gl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <radialGradient id="gsh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8b95a1" stop-opacity=".45"/><stop offset="1" stop-color="#8b95a1" stop-opacity="0"/></radialGradient>
+          <pattern id="perf" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.5" fill="#cfd5dc"/></pattern>
+        </defs>
+        <ellipse cx="175" cy="350" rx="110" ry="16" fill="url(#gsh)"/>
+        <g id="airflow" fill="none" stroke-linecap="round" stroke-width="3">
+          <path class="air" d="M150 66c-7-12 7-20 0-32" stroke="var(--qc)" opacity=".7"/>
+          <path class="air" style="animation-delay:.85s" d="M178 62c-7-12 7-20 0-34" stroke="var(--qc)" opacity=".7"/>
+          <path class="air" style="animation-delay:1.7s" d="M206 64c-7-12 7-20 0-32" stroke="var(--qc)" opacity=".7"/>
+          <path class="air" style="animation-delay:2.55s" d="M164 64c-7-12 7-20 0-32" stroke="#a9b6c4"/>
+        </g>
+        <path d="M226 84 L250 70 L250 330 L226 346 Z" fill="url(#gs)"/>
+        <g stroke="#aeb6bf" stroke-width="2" stroke-linecap="round" opacity=".8">
+          <path d="M232 160v150M238 156v150M244 152v150"/>
+        </g>
+        <path d="M118 84 L142 70 L250 70 L226 84 Z" fill="url(#gt)"/>
+        <g stroke="#565c64" stroke-width="1.6" stroke-linecap="round">
+          <path d="M128 81 L148 72M138 81 L158 72M148 81 L168 72M158 81 L178 72M168 81 L188 72M178 81 L198 72M188 81 L208 72M198 81 L218 72M208 81 L228 72M218 81 L238 72"/>
+        </g>
+        <rect x="104" y="84" width="122" height="262" rx="18" fill="url(#gf)"/>
+        <rect x="108" y="88" width="30" height="254" rx="15" fill="url(#gl)" opacity=".55"/>
+        <rect x="118" y="98" width="94" height="40" rx="14" fill="#ffffff" stroke="#e1e5ea"/>
+        <circle id="ledQ" cx="138" cy="118" r="8" fill="#16a36a"/>
+        <circle cx="138" cy="118" r="12" fill="none" stroke="#e1e5ea"/>
+        <circle id="ledP" cx="162" cy="118" r="4.5" fill="#ffffff" stroke="#9aa3ac" stroke-width="1.6"/>
+        <circle cx="180" cy="118" r="3.5" fill="#b6bec7"/><circle cx="196" cy="118" r="3.5" fill="#b6bec7"/>
+        <text x="165" y="160" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="500" fill="#8a929b" letter-spacing="3">AVERA</text>
+        <rect x="124" y="176" width="82" height="152" rx="14" fill="url(#perf)"/>
+      </svg>
+      <div class="ledchip"><i id="ledDot"></i><span id="ledTxt">Verde · excelente</span></div>
+      <div class="ringbox"><span>Habitación</span><b id="roomTxt">Recámara</b></div>
+    </div>
+    <div class="read">
+      <div>
+        <p class="eyebrow">Aire en el cuarto</p>
+        <div class="cat" id="qCat">--</div>
+        <div class="pmline"><b id="pmBig">--</b><span>µg/m³ de PM2.5</span></div>
+        <p class="note" id="qTip" style="font-size:16px;margin-top:8px"></p>
+      </div>
+      <div>
+        <div class="scale" aria-hidden="true"><i style="background:#e0362c"></i><i style="background:#e0a100"></i><i style="background:#16a36a"></i><span class="mark" id="qMark" style="left:80%"></span></div>
+        <div class="scalelab"><span>Mala</span><span>Buena</span><span>Excelente</span></div>
+      </div>
+      <div class="panel">
+        <div class="ctrlhead">
+          <button class="power" id="pwr" type="button" aria-label="Encendido"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button>
+          <div><b id="stateTxt">Purificando</b><span id="pwrTxt">Toca para apagar</span></div>
+        </div>
+        <div class="seg modeseg" id="qModes" role="radiogroup" aria-label="Modo" style="margin-top:16px">
+          <button type="button" data-m="auto">Auto<small>sensor</small></button>
+          <button type="button" data-m="1">1<small>baja</small></button>
+          <button type="button" data-m="2">2<small>media</small></button>
+          <button type="button" data-m="3">3<small>alta</small></button>
+          <button type="button" data-m="sleep">Sueño<small>noche</small></button>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><span>PM2.5</span><b id="sPm">--</b><small>µg/m³</small></div>
+        <div class="stat"><span>Ventilador</span><b id="sFan">--</b></div>
+        <div class="stat"><span>Filtro</span><b id="sFil">--</b></div>
+      </div>
+      <div class="warnbox" id="fWarn">Tu filtro ya llegó a 1,500 horas de uso. Toca cambiarlo; luego reinicia el contador en Filtro.</div>
+      <div class="demo" id="demoBar"><span id="demoTxt">Datos de demostración que imitan tu PHEPA01.</span><a href="#conectar" class="btn" id="demoBtn">Cómo conectarlo</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="v-control" class="band" hidden><div class="wrap">
+  <p class="eyebrow">Tu purificador</p>
+  <h2 style="margin-bottom:20px">Control</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Velocidad y modo <small id="modeNow"></small></h3>
+      <div class="seg modeseg" id="modes" role="radiogroup" aria-label="Modo">
+        <button type="button" data-m="auto">Auto<small>sensor</small></button>
+        <button type="button" data-m="1">1<small>baja</small></button>
+        <button type="button" data-m="2">2<small>media</small></button>
+        <button type="button" data-m="3">3<small>alta</small></button>
+        <button type="button" data-m="sleep">Sueño<small>noche</small></button>
+      </div>
+      <div class="fan" id="fanBars" aria-hidden="true"><i style="height:34%"></i><i style="height:67%"></i><i style="height:100%"></i></div>
+      <p class="note" id="modeHelp"></p>
+    </div>
+    <div class="card">
+      <h3>Temporizador <small id="tmLeft">Apagado</small></h3>
+      <div class="seg" id="timers">
+        <button type="button" data-h="0">No</button>
+        <button type="button" data-h="1">1 h</button>
+        <button type="button" data-h="2">2 h</button>
+        <button type="button" data-h="4">4 h</button>
+        <button type="button" data-h="8">8 h</button>
+      </div>
+      <p class="note" style="margin-top:12px">Se apaga solo al terminar, aunque cierres la app.</p>
+      <div class="row" style="margin-top:6px"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15171a" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div>Bloqueo para niños<span>Bloquea los botones del aparato</span></div><button class="sw" id="swLock" role="switch" aria-checked="false" aria-label="Bloqueo para niños"></button></div>
+      <div class="row" id="rowAnion"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15171a" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="8" r="2"/><circle cx="17" cy="7" r="1.5"/><circle cx="12" cy="15" r="2.5"/><circle cx="18" cy="17" r="1.5"/><circle cx="6" cy="18" r="1"/></svg></span><div>Ionizador<span>Iones negativos que ayudan a bajar el polvo fino</span></div><button class="sw" id="swAnion" role="switch" aria-checked="true" aria-label="Ionizador"></button></div>
+    </div>
+    <div class="card">
+      <h3>Horario <small id="schState"></small></h3>
+      <div class="times">
+        <label>Prender<input type="time" id="schOn" value="21:30"></label>
+        <label>Apagar<input type="time" id="schOff" value="07:00"></label>
+      </div>
+      <div class="days" id="days"></div>
+      <div class="row" style="border-top:1px solid var(--line)"><div>Usar este horario<span>Lo corre la nube, aunque tengas el iPhone cerrado</span></div><button class="sw" id="swSch" role="switch" aria-checked="false" aria-label="Horario activo"></button></div>
+    </div>
+    <div class="card">
+      <h3>Actividad reciente</h3>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="v-filtro" class="band" hidden><div class="wrap">
+  <p class="eyebrow">Mantenimiento</p>
+  <h2 style="margin-bottom:20px">Filtro</h2>
+  <div class="grid2">
+    <div class="card">
+      <div class="filter">
+        <svg class="gauge" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="56" fill="none" stroke="#eef0f3" stroke-width="12"/><circle id="gArc" cx="66" cy="66" r="56" fill="none" stroke="#16a36a" stroke-width="12" stroke-linecap="round" stroke-dasharray="352" stroke-dashoffset="0" transform="rotate(-90 66 66)" style="transition:stroke-dashoffset .8s"/><text id="gTxt" x="66" y="70" text-anchor="middle" font-family="Outfit,sans-serif" font-size="30" font-weight="400" fill="#15171a">--</text><text x="66" y="90" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#6a7079">de vida</text></svg>
+        <div>
+          <h3 style="margin-bottom:6px">HEPA con carbón</h3>
+          <p style="margin:0"><b id="fHours">--</b> <span class="note">de 1,500 horas</span></p>
+          <p class="note" id="fEst"></p>
+          <p class="note">Repuesto: <b style="color:var(--ink)">FRPHEPA01</b>. El manual pide cambiarlo cada 6 meses o al llegar a 1,500 horas.</p>
+          <button class="btn dark" id="fReset" type="button" style="margin-top:6px">Ya cambié el filtro</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Prefiltro lavable <small id="preState"></small></h3>
+      <div style="height:10px;background:var(--soft);border-radius:99px;overflow:hidden"><i id="preBar" style="display:block;height:100%;border-radius:99px;background:var(--blue);width:40%;transition:width .6s"></i></div>
+      <p class="note" id="preTxt"></p>
+      <p class="note">Atrapa lo grueso: polvo, pelo de mascota y polen. Pásale la aspiradora o enjuágalo, y déjalo secar por completo antes de ponerlo.</p>
+      <button class="btn" id="preReset" type="button">Ya lo limpié</button>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Cómo cambiar el filtro</h3>
+    <ol class="steps">
+      <li><div><b>Desconéctalo</b>Siempre antes de abrirlo. En espera también gasta luz.</div></li>
+      <li><div><b>Quita la tapa frontal</b>Saca el prefiltro y el filtro HEPA con carbón.</div></li>
+      <li><div><b>Pon el nuevo sin la bolsa</b>Si lo dejas con el plástico, el aire no mejora aunque esté prendido.</div></li>
+      <li><div><b>Cierra bien la tapa</b>Si no queda bien puesta, el botón de encendido no responde.</div></li>
+      <li><div><b>Reinicia el contador</b>Mantén 5 segundos el botón Wi-Fi/Reset del aparato y toca «Ya cambié el filtro» aquí.</div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section id="v-historial" class="band" hidden><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px">
+    <div><p class="eyebrow">Historial</p><h2 id="histTitle">Historial</h2><p class="note" id="histNote" style="margin:6px 0 0"></p></div>
+    <div class="chips" id="rng"><button type="button" data-r="24" class="sel">24 horas</button><button type="button" data-r="168">7 días</button></div>
+  </div>
+  <div class="charts">
+    <div class="card"><h3>PM2.5 <small>µg/m³</small></h3><svg class="chart" id="cPm"></svg></div>
+    <div class="card"><h3>Tiempo por color</h3><div id="colorBars"></div>
+      <h3 style="margin-top:20px">Luz que gastó</h3><div id="energy"></div>
+      <label style="margin-top:10px" class="note">Precio por kWh $ <input type="number" id="kwh" step="0.1" min="0" inputmode="decimal"></label>
+    </div>
+  </div>
+  <div class="sum" id="sum"></div>
+</div></section>
+
+<section id="v-info" class="band" hidden><div class="wrap">
+  <p class="eyebrow">Ficha del aparato</p>
+  <h2 style="margin-bottom:8px">Tu Avera PHEPA01</h2>
+  <p class="note" style="margin-bottom:20px;max-width:70ch">Purificador de torre con prefiltro lavable, filtro HEPA con carbón activado y Wi-Fi de 2.4 GHz. La tienda lo anuncia para 100 m², pero el manual dice de 14 a 30 m²: rinde de verdad en un cuarto, no en toda la casa.</p>
+  <div class="spec" id="spec"></div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <h3>Los botones del aparato</h3>
+      <table class="stack"><thead><tr><th>Botón</th><th>Qué hace</th></tr></thead><tbody id="btns"></tbody></table>
+    </div>
+    <div class="card">
+      <h3>Las luces</h3>
+      <div id="leds"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Qué atrapa cada capa</h3>
+    <div id="layers"></div>
+  </div>
+
+  <details><summary>Dónde ponerlo</summary>
+    <p>En el piso, en una superficie plana. Deja 30 cm libres al frente y arriba, y 20 cm atrás. A más de 1 metro de la tele o el radio y en otro enchufe. Nada encima, sobre todo imanes o metal. Sin sol directo.</p></details>
+  <details><summary>Dónde no usarlo</summary>
+    <p>Baños, cocinas, junto a estufas de gas o calentadores. Tampoco mientras quemas incienso o repelente, ni justo después de fumigar sin ventilar antes.</p></details>
+  <details><summary>Si algo falla</summary>
+    <table class="stack" style="margin-bottom:10px"><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody id="fix"></tbody></table></details>
+  <details><summary>Garantía y soporte</summary>
+    <p>Un año de garantía directo con Avera. Soporte por WhatsApp al 55 3005 0711 o en avera.mx.</p></details>
+</div></section>
+
+<section id="v-conectar" class="band" hidden><div class="wrap">
+  <p class="eyebrow">Conexión</p>
+  <h2 style="margin-bottom:20px">Tu purificador en la nube</h2>
+  <div class="card" id="liveCard">
+    <div class="ctrlhead"><span class="logo" style="box-shadow:none;background:var(--soft)"><i class="dot" id="liveDot" style="width:12px;height:12px"></i></span><div><b>Estado de la conexión</b><span id="liveTxt">Revisando tu puente en Supabase…</span></div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn dark" id="liveRefresh" type="button">Leer el purificador ahora</button><button class="btn" id="liveAllow" type="button" hidden>Permitir acceso a Supabase</button><button class="btn" id="keyBtn" type="button" hidden>Cambiar mi clave en este aparato</button></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Cuarto donde está</h3>
+    <select id="room" aria-label="Cuarto"><option>Recámara</option><option>Sala</option><option>Estudio</option><option>Cuarto de bebé</option><option>Oficina</option></select>
+  </div>
+  <details><summary>Cómo funciona la conexión</summary>
+    <ol class="steps" style="margin:4px 0 16px">
+      <li><div><b>Smart Life</b>Tu purificador está en Smart Life, la app de Tuya. Ya no se ve en la app de Avera.</div></li>
+      <li><div><b>Tu proyecto de Tuya</b>Un proyecto «Cloud» gratis, centro de datos Western America, con tu cuenta de Smart Life vinculada.</div></li>
+      <li><div><b>El puente en Supabase</b>Vive en tu proyecto Harf, aparte de tu app de idiomas. Lee el purificador cada 10 minutos y cada vez que abres esta app, manda tus órdenes al momento, y corre el temporizador y el horario. Tus claves de Tuya están en los Secrets de Supabase.</div></li>
+    </ol></details>
+</div></section>
+</main>
+
+<footer class="band" style="padding-top:0"><div class="wrap">App personal para el purificador Avera PHEPA01. Ficha técnica tomada del manual del fabricante. <span id="footNote">Las lecturas que ves ahora son de demostración.</span></div></footer>
+
+<dialog id="dlg"><h3 id="dlgT" style="margin-bottom:8px;font-size:22px"></h3><p id="dlgP" class="note"></p><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px"><button class="btn" id="dlgNo" type="button">Cancelar</button><button class="btn dark" id="dlgOk" type="button">Sí</button></div></dialog>
+<dialog id="keyDlg"><form method="dialog" id="keyForm"><h3 style="margin-bottom:8px;font-size:22px">Tu clave de Avera Aire</h3><p class="note" id="keyP">Escribe la clave de tu app. La primera vez, la que escribas aquí queda como tu clave: al menos 6 letras o números. Protege el control de tu purificador y solo la pides una vez en cada aparato.</p><input type="password" id="keyIn" autocomplete="current-password" minlength="6" required style="width:100%;margin-top:10px;font:inherit;font-size:18px;min-height:50px;border-radius:14px;border:0;background:var(--soft);padding:0 14px" aria-label="Clave"><p class="note" id="keyErr" style="color:var(--warn);min-height:1.5em"></p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" id="keyNo" type="button">Ahora no</button><button class="btn dark" id="keyOk" type="submit">Entrar</button></div></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY='avera-aire-phepa01';
+/* Indicador del aparato: verde excelente, amarillo buena, rojo mala. Umbrales de PM2.5 aproximados. */
+const QB=[[15,'Excelente','#16a36a','Verde en el aparato. El aire está limpio.'],[35,'Buena','#e0a100','Amarillo en el aparato. Bien, pero Auto o velocidad 2 lo deja en verde.'],[999,'Mala','#e0362c','Rojo en el aparato. Cierra ventanas y súbelo a velocidad 3.']];
+const qOf=v=>QB.find(q=>v<=q[0]);
+const MODES={auto:'Auto',1:'Velocidad 1',2:'Velocidad 2',3:'Velocidad 3',sleep:'Sueño'};
+const HELP={auto:'El sensor elige la velocidad según qué tan sucio está el aire.',1:'La más silenciosa. Para mantener el aire limpio.',2:'Equilibrio entre ruido y limpieza.',3:'La más fuerte, 57 dB. Limpia el cuarto rápido.',sleep:'Funcionamiento silencioso para dormir.'};
+const DAYS=['L','M','M','J','V','S','D'];
+const W=43;
+let S;
+function fresh(){
+  const now=Date.now(),h=[];
+  for(let i=168;i>0;i--){const t=now-i*3600e3,hr=new Date(t).getHours();const base=hr>=7&&hr<=10?30:hr>=18&&hr<=22?24:9;const on=!(hr>=12&&hr<=15);h.push({t,pm:Math.max(3,Math.round(base+Math.sin(i/5)*6+Math.random()*7)),on:on?1:0,sp:on?(base>20?2:1):0})}
+  return {on:true,mode:'auto',lock:false,pm:11,filterH:640,preAt:Date.now()-6*864e5,timerEnd:0,sch:{on:false,a:'21:30',b:'07:00',d:[1,1,1,1,1,1,1]},room:'Recámara',kwh:1.1,hist:h,log:[]};
+}
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.hist)S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const speed=()=>!S.on?0:(L.live&&S.realSp)?S.realSp:S.mode==='auto'?(S.pm<=15?1:S.pm<=35?2:3):S.mode==='sleep'?1:+S.mode;
+const t2=n=>String(n).padStart(2,'0');
+const fmtLeft=ms=>{ms=Math.max(0,ms);const h=Math.floor(ms/3600e3),m=Math.floor(ms/60e3)%60;return h?h+' h '+t2(m)+' min':m+' min'};
+const hhmm=d=>t2(d.getHours())+':'+t2(d.getMinutes());
+const money=n=>'$'+n.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800)}
+function log(m){S.log.unshift({t:Date.now(),m});S.log=S.log.slice(0,30);save()}
+function ask(title,text,ok){const d=$('#dlg');$('#dlgT').textContent=title;$('#dlgP').textContent=text;d.showModal();$('#dlgOk').onclick=()=>{d.close();ok()};$('#dlgNo').onclick=()=>d.close()}
+
+/* adaptador del aparato: demostración, o tu purificador real por el puente de Supabase */
+const PROJ='amloxigjxnyhikfyoqae',SRV='Supabase';
+const L={live:false,mcp:null,snap:null,spec:null,hist:[],err:null};
+const fnOf=codes=>{const f=(L.spec&&L.spec.functions)||[];for(const c of codes){const x=f.find(y=>y.code===c);if(x){let v={};try{v=typeof x.values==='string'?JSON.parse(x.values):x.values||{}}catch(e){}return{code:c,range:v.range||[],v}}}return null};
+const stOf=codes=>{const f=(L.spec&&L.spec.status)||[];for(const c of codes){const x=f.find(y=>y.code===c);if(x){let v={};try{v=typeof x.values==='string'?JSON.parse(x.values):x.values||{}}catch(e){}return{code:c,range:v.range||[],v}}}return null};
+const findIn=(range,re)=>range.find(r=>re.test(String(r)));
+function tuyaCmds(code,val){
+  const out=[];
+  if(code==='switch'){const f=fnOf(['switch','Switch','power','switch_1']);out.push([f?f.code:'switch',!!val])}
+  if(code==='lock'){const f=fnOf(['lock','child_lock']);out.push([f?f.code:'lock',!!val])}
+  if(code==='anion'){const f=fnOf(['anion','negative_ion']);if(f)out.push([f.code,!!val])}
+  if(code==='filter_reset'){const f=fnOf(['filter_reset']);if(f)out.push([f.code,true])}
+  if(code==='timer'){const f=fnOf(['countdown_set','countdown']);if(f){const r=f.range;const v=val?(findIn(r,new RegExp('^'+val+'\\s*h?$','i'))??(r.length?null:val)):(findIn(r,/cancel|^0/i)??(r.length?r[0]:0));if(v!==null&&v!==undefined)out.push([f.code,v])}}
+  if(code==='mode'){
+    const m=fnOf(['mode','work_mode']),sp=fnOf(['speed','fan_speed_enum','fan_speed','wind_speed']);
+    if(val==='auto'||val==='sleep'){const re=val==='auto'?/auto/i:/sleep|night|quiet/i;const v=m&&findIn(m.range,re);if(v)out.push([m.code,v]);else if(sp){const w=findIn(sp.range,re);if(w)out.push([sp.code,w])}}
+    else{const n=+val;if(m){const man=findIn(m.range,/manual/i);if(man)out.push([m.code,man])}
+      if(sp){const v=sp.range.length?(findIn(sp.range,new RegExp('^'+n+'$'))??sp.range[Math.min(n-1,sp.range.length-1)]):n;out.push([sp.code,v])}
+      else if(m){const v=findIn(m.range,new RegExp('^'+n+'$|level_?'+n+'|speed_?'+n,'i'));if(v)out.push([m.code,v])}}
+  }
+  return out;
+}
+const q=x=>"'"+String(x).replace(/'/g,"''")+"'";
+async function liveSql(query){await L.mcp.callTool(SRV,'execute_sql',{project_id:PROJ,query});setTimeout(()=>L.mcp.invalidate(SRV,'execute_sql').catch(()=>{}),3000)}
+async function liveSend(code,val){
+  if(code==='timer'&&!fnOf(['countdown_set','countdown'])){try{await liveSql(`select avera.timer(${+val||0})`)}catch(e){toast('No se pudo poner el temporizador');showErr(e)}return}
+  if(code==='sched'){try{await liveSql(`select avera.set_schedule(${q(JSON.stringify(val))}::jsonb)`)}catch(e){toast('No se pudo guardar el horario');showErr(e)}return}
+  const cmds=tuyaCmds(code,val);
+  if(!cmds.length){toast('Tu purificador no tiene esa opción en la nube');return}
+  try{
+    for(const [c,v] of cmds)await L.mcp.callTool(SRV,'execute_sql',{project_id:PROJ,query:`select avera.send(${q(c)}, ${q(JSON.stringify(v))}::jsonb)`});
+    setTimeout(()=>L.mcp.invalidate(SRV,'execute_sql').catch(()=>{}),7000);
+  }catch(e){toast('No se pudo mandar la orden');showErr(e)}
+}
+const device={send(code,val,msg){
+  if(code==='switch')S.on=val;
+  if(code==='mode'){S.mode=val;S.on=true}
+  if(code==='lock')S.lock=val;
+  if(code==='anion')S.anion=val;
+  if(code==='timer')S.timerEnd=val?Date.now()+val*3600e3:0;
+  if(code==='filter_reset')S.filterH=0;
+  if(L.live)liveSend(code,val);
+  log(msg);save();render();toast(msg);
+}};
+function parseSql(payload){
+  let t=typeof payload==='string'?payload:payload&&typeof payload.result==='string'?payload.result:JSON.stringify(payload||'');
+  const a=t.indexOf('['),b=t.lastIndexOf(']');if(a<0||b<a)return null;
+  try{return JSON.parse(t.slice(a,b+1))}catch(e){return null}
+}
+function applySnap(snap){
+  L.snap=snap;const st=snap.state||{},n=st.norm||{};
+  if(st.spec)L.spec=st.spec;
+  const linked=snap.linked&&st.updated_at&&st.norm&&!st.error;
+  L.live=!!linked;
+  if(linked){
+    if(typeof n.on==='boolean')S.on=n.on;
+    if(typeof n.pm25==='number')S.pm=n.pm25;
+    if(typeof n.lock==='boolean')S.lock=n.lock;
+    if(typeof n.anion==='boolean')S.anion=n.anion;
+    {const f=fnOf(['speed','fan_speed_enum','fan_speed','wind_speed']);const k=f&&f.range.length?f.range.indexOf(String(n.speed))+1:+n.speed;S.realSp=k>=1?Math.min(3,k):0}
+    S.filterH=typeof snap.filter_hours==='number'?snap.filter_hours:0;
+    if(!fnOf(['countdown_set','countdown'])){S.timerEnd=snap.timer_at?new Date(snap.timer_at).getTime():0;if(S.timerEnd){const hl=(S.timerEnd-Date.now())/3600e3;S.timerH=[1,2,4,8].find(h=>h>=hl-0.05)||8}}
+    if(snap.sched&&typeof snap.sched==='object'&&Array.isArray(snap.sched.d))S.sch=snap.sched;else if(!snap.sched&&S.sch.on&&!L.schPushed){L.schPushed=1;setTimeout(()=>liveSend('sched',S.sch),0)}
+    const ms=String(n.mode??''),sp=String(n.speed??'');
+    if(/auto/i.test(ms)||/auto/i.test(sp))S.mode='auto';
+    else if(/sleep|night|quiet/i.test(ms)||/sleep/i.test(sp))S.mode='sleep';
+    else if(sp){const f=fnOf(['speed','fan_speed_enum','fan_speed','wind_speed'])||stOf(['speed','fan_speed_enum','fan_speed','wind_speed']);let k=f&&f.range.length?f.range.indexOf(n.speed)+1:+sp;if(!(k>=1))k=+(sp.match(/\d/)||[2])[0];S.mode=String(Math.min(3,Math.max(1,k)))}
+    if(typeof n.filter==='number'){const f=stOf(['filter','filter_life','filter_days','filter_left']);const max=f&&f.v.max;S.filterH=(max&&max>100)?Math.max(0,1500-n.filter):Math.max(0,(100-n.filter)/100*1500)}
+    if(typeof n.timer_left==='number')S.timerEnd=n.timer_left>0?Date.now()+n.timer_left*60e3:0;
+    const by={};(snap.history||[]).forEach(([t,pm,on])=>{const h=Math.floor(t/3600)*3600e3;(by[h]=by[h]||{t:h,s:0,c:0,on:0});if(typeof pm==='number'){by[h].s+=pm;by[h].c++}if(on)by[h].on=1});
+    L.hist=Object.values(by).filter(b=>b.c).sort((a,b)=>a.t-b.t).map(b=>({t:b.t,pm:Math.round(b.s/b.c),on:b.on}));
+  }
+  save();render();drawCharts();liveUI();
+}
+function ago(iso){const m=Math.round((Date.now()-new Date(iso))/60e3);return m<1?'hace un momento':m<60?'hace '+m+' min':'hace '+Math.round(m/60)+' h'}
+function liveUI(msg){
+  const st=(L.snap&&L.snap.state)||{};
+  let pill='Demostración',dot='',txt=msg||'';
+  if(L.live){pill=st.online===false?'Sin señal':'Conectado';dot=st.online===false?'#e0a100':'#16a36a';
+    txt=txt||(st.online===false?'Tu purificador no está en línea. Revisa que esté conectado a la luz y al Wi-Fi.':'Conectado a tu purificador real. Última lectura '+ago(st.updated_at)+'.')}
+  else if(!txt){const e=st.error||'';
+    txt=e==='faltan_claves'?'El puente ya está listo. Solo faltan tus claves de Tuya en Supabase: proyecto Harf, Edge Functions, Secrets.'
+      :/28841107|data center/i.test(e)?'Tus claves funcionan. Falta activar el centro de datos Western America en tu proyecto de Tuya: Overview, Data Center.'
+      :e.startsWith('sin_dispositivos')?'Tus claves funcionan, pero Tuya todavía no ve tu purificador. Vincula tu cuenta de Smart Life en tu proyecto de Tuya, en Devices, Link App Account.'
+      :e?'Tuya respondió con un error: '+e:'Revisando tu puente en Supabase…'}
+  $('#pillTxt').textContent=pill;$('#pillDot').style.background=dot;
+  $('#liveTxt').textContent=txt;
+  $('#demoTxt').textContent=L.live?(st.online===false?'Tu purificador no está en línea ahora.':'En vivo desde tu purificador · lectura '+ago(st.updated_at)):'Datos de demostración que imitan tu PHEPA01.';
+  $('#demoBtn').textContent=L.live?'Actualizar':'Cómo conectarlo';$('#demoBtn').setAttribute('href',L.live?'#inicio':'#conectar');
+  $('#demoBar').classList.toggle('ok',L.live);$('#liveDot').style.background=dot||'#e0a100';
+  $('#footNote').textContent=L.live?'Las lecturas son de tu purificador real.':'Las lecturas que ves ahora son de demostración.';
+}
+function showErr(e){
+  const c=e&&e.code;
+  if(c==='app_clave'||c==='app_sin_clave'){localStorage.removeItem(KK);L.live=false;liveUI('Escribe tu clave para ver tu purificador real.');askKey(c==='app_clave'?'La clave no coincide. Escríbela de nuevo.':'');return}
+  if(c==='app_bloqueada'){L.live=false;liveUI('Hubo muchos intentos con clave equivocada. Espera una hora y vuelve a intentar.');return}
+  if(c==='app_cerrado'){L.live=false;liveUI('Esta app todavía no tiene clave y el periodo para crearla terminó. Pídeme que lo vuelva a abrir.');return}
+  if(c==='app_red'){liveUI('Sin conexión a internet. Lo que ves es la última lectura.');return}
+  const m={server_not_connected:'Supabase no está conectado en tu Claude. Revísalo en Ajustes, Conectores.',needs_reauth:'Tu conexión con Supabase venció. Vuelve a conectarlo en Ajustes, Conectores.',not_in_manifest:'No le diste permiso a esta app para usar Supabase.',approval_required:'Esta app necesita tu permiso para leer Supabase.',blocked_by_policy:'Supabase no está disponible para esta app ahora.',selection_required:'Tienes más de un Supabase conectado. Elige uno cuando te lo pregunte.'}[c];
+  $('#liveAllow').hidden=!(c==='approval_required'||c==='not_in_manifest');
+  if(c==='needs_reauth'||c==='server_not_connected'||c==='not_in_manifest'||c==='approval_required'||c==='blocked_by_policy'){L.live=false}
+  liveUI(m||'No pude leer tu puente ahora. Intenta en un momento.');
+}
+const SNAPQ={project_id:PROJ,query:'select avera.snapshot(168) as s'};
+const FN='https://amloxigjxnyhikfyoqae.supabase.co/functions/v1/avera-bridge',KK='avera-app-key';
+async function api(body,key){
+  let r;try{r=await fetch(FN,{method:'POST',headers:{'content-type':'application/json','x-avera-app':key||localStorage.getItem(KK)||''},body:JSON.stringify(body)})}catch(e){const x=new Error('red');x.code='app_red';throw x}
+  let j={};try{j=await r.json()}catch(e){}
+  if(!j.ok){const x=new Error(j.error||'red');x.code='app_'+(j.error||'red');throw x}
+  return j;
+}
+function appMcp(){
+  let w=null,iv=0;
+  const un=t=>t.replace(/''/g,"'");
+  const toBody=qq=>{let m;
+    if(/avera\.snapshot/.test(qq))return{app:'snapshot'};
+    if(m=qq.match(/avera\.send\('([^']+)', '(.*)'::jsonb\)/))return{app:'send',code:m[1],value:JSON.parse(un(m[2]))};
+    if(m=qq.match(/avera\.timer\(([\d.]+)\)/))return{app:'timer',hours:+m[1]};
+    if(m=qq.match(/avera\.set_schedule\('(.*)'::jsonb\)/))return{app:'sched',sched:JSON.parse(un(m[1]))};
+    if(/avera\.refresh/.test(qq))return{app:'refresh'};
+    return null};
+  const wrap=s=>({content:[{text:JSON.stringify([{s}])}]});
+  const run=async()=>{if(!w)return;try{const j=await api({app:'snapshot'});w({type:'data',result:wrap(j.s)})}catch(e){w({type:'error',error:e})}};
+  return{standalone:true,
+    watchTool(s,t,a,cb,o){w=cb;run();clearInterval(iv);iv=setInterval(run,(o&&o.refetchInterval)||60000)},
+    async callTool(s,t,a){const b=toBody(a.query);if(!b)throw new Error('accion');const j=await api(b);return b.app==='snapshot'?wrap(j.s):{}},
+    async invalidate(){run()}};
+}
+const STANDALONE=typeof window.claude==='undefined';
+function askKey(msg){
+  const d=$('#keyDlg');$('#keyErr').textContent=msg||'';$('#keyIn').value='';
+  if(!d.open)d.showModal();setTimeout(()=>$('#keyIn').focus(),50);
+}
+async function startApp(){
+  L.mcp=appMcp();$('#keyBtn').hidden=false;
+  L.mcp.watchTool(SRV,'execute_sql',SNAPQ,onSnap,{refetchInterval:60000});
+  freshRead();
+}
+function onSnap(ev){
+  if(ev.type==='data'){const r=parseSql(ev.result.payload??(ev.result.content||[]).map(c=>c.text||'').join(''));const snap=r&&r[0]&&r[0].s;$('#liveAllow').hidden=true;if(snap)applySnap(snap);else liveUI('No pude leer la respuesta del puente.')}
+  else showErr(ev.error);
+}
+(async()=>{
+  if(STANDALONE){
+    if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+    if(localStorage.getItem(KK))startApp();else{liveUI('Escribe tu clave para ver tu purificador real.');askKey()}
+    return;
+  }
+  try{L.mcp=await claude.use('mcp')}catch(e){L.mcp=null}
+  if(!L.mcp){liveUI('Esta vista no puede usar tu Supabase. Ábrela en Claude para ver tu purificador real.');return}
+  L.mcp.watchTool(SRV,'execute_sql',SNAPQ,onSnap,{refetchInterval:60000});
+  freshRead();
+})();
+let lastRead=0;
+async function freshRead(force){
+  if(!L.mcp||(!force&&Date.now()-lastRead<120000))return;lastRead=Date.now();
+  try{await L.mcp.callTool(SRV,'execute_sql',{project_id:PROJ,query:'select avera.refresh()'});setTimeout(()=>L.mcp.invalidate(SRV,'execute_sql').catch(()=>{}),6000)}catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')freshRead()});
+$('#demoBtn').onclick=e=>{if(L.live){e.preventDefault();freshRead(true);toast('Leyendo tu purificador…')}};
+$('#liveRefresh').onclick=async()=>{
+  if(!L.mcp){if(STANDALONE){askKey();return}toast('Ábrela en Claude para conectarla');return}
+  try{await L.mcp.callTool(SRV,'execute_sql',{project_id:PROJ,query:'select avera.refresh()'});toast('Leyendo tu purificador…');setTimeout(()=>L.mcp.invalidate(SRV,'execute_sql').catch(()=>{}),8000)}catch(e){showErr(e)}
+};
+$('#keyForm').onsubmit=async ev=>{
+  ev.preventDefault();const k=$('#keyIn').value.trim();
+  if(k.length<6){$('#keyErr').textContent='Usa al menos 6 letras o números.';return}
+  $('#keyOk').disabled=true;$('#keyErr').textContent='Revisando…';
+  try{const j=await api({app:'claim'},k);localStorage.setItem(KK,k);$('#keyDlg').close();toast(j.claimed?'Clave guardada':'Listo, conectado');startApp()}
+  catch(e){$('#keyErr').textContent=e.code==='app_clave'?'La clave no coincide.':e.code==='app_bloqueada'?'Muchos intentos. Espera una hora.':e.code==='app_cerrado'?'El periodo para crear la clave terminó. Pídeme que lo abra.':'No pude conectar. Revisa tu internet.'}
+  finally{$('#keyOk').disabled=false}
+};
+$('#keyNo').onclick=()=>$('#keyDlg').close();
+$('#keyBtn').onclick=()=>{localStorage.removeItem(KK);askKey()};
+$('#liveAllow').onclick=async()=>{
+  try{const r=await L.mcp.callTool(SRV,'execute_sql',SNAPQ);onSnap({type:'data',result:r})}catch(e){showErr(e)}
+};
+
+function tick(){
+  if(S.timerEnd&&Date.now()>=S.timerEnd){S.timerEnd=0;if(!L.live){S.on=false;log('Temporizador terminó: apagado')}}
+  if(S.sch.on&&!L.live){const n=new Date(),k=hhmm(n),di=(n.getDay()+6)%7;if(S.sch.d[di]){if(k===S.sch.a&&!S.on)device.send('switch',true,'Horario: encendido');if(k===S.sch.b&&S.on)device.send('switch',false,'Horario: apagado')}}
+  if(L.live){render();return}
+  const sp=speed();
+  S.pm=Math.max(2,Math.min(160,Math.round(S.pm+(Math.random()-.45)*3-sp*0.9+(S.on?0:1))));
+  if(S.on)S.filterH+=1/900;
+  const last=S.hist[S.hist.length-1];
+  if(Date.now()-last.t>3600e3){S.hist.push({t:Date.now(),pm:S.pm,on:S.on?1:0,sp});S.hist=S.hist.slice(-168)}
+  save();render();
+}
+
+function render(){
+  const q=qOf(S.pm),sp=speed(),i=QB.indexOf(q);
+  $('#qCat').textContent=S.on?q[1]:'En espera';$('#qCat').style.color=S.on?(i===1?'#b07a00':q[2]):'#9aa3ac';
+  document.documentElement.style.setProperty('--qc',S.on?q[2]:'#9aa3ac');$('#stage').classList.toggle('off',!S.on);
+  $('#pmBig').textContent=S.pm;$('#roomTxt').textContent=S.room;
+  $('#stateTxt').textContent=S.on?(S.mode==='auto'?'Purificando en Auto':S.mode==='sleep'?'Modo sueño':'Purificando · velocidad '+S.mode):'En espera';
+  $('#ledDot').style.background=S.on?q[2]:'#e0362c';
+  $('#qTip').textContent=S.on?q[3]:'El purificador está en espera. Prende para ver el aire.';
+  const pos=i===0?Math.max(70,100-S.pm/15*30):i===1?66-(S.pm-15)/20*33:Math.max(4,33-(S.pm-35)/60*30);
+  $('#qMark').style.left=pos+'%';
+  $('#sPm').textContent=S.pm;
+  $('#sFan').textContent=S.on?(S.mode==='auto'?'Auto '+sp:S.mode==='sleep'?'Sueño':sp):'—';
+  const life=Math.max(0,100-S.filterH/1500*100);
+  $('#sFil').textContent=Math.round(life)+'%';
+  $('#fWarn').classList.toggle('show',life<=0);
+  $('#pwr').classList.toggle('off',!S.on);$('#pwr').setAttribute('aria-label',S.on?'Apagar':'Prender');$('#pwrTxt').textContent=S.on?'Toca para apagar'+(S.timerEnd?' · se apaga solo en '+fmtLeft(S.timerEnd-Date.now()):''):'Toca para prender';
+  $('#ledQ').setAttribute('fill',S.on?q[2]:'#e0362c');
+  $('#ledP').setAttribute('fill',S.on?'#ffffff':'#e0362c');
+  $('#ledTxt').textContent=S.on?({0:'Verde',1:'Amarilla',2:'Roja'}[i]+' · '+q[1].toLowerCase()):'Roja · en espera';
+  $('#airflow').style.display=S.on?'':'none';
+  $('#dev').setAttribute('aria-label',S.on?'Purificador de torre encendido':'Purificador de torre en espera');
+  $$('.modeseg button').forEach(b=>{const s=S.on&&b.dataset.m==S.mode;b.classList.toggle('sel',s);b.setAttribute('aria-checked',s)});
+  $$('#fanBars i').forEach((b,k)=>b.classList.toggle('on',k<sp));
+  $('#modeNow').textContent=S.on?MODES[S.mode]:'En espera';
+  $('#modeHelp').textContent=HELP[S.mode];
+  $('#swLock').setAttribute('aria-checked',S.lock);$('#swAnion').setAttribute('aria-checked',S.anion!==false);$('#rowAnion').style.display=(L.live&&!fnOf(['anion','negative_ion']))?'none':'';if(document.activeElement!==$('#schOn'))$('#schOn').value=S.sch.a;if(document.activeElement!==$('#schOff'))$('#schOff').value=S.sch.b;$('#swSch').setAttribute('aria-checked',S.sch.on);
+  const left=S.timerEnd?Math.max(0,S.timerEnd-Date.now()):0;
+  $('#tmLeft').textContent=left?'Quedan '+Math.floor(left/3600e3)+' h '+t2(Math.floor(left/60e3)%60)+' min':'Apagado';
+  $$('#timers button').forEach(b=>b.classList.toggle('sel',left?+b.dataset.h===S.timerH:b.dataset.h==='0'));
+  $('#schState').textContent=S.sch.on?'Activo':'Sin horario';
+  $$('#days button').forEach((b,k)=>b.classList.toggle('sel',!!S.sch.d[k]));
+  const lg=$('#log');lg.textContent='';S.log.slice(0,12).forEach(l=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=hhmm(new Date(l.t))+' ';d.append(b,l.m);lg.append(d)});
+  if(!S.log.length)lg.textContent='Aquí aparecen los cambios que hagas.';
+  $('#gArc').setAttribute('stroke-dashoffset',352*(1-life/100));$('#gArc').setAttribute('stroke',life<10?'#e0362c':life<25?'#e0a100':'#16a36a');
+  $('#gTxt').textContent=Math.round(life)+'%';
+  $('#fHours').textContent=Math.round(S.filterH).toLocaleString('es-MX')+' h';
+  const remH=Math.max(0,1500-S.filterH),days=Math.round(remH/12),dt=new Date(Date.now()+days*864e5);
+  $('#fEst').textContent=remH<=0?'Ya toca cambiarlo.':'Usándolo unas 12 horas al día, toca cambiarlo cerca del '+dt.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})+'.';
+  const pd=Math.floor((Date.now()-S.preAt)/864e5),pl=Math.max(0,14-pd);
+  $('#preBar').style.width=Math.min(100,pd/14*100)+'%';$('#preBar').style.background=pl?'var(--blue)':'var(--amber)';
+  $('#preState').textContent=pl?'Faltan '+pl+' días':'Toca limpiarlo';
+  $('#preTxt').textContent='Lo limpiaste hace '+pd+(pd===1?' día':' días')+'. El manual pide limpiarlo cada 2 semanas.';
+  $('#devName').textContent='PHEPA01 · '+S.room;
+}
+
+let R=24;
+function drawCharts(){
+  if($('#v-historial').hidden)return;
+  const svg=$('#cPm'),Wd=svg.clientWidth||300,H=svg.clientHeight||200,pad={l:30,r:8,t:10,b:22};
+  const src=L.live?L.hist:S.hist;
+  $('#histNote').textContent=L.live?(src.length<2?'Juntando lecturas reales: en unas horas verás tu gráfica.':'Lecturas reales de tu purificador.'):'Datos de demostración.';
+  if(L.live&&!src.length){svg.innerHTML='';$('#colorBars').textContent='';$('#energy').textContent='';$('#sum').textContent='';$('#histTitle').textContent='Historial';return}
+  const pts=src.slice(-R),max=Math.max(50,...pts.map(p=>p.pm))*1.1;
+  const x=k=>pad.l+k*(Wd-pad.l-pad.r)/Math.max(1,pts.length-1),y=v=>pad.t+(1-v/max)*(H-pad.t-pad.b);
+  let g='';
+  [[0,15,'#16a36a'],[15,35,'#e0a100'],[35,max,'#e0362c']].forEach(b=>{g+=`<rect x="${pad.l}" y="${y(b[1])}" width="${Wd-pad.l-pad.r}" height="${y(b[0])-y(b[1])}" fill="${b[2]}" opacity=".07"/>`});
+  [0,15,35].forEach(v=>{g+=`<line x1="${pad.l}" x2="${Wd-pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="#e6e8ec"/><text x="${pad.l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#6a7079">${v}</text>`});
+  const d=pts.map((p,k)=>(k?'L':'M')+x(k).toFixed(1)+' '+y(p.pm).toFixed(1)).join('');
+  g+=`<defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#15171a" stop-opacity=".12"/><stop offset="1" stop-color="#15171a" stop-opacity="0"/></linearGradient></defs><path d="${d}L${x(pts.length-1).toFixed(1)} ${y(0)}L${x(0).toFixed(1)} ${y(0)}Z" fill="url(#ga)"/><path d="${d}" fill="none" stroke="#15171a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  {const lp=pts[pts.length-1];g+=`<circle cx="${x(pts.length-1)}" cy="${y(lp.pm)}" r="5" fill="#fff" stroke="#15171a" stroke-width="2.2"/>`}
+  const step=R===24?6:24;
+  pts.forEach((p,k)=>{if(k%step===0){const dt=new Date(p.t);g+=`<text x="${x(k)}" y="${H-6}" text-anchor="middle" font-size="11" fill="#6a7079">${R===24?t2(dt.getHours())+':00':dt.toLocaleDateString('es-MX',{weekday:'short'})}</text>`}});
+  svg.setAttribute('viewBox',`0 0 ${Wd} ${H}`);svg.innerHTML=g;
+  const cnt=[0,0,0];pts.forEach(p=>cnt[QB.indexOf(qOf(p.pm))]++);
+  $('#colorBars').innerHTML=QB.map((q,k)=>`<div class="hbar"><b>${q[1]}</b><i style="width:${cnt[k]/pts.length*100}%;background:${q[2]}"></i><span>${cnt[k]} h</span></div>`).join('');
+  const onH=pts.filter(p=>p.on).length,kw=onH*W*0.75/1000;
+  $('#energy').innerHTML=`<div class="hbar"><b>Encendido</b><i style="width:${onH/pts.length*100}%;background:#15171a"></i><span>${onH} h</span></div><p class="note" style="margin:4px 0 0">Unos <b style="color:var(--ink)">${kw.toFixed(2)} kWh</b>, cerca de <b style="color:var(--ink)">${money(kw*S.kwh)}</b> en este periodo. Cuenta 43 W como máximo y un uso promedio de 75%.</p>`;
+  const pm=pts.map(p=>p.pm),avg=Math.round(pm.reduce((a,b)=>a+b,0)/pm.length),mx=Math.max(...pm),hi=pts[pm.indexOf(mx)];
+  $('#histTitle').textContent=`${Math.round(cnt[0]/pts.length*100)}% del tiempo en verde`;
+  $('#sum').innerHTML=[['Promedio PM2.5',avg+' µg/m³'],['Peor momento',mx+' · '+(R===24?hhmm(new Date(hi.t)):new Date(hi.t).toLocaleDateString('es-MX',{weekday:'short',day:'numeric'}))],['Horas en verde',cnt[0]+' de '+pts.length],['Costo al mes',money(kw*S.kwh*(720/pts.length))]].map(s=>`<div class="stat"><span>${s[0]}</span><b style="font-size:20px">${s[1]}</b></div>`).join('');
+}
+if(window.ResizeObserver){const ro=new ResizeObserver(drawCharts);ro.observe($('#cPm'))}
+
+$('#spec').innerHTML=[['Flujo de aire limpio','200 m³/h'],['Área real','14 a 30 m²'],['Potencia','43 W'],['Ruido máximo','57 dB'],['Corriente','110 a 120 V'],['Aviso de filtro','1,500 h'],['Medidas','32.5 × 17.2 × 51 cm'],['Peso','5 kg']].map(s=>`<div><span>${s[0]}</span><b>${s[1]}</b></div>`).join('');
+$('#btns').innerHTML=[['Encendido','Prende o deja en espera. Prendido: luz blanca. En espera: luz roja.'],['Velocidad','Cambia 1, 2, 3 y Auto.'],['Temporizador','1, 2, 4 u 8 horas. Otro toque lo quita.'],['Candado','Bloquea el panel. Mantén 3 segundos para quitarlo.'],['Wi-Fi / Reset','Mantén 5 segundos para reiniciar el filtro. Con el aparato apagado, mantenlo para emparejar Wi-Fi.']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('');
+$('#leds').innerHTML=[['Calidad verde','#16a36a','Aire excelente.'],['Calidad amarilla','#e0a100','Aire bueno.'],['Calidad roja','#e0362c','Aire malo. También se ve roja al conectarlo, en espera.'],['Encendido blanca','#c9cfd6','Está funcionando.'],['Filtro parpadea','#15171a','Llegó a 1,500 horas: cambia el filtro.'],['Red parpadea','#2563eb','Esperando emparejar con Wi-Fi.']].map(l=>`<div class="row"><div><b style="display:flex;align-items:center;gap:8px"><i class="dot" style="background:${l[1]};width:12px;height:12px"></i>${l[0]}</b><span>${l[2]}</span></div></div>`).join('');
+$('#layers').innerHTML=[['Prefiltro','Lavable. Polvo, pelo de mascota y polen de más de 5 micras.','repeating-linear-gradient(45deg,#dfe3e8 0 4px,#eef0f3 4px 8px)'],['HEPA','Más de 99% de las partículas de 0.3 micras: humo fino, esporas, bacterias.','repeating-linear-gradient(90deg,#ffffff 0 3px,#dbe6f7 3px 6px)'],['Carbón activado','Olores y gases como formaldehído, benceno, tolueno y amoniaco.','radial-gradient(circle at 30% 30%,#4a4f56,#15171a)']].map(l=>`<div class="layer"><i style="background:${l[2]}"></i><div><b>${l[0]}</b><span>${l[1]}</span></div></div>`).join('');
+$('#fix').innerHTML=[['No prende','Revisa que el cable esté bien conectado.'],['El botón no responde','Revisa que la tapa frontal esté bien puesta, o quita el candado.'],['Huele mal la salida','Limpia el prefiltro; si el filtro es viejo, cámbialo.'],['El aire no mejora','Quita la bolsa del filtro, revisa que esté bien colocado y cierra puertas y ventanas.'],['Luz del filtro encendida','Cambia el filtro y reinicia el contador.'],['No conecta al Wi-Fi','Solo redes de 2.4 GHz. Acércalo al módem y repite el emparejamiento.']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('');
+$('#days').innerHTML=DAYS.map((d,k)=>`<button type="button" data-i="${k}" aria-label="Día ${k+1}">${d}</button>`).join('');
+
+$('#pwr').onclick=()=>device.send('switch',!S.on,S.on?'En espera':'Encendido');
+$$('.modeseg button').forEach(b=>b.onclick=()=>device.send('mode',b.dataset.m,'Modo: '+MODES[b.dataset.m]));
+$('#swAnion').onclick=()=>device.send('anion',!S.anion,S.anion?'Ionizador apagado':'Ionizador prendido');
+$('#swLock').onclick=()=>device.send('lock',!S.lock,S.lock?'Candado quitado':'Candado para niños puesto');
+$$('#timers button').forEach(b=>b.onclick=()=>{S.timerH=+b.dataset.h;device.send('timer',+b.dataset.h,+b.dataset.h?'Se apaga en '+b.dataset.h+' h':'Temporizador quitado')});
+const pushSch=()=>{if(L.live)liveSend('sched',S.sch)};
+$('#swSch').onclick=()=>{S.sch.on=!S.sch.on;log(S.sch.on?'Horario activado':'Horario desactivado');save();render();pushSch()};
+$('#schOn').value=S.sch.a;$('#schOff').value=S.sch.b;
+$('#schOn').onchange=e=>{S.sch.a=e.target.value;save();pushSch()};$('#schOff').onchange=e=>{S.sch.b=e.target.value;save();pushSch()};
+$('#days').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.sch.d[b.dataset.i]=S.sch.d[b.dataset.i]?0:1;save();render();pushSch()};
+$('#fReset').onclick=()=>ask('¿Ya pusiste el filtro nuevo?','El contador de 1,500 horas vuelve a cero.',()=>device.send('filter_reset',true,'Filtro nuevo: contador en cero'));
+$('#preReset').onclick=()=>{S.preAt=Date.now();log('Prefiltro limpio');save();render();toast('Prefiltro limpio')};
+$('#room').value=S.room;$('#room').onchange=e=>{S.room=e.target.value;save();render()};
+$('#kwh').value=S.kwh;$('#kwh').oninput=e=>{const v=parseFloat(e.target.value);if(v>=0){S.kwh=v;save();drawCharts()}};
+$$('#rng button').forEach(b=>b.onclick=()=>{R=+b.dataset.r;$$('#rng button').forEach(x=>x.classList.toggle('sel',x===b));drawCharts()});
+
+const VIEWS=['inicio','control','filtro','historial','info','conectar'];
+function show(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';VIEWS.forEach(n=>$('#v-'+n).hidden=n!==v);$$('nav.tabs a').forEach(a=>a.classList.toggle('cur',a.dataset.t===v));drawCharts();window.scrollTo(0,0)}
+addEventListener('hashchange',show);
+render();show();
+setInterval(tick,4000);
+}
+</script>
+</body>
+</html>
