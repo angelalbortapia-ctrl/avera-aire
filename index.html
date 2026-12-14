@@ -397,6 +397,7 @@ a{color:inherit}
   <div class="list">
     <div class="row"><span class="k">Estado</span><span class="v" id="cSt">—</span></div>
     <div class="row"><span class="k">Última lectura</span><span class="v" id="cLr">—</span></div>
+    <div class="row"><span class="k">Versión de la app</span><span class="v" id="cVer">—</span></div>
     <button class="row tap btn" id="cRf"><span class="k">Actualizar ahora</span></button>
     <button class="row tap btn" id="cKey" hidden><span class="k">Cambiar clave</span></button>
   </div>
@@ -569,6 +570,7 @@ Script.complete();
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const PROJ='amloxigjxnyhikfyoqae',SRV='Supabase',FN='https://amloxigjxnyhikfyoqae.supabase.co/functions/v1/avera-bridge',KK='avera-app-key',PK='avera-aire-v2';
 const STANDALONE=typeof window.claude==='undefined';
+const VER=9;
 const t2=n=>String(n).padStart(2,'0'),hhmm=d=>t2(d.getHours())+':'+t2(d.getMinutes());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -609,7 +611,7 @@ const hist=()=>{const by={};((snap&&snap.history)||[]).forEach(([t,pm,on])=>{if(
 let mcp=null;
 const q=x=>"'"+String(x).replace(/'/g,"''")+"'";
 async function api(body,key){
-  let r;try{r=await fetch(FN,{method:'POST',headers:{'content-type':'application/json','x-avera-app':key??localStorage.getItem(KK)??''},body:JSON.stringify(body)})}catch(e){throw Object.assign(new Error('red'),{code:'red'})}
+  let r;try{r=await fetch(FN+'?v='+VER,{method:'POST',headers:{'content-type':'application/json','x-avera-app':key??localStorage.getItem(KK)??''},body:JSON.stringify(body)})}catch(e){throw Object.assign(new Error('red'),{code:'red'})}
   let j={};try{j=await r.json()}catch(e){}
   if(!j.ok)throw Object.assign(new Error(j.error||'red'),{code:j.error||'red'});
   return j;
@@ -760,6 +762,7 @@ function render(){
   $$('#days button').forEach((b,k)=>b.setAttribute('aria-pressed',!!sc.d[k]));
   $('#cSt').textContent=ok?'En línea':live?'Sin señal':'Sin conexión';
   $('#cLr').textContent=ago(s.at);
+  $('#cVer').textContent=String(VER);
   $('#cMsg').textContent=err&&!live?err:'';
   $('#cKey').hidden=!STANDALONE;
   renderX(s,a);
@@ -1199,7 +1202,27 @@ const VIEWS=['inicio','historial','filtro','ajustes','afuera'];
 function show(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';VIEWS.forEach(n=>$('#v-'+n).hidden=n!==v);$$('.tabs a').forEach(a=>a.classList.toggle('cur',a.dataset.t===(v==='afuera'?'inicio':v)));window.scrollTo(0,0);render();if(v==='afuera')outOpen();if(v==='historial')segSet($('#rng'),b=>+b.dataset.r===R)}
 addEventListener('hashchange',show);
 addEventListener('resize',()=>render());
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){load();refresh()}});
+/* actualización sola: compara con la versión publicada y recarga */
+let hidAt=0;
+async function verCheck(){
+  if(!STANDALONE||location.protocol!=='https:')return false;
+  try{
+    const ac=new AbortController(),to=setTimeout(()=>ac.abort(),4000);
+    const t=await(await fetch('sw.js?vc='+Date.now(),{cache:'no-store',signal:ac.signal})).text();clearTimeout(to);
+    const m=t.match(/avera-v(\d+)/),n=m?+m[1]:0;if(!(n>VER))return false;
+    const k='avera-vr'+n;if(Date.now()-(+sessionStorage.getItem(k)||0)<60000)return false;sessionStorage.setItem(k,String(Date.now()));
+    try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
+    if($('#sheet').classList.contains('show')||document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)){hud('Hay versión nueva: se pone al volver a abrir');return false}
+    location.reload();return true;
+  }catch(e){return false}
+}
+document.addEventListener('visibilitychange',async()=>{
+  if(document.visibilityState==='hidden'){hidAt=Date.now();return}
+  if(Date.now()-hidAt>20000&&await verCheck())return;
+  load();refresh();
+});
+addEventListener('pageshow',e=>{if(e.persisted)verCheck()});
+setInterval(()=>{if(document.visibilityState==='visible')verCheck()},15*60000);
 
 /* arranque */
 show();
@@ -1207,7 +1230,11 @@ setInterval(()=>{if(document.visibilityState==='visible')render()},30000);
 setInterval(()=>{if(document.visibilityState==='visible')load()},60000);
 (async()=>{
   if(STANDALONE){
-    if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+    if('serviceWorker' in navigator&&location.protocol==='https:'){
+      navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+      let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rl&&navigator.serviceWorker.controller){rl=true;verCheck()}});
+    }
+    verCheck();
     if(localStorage.getItem(KK)){await load();refresh()}else askKey();
     return;
   }
