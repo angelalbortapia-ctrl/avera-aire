@@ -124,6 +124,21 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .sheet .err{color:var(--red);font-size:13px;min-height:16px;margin-top:6px;text-align:left}
 .hud{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translate(-50%,-80px);background:rgba(255,255,255,.96);box-shadow:0 8px 30px rgba(0,0,0,.12);border-radius:22px;padding:10px 18px;font-size:15px;font-weight:600;z-index:30;transition:transform .3s cubic-bezier(.3,.7,.4,1);white-space:nowrap}
 .hud.show{transform:translate(-50%,0)}
+/* afuera */
+.back{display:inline-flex;text-decoration:none;align-items:center;gap:4px;color:var(--blue);font-size:17px;padding:calc(env(safe-area-inset-top,0px) + 12px) 0 0;margin-left:-4px}
+.back svg{width:12px;height:20px}
+.view#v-afuera .nav{padding-top:2px}
+.map{height:320px;border-radius:12px;overflow:hidden;background:#e9e9ee;position:relative;z-index:0}
+.map .msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--sec);font-size:15px;text-align:center;padding:24px}
+.leaflet-container{font:inherit;background:#e9e9ee}
+.leaflet-control-attribution{font-size:9px!important;background:rgba(255,255,255,.75)!important}
+.leaflet-control-attribution a{color:var(--sec)!important}
+.cl{background:#fff;border-radius:9px;padding:1px 6px;font-size:11px;font-weight:600;letter-spacing:0;box-shadow:0 1px 3px rgba(0,0,0,.18);white-space:nowrap;font-variant-numeric:tabular-nums;transform:translate(-50%,-50%);display:inline-block}
+.me{width:18px;height:18px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.3);transform:translate(-50%,-50%)}
+.legend{display:flex;justify-content:space-between;gap:6px;margin:8px 4px 0;font-size:11px;color:var(--sec)}
+.legend span{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.legend i{width:8px;height:8px;border-radius:2px}
+#fcv{display:block;width:100%;height:120px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -158,6 +173,28 @@ button{background:none;border:0;padding:0;cursor:pointer}
     <div class="row"><span class="k">Bloqueo de botones</span><button class="sw" role="switch" id="swLk" aria-checked="false" aria-label="Bloqueo de botones"></button></div>
   </div>
   <p class="ft" id="upd"></p>
+</section>
+
+<section class="view" id="v-afuera" hidden>
+  <a class="back" href="#inicio"><svg viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Inicio</a>
+  <div class="nav"><div><h1>Afuera</h1><p id="oSrc" style="margin-top:2px">—</p></div></div>
+  <div class="map" id="omap"><div class="msg" id="omsg">Cargando mapa…</div></div>
+  <div class="legend"><span><i style="background:var(--green)"></i>Buena</span><span><i style="background:var(--yellow)"></i>Moderada</span><span><i style="background:var(--orange)"></i>Sensibles</span><span><i style="background:var(--red)"></i>Mala</span><span><i style="background:var(--purple)"></i>Muy mala</span></div>
+  <div class="list" style="margin-top:16px" id="oGeoL"></div>
+  <p class="ft" id="oGeoF"></p>
+  <div class="card air" style="margin-top:20px">
+    <div class="top">
+      <div><div class="lab">PM2.5 afuera</div><div class="num"><span id="oPm">--</span><small>µg/m³</small></div></div>
+      <div><div class="cat"><i id="oDot"></i><span id="oCat">—</span></div><div class="aqi" id="oAqi">ICA —</div></div>
+    </div>
+    <div class="ft" id="oTip" style="margin:12px 0 0;font-size:15px;color:var(--label);letter-spacing:-.24px"></div>
+  </div>
+  <div class="hd">Próximas 24 horas</div>
+  <div class="card chart"><div class="sel" id="fSel">PM2.5 por hora</div><svg id="fcv"></svg></div>
+  <p class="ft" id="fTxt"></p>
+  <div class="hd">Contaminantes</div>
+  <div class="list" id="oPol"></div>
+  <p class="ft">Datos: modelo CAMS de Copernicus vía Open-Meteo, en cuadros de unos 11 km. Es un pronóstico, no una estación de medición. Mapa © OpenStreetMap © CARTO. Tu ubicación solo se usa en este teléfono.</p>
 </section>
 
 <section class="view" id="v-historial" hidden>
@@ -438,13 +475,14 @@ function smartTxt(x){
 function renderX(s){
   const x=X(),xs=XS();
   // afuera
-  const o=x&&x.out;
+  const og=typeof O!=='undefined'&&O.src==='gps'&&O.cur&&typeof O.cur.pm2_5==='number';
+  const o=og?{pm25:O.cur.pm2_5}:x&&x.out;
   $('#outL').hidden=!(xs||(x&&x.loc));
-  if(x&&x.loc){const oa=o&&typeof o.pm25==='number'?aqi(o.pm25):null;
-    $('#outK').textContent='Afuera · '+x.loc;
+  if(og||(x&&x.loc)){const oa=o&&typeof o.pm25==='number'?aqi(o.pm25):null;
+    $('#outK').textContent='Afuera · '+(og?'donde estás':x.loc);
     $('#outS').textContent=oa?OUTTIP[oa.k]+(s.pm!=null&&oa.k===0&&s.pm>o.pm25+5?', está más limpio que adentro':''):'Sin datos todavía';
     $('#outV').innerHTML=oa?`<i style="background:${oa.c}"></i>${Math.round(o.pm25)} µg/m³`:'';
-  }else{$('#outK').textContent='Aire de afuera';$('#outS').textContent='Agrega tu colonia o alcaldía';$('#outV').innerHTML=''}
+  }else{$('#outK').textContent='Aire de afuera';$('#outS').textContent='Mapa y calidad del aire donde estás';$('#outV').innerHTML=''}
   $('#locV').textContent=x&&x.loc?x.loc:'Agregar';
   // modo inteligente
   const sm=(x&&x.smart)||{on:false,n1:'23:00',n2:'07:00'};
@@ -582,7 +620,123 @@ function askLoc(){formSheet({title:'Tu zona',text:'Solo la colonia o la alcaldí
   catch(e){return{no_encontrada:'No la encontré. Prueba con la alcaldía.',corto:'Escribe al menos 3 letras',red:'Sin internet'}[e.code]||'No se pudo guardar'}}})}
 function locMenu(){const x=X();if(!XS()){hud('Desde la app instalada');return}if(!x.loc){askLoc();return}
   sheet(x.loc,[{t:'Cambiar zona',f:askLoc},{t:'Quitar zona',red:1,f:()=>xdo(x=>{x.loc=null;x.out=null},()=>T.loc({clear:true}),'Zona quitada')}])}
-$('#outRow').onclick=$('#locRow').onclick=locMenu;
+$('#locRow').onclick=locMenu;
+$('#outRow').onclick=()=>{location.hash='afuera'};
+/* ---- aire de afuera: mapa, pronóstico y contaminantes (todo desde el teléfono) ---- */
+const OM='https://air-quality-api.open-meteo.com/v1/air-quality',GEO='https://geocoding-api.open-meteo.com/v1/search';
+const AQX=['#34c759','#ffcc00','#ff9500','#ff3b30','#af52de','#8e3b46'];
+const O={src:null,name:'',lat:0,lon:0,acc:0,cur:null,hr:null,grid:null,t:0,busy:false,err:''};
+let geoErr='',lmap=null,llay=null,lfP=null,zoneLL=null;
+function leaflet(){if(window.L)return Promise.resolve();if(lfP)return lfP;
+  lfP=new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='lib/leaflet.css';document.head.appendChild(c);
+    const j=document.createElement('script');j.src='lib/leaflet.js';j.onload=ok;j.onerror=()=>{lfP=null;no(new Error('mapa'))};document.head.appendChild(j)});return lfP}
+const geoOn=()=>localStorage.getItem('avera-geo')==='1';
+async function geoGranted(){try{if(!navigator.permissions)return false;return(await navigator.permissions.query({name:'geolocation'})).state==='granted'}catch(e){return false}}
+function getPos(){return new Promise((ok,no)=>{if(!navigator.geolocation)return no({code:9});navigator.geolocation.getCurrentPosition(p=>ok(p.coords),no,{enableHighAccuracy:false,timeout:12000,maximumAge:600000})})}
+async function useGeo(ask){
+  try{const c=await getPos();localStorage.setItem('avera-geo','1');localStorage.removeItem('avera-geo-no');geoErr='';
+    O.src='gps';O.name='Tu ubicación';O.lat=c.latitude;O.lon=c.longitude;O.acc=c.accuracy||0;O.t=0;await outLoad(true)}
+  catch(e){geoErr=e&&e.code===1?'denied':'fail';if(e&&e.code===1){localStorage.removeItem('avera-geo');localStorage.setItem('avera-geo-no','1')}if(ask)hud(e&&e.code===1?'Sin permiso de ubicación':'No pude ubicarte');if(!O.src)await outFallback();renderOut()}
+}
+async function zoneCoords(name){
+  if(zoneLL&&zoneLL.name===name)return zoneLL;
+  const r=await fetch(`${GEO}?name=${encodeURIComponent(name)}&count=5&language=es&countryCode=MX`);const j=await r.json();
+  const rs=(j.results||[]);const g=rs.find(x=>/Ciudad de México/i.test(x.admin1||''))||rs[0];
+  if(!g)return null;zoneLL={name,lat:g.latitude,lon:g.longitude};return zoneLL}
+async function outFallback(){
+  const x=X();let ll=null;
+  if(x&&x.loc){try{ll=await zoneCoords(x.loc)}catch(e){}}
+  if(ll){O.src='zona';O.name=x.loc;O.lat=ll.lat;O.lon=ll.lon}else{O.src='cdmx';O.name='Ciudad de México';O.lat=19.4326;O.lon=-99.1332}
+  O.acc=0;await outLoad(true);
+}
+async function outLoad(force){
+  if(!STANDALONE||!O.src)return;if(!force&&O.cur&&Date.now()-O.t<15*60e3){renderOut();return}
+  O.busy=true;O.err='';renderOut();
+  try{
+    const la=O.lat.toFixed(3),lo=O.lon.toFixed(3);
+    const pt=fetch(`${OM}?latitude=${la}&longitude=${lo}&current=pm2_5,pm10,us_aqi,ozone,nitrogen_dioxide,carbon_monoxide,sulphur_dioxide,uv_index&hourly=pm2_5&forecast_days=2&timezone=America%2FMexico_City`).then(r=>r.json());
+    // cuadrícula de 0.1° alrededor (5 x 5)
+    const c0=Math.round(O.lat*10)/10,c1=Math.round(O.lon*10)/10,las=[],los=[];
+    for(let i=-2;i<=2;i++)for(let k=-2;k<=2;k++){las.push((c0+i/10).toFixed(2));los.push((c1+k/10).toFixed(2))}
+    const gr=fetch(`${OM}?latitude=${las.join(',')}&longitude=${los.join(',')}&current=pm2_5`).then(r=>r.json()).catch(()=>null);
+    const [p,g]=await Promise.all([pt,gr]);
+    if(!p||!p.current)throw new Error('datos');
+    O.cur=p.current;O.hr=p.hourly||null;
+    O.grid=Array.isArray(g)?g.map((e,i)=>({lat:+las[i],lon:+los[i],pm:e&&e.current?e.current.pm2_5:null})):null;O.t=Date.now();
+  }catch(e){O.err='No pude leer los datos de afuera.'}
+  finally{O.busy=false;renderOut();render()}
+}
+function outTip(pm,inside){const k=aqi(pm).k;
+  if(k===0)return inside!=null&&inside>pm+5?'Buen momento para ventilar: afuera está más limpio que adentro.':'Buen momento para ventilar.';
+  if(k===1)return'Ventila poco rato. Con las ventanas cerradas el purificador mantiene limpio el cuarto.';
+  return'Cierra las ventanas y deja el purificador en Auto o en 3.';}
+async function drawMap(){
+  const box=$('#omap');
+  if(!STANDALONE){$('#omsg').textContent='El mapa se ve en la app instalada.';return}
+  if(!O.src)return;
+  try{await leaflet()}catch(e){$('#omsg').textContent='No pude cargar el mapa.';return}
+  if(!lmap){lmap=L.map(box,{zoomControl:false,attributionControl:true,tap:true}).setView([O.lat,O.lon],10);
+    lmap.attributionControl.setPrefix(false);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:18,attribution:'© OpenStreetMap © CARTO'}).addTo(lmap);
+    llay=L.layerGroup().addTo(lmap);$('#omsg').hidden=true}
+  llay.clearLayers();
+  (O.grid||[]).forEach(c=>{if(typeof c.pm!=='number')return;const a=aqi(c.pm);
+    L.rectangle([[c.lat-.05,c.lon-.05],[c.lat+.05,c.lon+.05]],{stroke:true,color:'#fff',weight:1,fillColor:AQX[a.k],fillOpacity:.32,interactive:false}).addTo(llay);
+    L.marker([c.lat,c.lon],{interactive:false,icon:L.divIcon({className:'',html:`<span class="cl">${Math.round(c.pm)}</span>`,iconSize:[0,0]})}).addTo(llay)});
+  if(O.src==='gps'&&O.acc>50)L.circle([O.lat,O.lon],{radius:Math.min(O.acc,3000),stroke:false,fillColor:'#007aff',fillOpacity:.12,interactive:false}).addTo(llay);
+  L.marker([O.lat,O.lon],{interactive:false,zIndexOffset:1000,icon:L.divIcon({className:'',html:'<div class="me"'+(O.src==='gps'?'':' style="background:#000"')+'></div>',iconSize:[0,0]})}).addTo(llay);
+  lmap.invalidateSize();
+  if(!drawMap.c||drawMap.c!==O.lat+','+O.lon){drawMap.c=O.lat+','+O.lon;lmap.setView([O.lat,O.lon],10)}
+}
+function renderOut(){
+  const v=$('#v-afuera');if(v.hidden)return;
+  const x=X(),s=cur();
+  // origen
+  $('#oSrc').textContent=!STANDALONE?'':O.src==='gps'?'Tu ubicación'+(O.acc?` · ±${O.acc<1000?Math.round(O.acc)+' m':(O.acc/1000).toFixed(1)+' km'}`:''):O.src==='zona'?O.name+' · tu zona':O.src==='cdmx'?'Ciudad de México':'—';
+  let gl='',gf='';
+  if(STANDALONE){
+    if(O.src==='gps')gl=rowH('Ubicación','Activada',{})+rowH('Zona para avisos',esc(x&&x.loc||'Agregar'),{tap:1,act:'oZone'});
+    else{gl=rowH('Usar mi ubicación','',{tap:1,cls:'btn',act:'oGeo'})+rowH('Zona para avisos',esc(x&&x.loc||'Agregar'),{tap:1,act:'oZone'});
+      gf=geoErr==='denied'?'Safari no tiene permiso. Actívalo en Configuración, Privacidad y seguridad, Localización, Sitios web de Safari.':geoErr==='fail'?'No pude ubicarte. Intenta de nuevo con buena señal.':'Te pido permiso una vez para centrar el mapa donde estás.'}
+    if(!gf)gf='Los avisos usan tu zona porque el servidor no guarda tu ubicación.';
+  }
+  setH($('#oGeoL'),gl);$('#oGeoL').hidden=!gl;$('#oGeoF').textContent=gf;
+  // datos
+  let pm=null;
+  if(O.cur&&typeof O.cur.pm2_5==='number')pm=O.cur.pm2_5;else if(x&&x.out&&typeof x.out.pm25==='number')pm=x.out.pm25;
+  const a=pm==null?null:aqi(pm);
+  $('#oPm').textContent=pm==null?(O.busy?'…':'--'):Math.round(pm);$('#oCat').textContent=a?a.n:'—';$('#oDot').style.background=a?a.c:'var(--ter)';$('#oAqi').textContent=a?`ICA ${a.v}`:'ICA —';
+  $('#oTip').textContent=O.err||(a?outTip(pm,s.pm)+(s.pm!=null?` Adentro tienes ${s.pm}.`:''):'');
+  // contaminantes
+  const c=O.cur||{},f=v=>typeof v==='number'?(Math.round(v*10)/10).toLocaleString('es-MX'):'—';
+  setH($('#oPol'),[['PM2.5',f(c.pm2_5),'µg/m³'],['PM10',f(c.pm10),'µg/m³'],['Ozono (O₃)',f(c.ozone),'µg/m³'],['Dióxido de nitrógeno (NO₂)',f(c.nitrogen_dioxide),'µg/m³'],['Monóxido de carbono (CO)',f(c.carbon_monoxide),'µg/m³'],['Dióxido de azufre (SO₂)',f(c.sulphur_dioxide),'µg/m³'],['Índice UV',f(c.uv_index),'']].map(r=>rowH(r[0],esc(r[1]+(r[1]!=='—'&&r[2]?' '+r[2]:'')),{})).join(''));
+  fcast();drawMap();
+}
+function fcast(){
+  const svg=$('#fcv'),W=svg.clientWidth||340,H=120,pb=18,pt=6;
+  const h=O.hr;if(!h||!h.time){svg.innerHTML='';$('#fTxt').textContent=STANDALONE?'':'Se ve en la app instalada.';return}
+  const now=Date.now()-3600e3,pts=h.time.map((t,i)=>({t:new Date(t+':00-06:00').getTime(),pm:h.pm2_5[i]})).filter(p=>p.t>=now&&typeof p.pm==='number').slice(0,24);
+  if(pts.length<2){svg.innerHTML='';return}
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const mx=Math.max(20,...pts.map(p=>p.pm))*1.1,bw=W/pts.length,y=v=>pt+(1-v/mx)*(H-pt-pb);
+  let g='';pts.forEach((p,i)=>{g+=`<rect x="${(i*bw+1).toFixed(1)}" y="${y(p.pm).toFixed(1)}" width="${Math.max(1,bw-2).toFixed(1)}" height="${Math.max(1,H-pb-y(p.pm)).toFixed(1)}" rx="2" fill="${AQX[aqi(p.pm).k]}"/>`;
+    const d=new Date(p.t),hh=+new Intl.DateTimeFormat('es-MX',{hour:'numeric',hour12:false,timeZone:'America/Mexico_City'}).format(d);
+    if(i%6===0)g+=`<text x="${(i*bw+bw/2).toFixed(1)}" y="${H-4}" font-size="11" fill="rgba(60,60,67,.6)" text-anchor="middle">${i?t2(hh)+':00':'Ahora'}</text>`});
+  svg.innerHTML=g;
+  const hi=pts.reduce((a,b)=>b.pm>a.pm?b:a),lo=pts.reduce((a,b)=>b.pm<a.pm?b:a),hm=t=>new Intl.DateTimeFormat('es-MX',{hour:'numeric',minute:'2-digit',hour12:false,timeZone:'America/Mexico_City'}).format(new Date(t));
+  $('#fSel').textContent=`Peor a las ${hm(hi.t)} · ${Math.round(hi.pm)} µg/m³`;
+  $('#fTxt').textContent=`Lo más limpio será a las ${hm(lo.t)}, con ${Math.round(lo.pm)} µg/m³. Es buena hora para ventilar.`;
+}
+$('#v-afuera').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;
+  if(b.dataset.act==='oGeo')useGeo(true);else if(b.dataset.act==='oZone')locMenu()});
+async function outOpen(){
+  if(!STANDALONE){renderOut();return}
+  if(!O.src){if(geoOn()||!localStorage.getItem('avera-geo-no')||await geoGranted())await useGeo(false);else await outFallback()}
+  else outLoad(false);
+  renderOut();
+}
+// al abrir la app, si ya dio permiso, lee el aire de su ubicación para Inicio
+(async()=>{if(STANDALONE&&geoOn()&&await geoGranted())useGeo(false)})();
 const u8=b=>{const s=atob(b.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((b.length+3)%4));return Uint8Array.from(s,c=>c.charCodeAt(0))};
 async function pushOn(){
   let perm;try{perm=await Notification.requestPermission()}catch(e){perm='default'}
@@ -625,8 +779,8 @@ $$('#rng button').forEach(b=>b.onclick=()=>{R=+b.dataset.r;segSet($('#rng'),x=>x
 $('#spec').innerHTML=[['Modelo','PHEPA01'],['CADR','200 m³/h'],['Área','14–30 m²'],['Potencia','43 W'],['Ruido máx.','57 dB'],['Voltaje','110–120 V'],['Filtro','HEPA + carbón'],['Peso','5 kg']].map(r=>`<div class="row"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`).join('');
 
 /* navegación */
-const VIEWS=['inicio','historial','filtro','ajustes'];
-function show(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';VIEWS.forEach(n=>$('#v-'+n).hidden=n!==v);$$('.tabs a').forEach(a=>a.classList.toggle('cur',a.dataset.t===v));window.scrollTo(0,0);render();if(v==='historial')segSet($('#rng'),b=>+b.dataset.r===R)}
+const VIEWS=['inicio','historial','filtro','ajustes','afuera'];
+function show(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';VIEWS.forEach(n=>$('#v-'+n).hidden=n!==v);$$('.tabs a').forEach(a=>a.classList.toggle('cur',a.dataset.t===(v==='afuera'?'inicio':v)));window.scrollTo(0,0);render();if(v==='afuera')outOpen();if(v==='historial')segSet($('#rng'),b=>+b.dataset.r===R)}
 addEventListener('hashchange',show);
 addEventListener('resize',()=>render());
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){load();refresh()}});
