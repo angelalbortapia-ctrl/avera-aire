@@ -327,6 +327,67 @@ body.ld #pm[data-sk]{display:block;width:104px;height:72px;margin:12px auto 10px
 .ring .c b small{font-weight:400;font-size:24px;letter-spacing:0}
 .vs b{font-size:48px;line-height:54px}
 .wx .wt b{font-size:48px}
+
+/* v12 · Inicio y Purificador (ideas de Mushroom, Bubble Card y purifier-card) */
+.hero{padding:2px 0 0}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:2px -16px 0;padding:2px 16px 4px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:17px;background:rgba(255,255,255,.78);text-decoration:none;font-size:14px;letter-spacing:-.15px;color:var(--label);transition:transform .15s var(--ease)}
+.chip:active{transform:scale(.95)}
+.chip .i{width:16px;height:16px;color:var(--sec)}
+.chip span{color:var(--sec);font-weight:500}
+.chip b{font-weight:600;font-variant-numeric:tabular-nums;display:flex;align-items:center}
+.chip b i{width:8px;height:8px;border-radius:50%;margin-right:5px;display:inline-block}
+.aqv{padding:var(--s6) 4px 0}
+.aqv .lab{font-size:15px;font-weight:600;letter-spacing:-.24px;color:color-mix(in srgb,var(--ac) 40%,#3c3c43);transition:color .6s}
+.aqv .r1{display:flex;align-items:baseline;gap:8px;margin-top:2px}
+.aqv .big{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;font-size:96px;line-height:100px;font-weight:250;letter-spacing:-4px;font-variant-numeric:tabular-nums;margin-left:-5px}
+.aqv .u{font-size:17px;color:var(--sec);letter-spacing:-.4px}
+.aqv .cat{margin-top:-2px;font-size:22px;line-height:28px;font-weight:600;letter-spacing:.35px;color:color-mix(in srgb,var(--ac) 58%,#000);transition:color .6s}
+.aqv #aqi{font-size:15px;font-weight:500;color:var(--sec);letter-spacing:-.24px;margin-left:4px}
+.scale{position:relative;height:6px;border-radius:3px;margin:var(--s4) 0 0;background:linear-gradient(90deg,#34c759 0%,#ffcc00 22%,#ff9500 40%,#ff3b30 58%,#af52de 78%,#8e3b46 100%)}
+.scale i{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--kc,#c7c7cc),0 1px 4px rgba(0,0,0,.25);transition:left .9s var(--ease),box-shadow .6s,opacity .3s;left:0}
+.sclab{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--sec);letter-spacing:0}
+.insight{margin-top:var(--s5);background:rgba(255,255,255,.86)}
+/* purificador estilo burbuja */
+#devC{background:none;padding:0;overflow:visible;border-radius:0}
+#devC .dtop{background:var(--cell);border-radius:40px;padding:10px 10px 10px 10px;min-height:80px;cursor:pointer;transition:background .35s var(--ease),transform .2s var(--ease)}
+#devC .dtop:active{transform:scale(.985)}
+#devC.on .dtop{background:color-mix(in srgb,var(--tint) 13%,#fff)}
+#devC .fan{width:60px;height:60px;background:var(--fill2)}
+#devC.on .fan{background:#fff;color:var(--tint)}
+#devC .dtop .t b{font-size:19px;line-height:24px;letter-spacing:-.2px}
+#devC .dtop .t span{font-size:14px;letter-spacing:-.15px}
+#devC .pbtn{width:56px;height:56px;background:var(--fill)}
+#devC .pbtn.on{background:var(--tint);box-shadow:none}
+.spd{display:block;height:auto;background:none;padding:0;margin-top:14px;border-radius:0;overflow:visible}
+.spd .k{display:flex;align-items:baseline;gap:8px;padding:0 6px 8px;font-size:15px}
+.spd .k small{font-size:13px;margin:0}
+.bars{position:relative;height:52px;border-radius:26px;background:var(--cell);overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);gap:0;touch-action:pan-y}
+.bars button,.bars button:nth-child(n){height:100%;width:auto;border-radius:0;background:transparent;transition:background .25s var(--ease)}
+.bars button::after{content:attr(data-m);position:static;display:block;font-size:17px;font-weight:600;color:var(--ter);font-variant-numeric:tabular-nums;transition:color .25s}
+.bars button+button{box-shadow:inset .5px 0 0 var(--sep)}
+.bars button.f{background:color-mix(in srgb,var(--tint) 20%,#fff);box-shadow:none}
+.bars button.f::after{color:color-mix(in srgb,var(--tint) 75%,#000)}
+.bars.soft button.f{background:color-mix(in srgb,var(--tint) 10%,#fff)}
+.bars button[aria-checked=true]{background:var(--tint)}
+.bars button[aria-checked=true]::after{color:#fff}
+.bars button:active{transform:none}
+.modes{display:flex;gap:8px;margin-top:10px}
+.mb{flex:1;height:48px;border-radius:24px;background:var(--cell);flex-direction:row;gap:7px;font-size:15px;letter-spacing:-.24px}
+.mb .i{width:18px;height:18px}
+#smS{margin-top:10px}
+/* mosaicos tipo Mushroom */
+.tiles{gap:10px;margin-top:10px}
+.tile{flex-direction:row;align-items:center;min-height:68px;padding:12px;gap:12px;border-radius:var(--r3)}
+.tile .ic{width:42px;height:42px;background:var(--fill2);color:var(--sec)}
+.tile .ic .i{width:20px;height:20px}
+.tile b{font-size:15px;line-height:19px}
+.tile span{font-size:13px;line-height:17px}
+#tBo{--c:#ff9500}#tmRow{--c:#007aff}#swAn{--c:#30b0c7}#swLk{--c:#5856d6}
+.tile.on .ic,.tile.on.hot .ic{background:color-mix(in srgb,var(--c) 18%,#fff);color:var(--c)}
+.tile.on{background:color-mix(in srgb,var(--c) 6%,#fff)}
+@media(max-width:380px){.mb{font-size:14px;gap:5px}.mb .i{width:16px;height:16px}.chip{padding:0 11px;gap:5px}}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 </style>
 </head>
@@ -340,16 +401,20 @@ body.ld #pm[data-sk]{display:block;width:104px;height:72px;margin:12px auto 10px
 <section class="view" id="v-inicio">
   <div class="nav"><div><p><i id="dot"></i><span id="conn">Sin conexión</span></p><h1 id="room">Recámara</h1></div>
     <button class="ib" id="rfr" aria-label="Actualizar"><svg class="i" aria-hidden="true"><use href="#i-rot"/></svg></button></div>
-  <div class="card hero" id="hero">
-    <div class="gauge"><svg id="gsv" viewBox="0 0 236 206"></svg>
-      <div class="c"><div class="lab">PM2.5 adentro</div><div class="big" id="pm" data-sk>--</div><div class="u">µg/m³</div></div></div>
-    <div class="pillw"><span class="pill"><i></i><span id="cat">—</span><span id="aqi" style="font-weight:500;opacity:.75"></span></span></div>
-    <div class="insight"><span class="ii" id="insI"><svg class="i" aria-hidden="true"><use href="#i-wind"/></svg></span><p id="ins"></p></div>
-    <div class="stats">
-      <a href="#afuera" id="outRow"><b id="sOut" data-sk>—</b><span id="sOutL">Afuera</span></a>
-      <a href="#historial"><b id="sDay" data-sk>—</b><span id="sDayL">Hoy con aire bueno</span></a>
-      <a href="#filtro"><b id="sFl" data-sk>—</b><span>Filtro</span></a>
+  <div class="hero" id="hero">
+    <div class="chips">
+      <a class="chip" href="#afuera" id="outRow"><span id="sOutL">Afuera</span><b id="sOut" data-sk>—</b></a>
+      <a class="chip" href="#filtro"><span>Filtro</span><b id="sFl" data-sk>—</b></a>
+      <a class="chip" href="#historial"><span id="sDayL">Aire bueno</span><b id="sDay" data-sk>—</b></a>
     </div>
+    <div class="aqv">
+      <div class="lab">PM2.5 adentro</div>
+      <div class="r1"><span class="big" id="pm" data-sk>--</span><span class="u">µg/m³</span></div>
+      <div class="cat"><span id="cat">—</span><span id="aqi"></span></div>
+      <div class="scale" id="gsv"><i id="gK"></i></div>
+      <div class="sclab"><span>Buena</span><span>Moderada</span><span>Mala</span><span>Peligrosa</span></div>
+    </div>
+    <div class="insight"><span class="ii" id="insI"><svg class="i" aria-hidden="true"><use href="#i-wind"/></svg></span><p id="ins"></p></div>
   </div>
   <div id="outL" hidden></div>
 
@@ -520,7 +585,7 @@ body.ld #pm[data-sk]{display:block;width:104px;height:72px;margin:12px auto 10px
   <p class="ft" id="cMsg"></p>
   <div class="hs">Dispositivo</div>
   <div class="list" id="spec"></div>
-  <p class="ft">Avera Aire · Códigos Tuya: tuya-local (MIT) · Índice EPA 2024 · Aire de afuera: Open-Meteo (CC BY 4.0) · Íconos: Lucide (ISC)</p>
+  <p class="ft">Avera Aire · Códigos Tuya: tuya-local (MIT) · Índice EPA 2024 · Aire de afuera: Open-Meteo (CC BY 4.0) · Íconos: Lucide (ISC) · Ideas de diseño: Mushroom (Apache-2.0), Bubble Card (MIT), purifier-card (MIT)</p>
 </section>
 
 </div>
@@ -686,7 +751,7 @@ Script.complete();
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const PROJ='amloxigjxnyhikfyoqae',SRV='Supabase',FN='https://amloxigjxnyhikfyoqae.supabase.co/functions/v1/avera-bridge',KK='avera-app-key',PK='avera-aire-v2';
 const STANDALONE=typeof window.claude==='undefined';
-const VER=11;
+const VER=12;
 const t2=n=>String(n).padStart(2,'0'),hhmm=d=>t2(d.getHours())+':'+t2(d.getMinutes());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -826,7 +891,7 @@ function render(){
   gauge(a);
   const o=outNow(),oa=o!=null?aqi(o):null;
   $('#sOut').innerHTML=oa?`<i style="background:${AQX[oa.k]}"></i>${Math.round(o)}`:'—';
-  $('#sOutL').textContent=o!=null?'Afuera'+(typeof O!=='undefined'&&O.wx&&O.wx.current?` · ${Math.round(O.wx.current.temperature_2m)}°`:''):'Ver afuera';
+  $('#sOutL').textContent=o!=null?'Afuera':'Ver afuera';
   const dg=dayGood();$('#sDay').textContent=dg==null?'—':fmtHs(dg);
   const life=Math.max(0,100-s.wear/1500*100);$('#sFl').textContent=Math.round(life)+'%';$('#sFl').style.color=life<10?'var(--red)':life<25?'var(--orange)':'';
   $('#ins').textContent=LD?'Leyendo el purificador…':insight(s,a,o);if(LD)$('#cat').textContent='Midiendo';{const fc=fireClose(),ii=$('#insI');ii.classList.toggle('fz',!!fc);const w=fc?'flame':a&&a.k===0?'leaf':'wind';if(ii.dataset.w!==w){ii.dataset.w=w;ii.firstChild.firstChild.setAttribute('href','#i-'+w)}}
@@ -834,7 +899,7 @@ function render(){
   // purificador
   const sm=(x&&x.smart)||{on:false},smOn=!!sm.on&&XS(),smP=smOn&&x.pause&&x.pause>Date.now();
   const bo=s.on&&s.boostAt?s.boostAt:0;
-  const pw=$('#pwr');pw.classList.toggle('on',s.on);pw.setAttribute('aria-label',s.on?'Apagar':'Encender');
+  const pw=$('#pwr');pw.classList.toggle('on',s.on);$('#devC').classList.toggle('on',s.on);pw.setAttribute('aria-label',s.on?'Apagar':'Encender');
   $('#st').textContent=s.on?'Encendido':'Apagado';
   const W=s.on?WATT(s.mode==='sleep'?'sleep':'',s.speed):0;
   $('#st2').textContent=!s.on?'Toca para encender':bo?`Turbo hasta las ${hhmm(new Date(bo))}`:
@@ -901,15 +966,8 @@ function insight(s,a,o){
 }
 function arcP(cx,cy,r,a0,a1){const p=a=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)],[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`}
 function gauge(a){
-  const cx=124,cy=116,r=100,A0=135,SW=270,svg=$('#gsv');
-  if(!svg.firstChild){svg.setAttribute('viewBox','0 0 248 222');
-    setH(svg,`<path d="${arcP(cx,cy,r,A0,A0+SW)}" fill="none" stroke="rgba(60,60,67,.1)" stroke-width="8" stroke-linecap="round"/><path id="gA" fill="none" stroke-width="8" stroke-linecap="round"/><circle id="gK" r="8" fill="#fff" stroke-width="3.5" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.18))"/>`)}
-  const to=a?Math.max(.012,Math.min(.995,(a.k+Math.min(1,(a.v-AQ[a.k][1])/(AQ[a.k][2]-AQ[a.k][1])))/6)):0,c=a?AQX[a.k]:'transparent';
-  const pA=$('#gA'),k=$('#gK');pA.setAttribute('stroke',c);k.setAttribute('stroke',c);k.style.opacity=a?1:0;
-  const draw=f=>{const ae=A0+Math.max(.0001,f)*SW;pA.setAttribute('d',f>0?arcP(cx,cy,r,A0,ae):'');k.setAttribute('cx',(cx+r*Math.cos(ae*Math.PI/180)).toFixed(1));k.setAttribute('cy',(cy+r*Math.sin(ae*Math.PI/180)).toFixed(1))};
-  const fr=gauge.f||0;if(Math.abs(fr-to)<.002||matchMedia('(prefers-reduced-motion: reduce)').matches){gauge.f=to;draw(to);return}
-  cancelAnimationFrame(gauge.raf);const t0=performance.now(),D=900;
-  const st=n=>{const p=Math.min(1,(n-t0)/D),e=1-Math.pow(1-p,3),f=fr+(to-fr)*e;gauge.f=f;draw(f);if(p<1)gauge.raf=requestAnimationFrame(st)};gauge.raf=requestAnimationFrame(st);
+  const f=a?Math.max(.01,Math.min(.99,(a.k+Math.min(1,(a.v-AQ[a.k][1])/(AQ[a.k][2]-AQ[a.k][1])))/6)):0,k=$('#gK');
+  k.style.left=(f*100).toFixed(1)+'%';k.style.opacity=a?1:0;k.style.setProperty('--kc',a?AQX[a.k]:'#c7c7cc');
 }
 let fanA=null;
 function fanRate(r){const el=$('#fanR');if(!el.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -1084,7 +1142,13 @@ $$('#modes .mb').forEach(b=>b.onclick=()=>{const m=b.dataset.m;
   const on=x.smart&&x.smart.on,paused=on&&x.pause>Date.now();
   if(on&&!paused){sheet('Ajusta la velocidad según el aire y de noche la baja.',[{t:'Apagar modo inteligente',red:1,f:()=>smartSet({on:false})}]);return}
   if(!cur().on)send('switch',true);smartSet({on:true})});
-$$('#bars button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+$$('#bars button').forEach(b=>b.onclick=e=>{if(slideX.skip){slideX.skip=0;return}setMode(b.dataset.m)});
+const slideX={};{const br=$('#bars'),seg=x=>{const r=br.getBoundingClientRect();return Math.max(1,Math.min(3,Math.ceil((x-r.left)/r.width*3)))};
+  br.addEventListener('pointerdown',e=>{if(!cur().on)return;slideX.x0=e.clientX;slideX.d=0;slideX.n=0});
+  br.addEventListener('pointermove',e=>{if(slideX.x0==null)return;if(Math.abs(e.clientX-slideX.x0)>8)slideX.d=1;if(!slideX.d)return;const n=seg(e.clientX);if(n!==slideX.n){slideX.n=n;hap();$$('#bars button').forEach(b=>b.classList.toggle('f',+b.dataset.m<=n))}});
+  const end=e=>{if(slideX.x0==null)return;const d=slideX.d,n=slideX.n;slideX.x0=null;if(d&&n){slideX.skip=1;setTimeout(()=>slideX.skip=0,400);setMode(String(n))}};
+  br.addEventListener('pointerup',end);br.addEventListener('pointercancel',()=>{slideX.x0=null;render()})}
+$('#devC .dtop').addEventListener('click',e=>{if(!e.target.closest('#pwr'))$('#pwr').click()});
 $('#swAn').onclick=()=>send('anion',!cur().anion);
 $('#swLk').onclick=()=>send('lock',!cur().lock);
 $('#tmRow').onclick=()=>{const s=cur();sheet('Apagar en',[1,2,4,8].map(h=>({t:h+(h===1?' hora':' horas'),f:()=>act('timer','timer',Date.now()+h*3600e3,()=>T.timer(h))})).concat(s.timerAt?[{t:'Quitar temporizador',red:1,f:()=>act('timer','timer',0,()=>T.timer(0))}]:[]))};
