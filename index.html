@@ -714,6 +714,9 @@ body.vw-historial #sky,body.vw-filtro #sky,body.vw-ajustes #sky{opacity:.75!impo
 /* globo con el valor al arrastrar la gráfica */
 svg .cur .tb rect{fill:#1c1c1e}
 svg .cur .tb text{fill:#fff;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* v20 · apagado no mide */
+#hero.off .r1 .u{opacity:.35}
 </style>
 </head>
 <body>
@@ -785,7 +788,7 @@ svg .cur .tb text{fill:#fff;font-size:12.5px;font-weight:600;font-variant-numeri
   <div class="list" id="amL"></div><p class="ft xh" id="amF"></p></div>
 
   <div class="mod chart"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg><span>Últimas 24 horas</span><a href="#historial">Historial</a></div>
-    <div class="sel" id="dSel">Toca la gráfica para ver cada hora</div>
+    <div class="sel" id="dSel">Toca la gráfica para ver cada hora · gris: apagado</div>
     <svg id="dcv"></svg>
     <div class="mm" id="dmm"></div>
   </div>
@@ -1110,7 +1113,7 @@ Script.complete();
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const PROJ='amloxigjxnyhikfyoqae',SRV='Supabase',FN='https://amloxigjxnyhikfyoqae.supabase.co/functions/v1/avera-bridge',KK='avera-app-key',PK='avera-aire-v2';
 const STANDALONE=typeof window.claude==='undefined';
-const VER=19;
+const VER=20;
 const t2=n=>String(n).padStart(2,'0'),hhmm=d=>t2(d.getHours())+':'+t2(d.getMinutes());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -1140,11 +1143,13 @@ function cur(){
   mode=ovg('mode',mode);
   const speed=mode==='auto'||mode==='sleep'?(parseInt(sp)||1):+mode;
   const timerAt=ovg('timer',snap&&snap.timer_at?new Date(snap.timer_at).getTime():0);
-  return{on,mode,speed,pm:typeof n.pm25==='number'?n.pm25:null,anion:ovg('anion',n.anion===true),lock:ovg('lock',n.lock===true),
+  return{on,mode,speed,pm:on&&typeof n.pm25==='number'?n.pm25:null,last:lastOn(),anion:ovg('anion',n.anion===true),lock:ovg('lock',n.lock===true),
     online:st.online!==false,at:st.updated_at?new Date(st.updated_at).getTime():0,filterH:ovg('filter',snap&&typeof snap.filter_hours==='number'?snap.filter_hours:0),wear:ovg('filter',snap&&snap.filter&&typeof snap.filter.wear==='number'?snap.filter.wear:(snap&&typeof snap.filter_hours==='number'?snap.filter_hours:0)),
     timerAt:timerAt>Date.now()?timerAt:0,boostAt:(b=>b>Date.now()?b:0)(ovg('boost',snap&&snap.boost_at?new Date(snap.boost_at).getTime():0)),sched:ovg('sched',(snap&&snap.sched&&Array.isArray(snap.sched.d))?snap.sched:{on:false,a:'21:30',b:'07:00',d:[1,1,1,1,1,1,1]})};
 }
-const hist=()=>{const by={};((snap&&snap.history)||[]).forEach(([t,pm,on])=>{if(typeof pm!=='number')return;const h=Math.floor(t/3600)*3600e3;const b=by[h]||(by[h]={t:h,s:0,c:0,on:0});b.s+=pm;b.c++;if(on)b.on=1});
+/* el sensor solo mide con el purificador prendido: apagado manda 0 y no cuenta */
+function lastOn(){const h=(snap&&snap.history)||[];let b=null;h.forEach(r=>{if(r&&r[2]&&typeof r[1]==='number'&&(!b||r[0]>b[0]))b=r});return b?[b[0],b[1]]:null}
+const hist=()=>{const by={};((snap&&snap.history)||[]).forEach(([t,pm,on])=>{if(typeof pm!=='number'||!on)return;const h=Math.floor(t/3600)*3600e3;const b=by[h]||(by[h]={t:h,s:0,c:0,on:0});b.s+=pm;b.c++;if(on)b.on=1});
   return Object.values(by).sort((a,b)=>a.t-b.t).map(b=>({t:b.t,pm:Math.round(b.s/b.c),on:b.on}))};
 
 /* transporte: Claude (MCP) o app instalada (clave) */
@@ -1246,7 +1251,8 @@ function render(){
   // héroe
   const ac=a?AQX[a.k]:'#c7c7cc';$('#hero').style.setProperty('--ac',ac);const LD=!snap&&!err&&!live;document.body.classList.toggle('ld',LD);if(LD){$('#conn').textContent='Conectando…';}
   rollTo($('#pm'),s.pm);$('#pm').style.color=s.pm==null?'var(--ter)':'';
-  $('#cat').textContent=a?a.n:'Sin lectura';$('#aqi').textContent=a?` · ICA ${a.v}`:'';
+  {const off=!s.on&&live&&!LD,L=s.last;$('#hero').classList.toggle('off',off);
+   $('#cat').textContent=a?a.n:off?'Apagado':'Sin lectura';$('#aqi').textContent=a?` · ICA ${a.v}`:off&&L?` · ${L[1]} µg/m³ a las ${hhmm(new Date(L[0]*1e3))}`:'';}
   gauge(a);
   const o=outNow(),oa=o!=null?aqi(o):null;
   {const wc=typeof O!=='undefined'&&O.wx&&O.wx.current&&typeof O.wx.current.temperature_2m==='number'?O.wx.current:null;
@@ -1318,6 +1324,8 @@ function dayGood(){const h=hist();if(!h.length)return null;const m=new Date();m.
 function fireClose(){const x=X(),l=x&&x.fires&&x.fires.list;if(!Array.isArray(l))return 0;const c=l.filter(f=>f[2]<=15&&Date.now()-f[4]<12*3600e3);return c.length?Math.max(.1,Math.min(...c.map(f=>f[2]))):0}
 function insight(s,a,o){
   if(!live)return err||'Sin conexión con el purificador.';
+  if(!s.on){const ct=contNow(),fc=fireClose(),L=s.last;let t=ct?ct+' ':'';if(fc)t+=`Hay un incendio a ${fc<1?'menos de 1':Math.round(fc)} km: cierra las ventanas. `;
+    t+='Apagado, no está midiendo el aire.';if(L)t+=` Última lectura: ${L[1]} µg/m³, ${ago(L[0]*1e3).toLowerCase()}.`;if(o!=null)t+=` Afuera está en ${Math.round(o)}.`;return t}
   if(!a)return'Todavía no hay lectura.';
   const ct=contNow(),fc=fireClose();let t=ct?ct+' ':'';t+=fc?`Hay un incendio a ${fc<1?'menos de 1':Math.round(fc)} km: cierra las ventanas. `:'';{const cs=['Aire limpio.','Aire aceptable.','No es bueno para personas sensibles.','Aire malo.','Aire muy malo.','Aire peligroso.'][a.k];t+=ct?'Adentro, '+cs.charAt(0).toLowerCase()+cs.slice(1):cs}
   if(o!=null){const d=Math.round(o)-s.pm;if(d>=5)t+=` Afuera está peor, en ${Math.round(o)}.`;else if(d<=-5)t+=` Afuera está más limpio (${Math.round(o)}): buen momento para ventilar.`;else t+=` Afuera está parecido, en ${Math.round(o)}.`}
@@ -1345,22 +1353,28 @@ function area(svg,pts,t0,span,o){
   [9,35.4,55.4].filter(v=>v<mx).forEach(v=>{g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="rgba(60,60,67,.16)" stroke-dasharray="3 4"/><text x="${W-pad.r+5}" y="${(y(v)+4).toFixed(1)}" font-size="11" fill="rgba(60,60,67,.6)">${Math.round(v)}</text>`});
   g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(0)}" y2="${y(0)}" stroke="rgba(60,60,67,.22)"/>`;
   o.ticks.forEach(([t,l])=>{g+=`<text x="${Math.min(W-pad.r-12,Math.max(pad.l+12,x(t))).toFixed(1)}" y="${H-4}" font-size="11" fill="rgba(60,60,67,.6)" text-anchor="middle">${l}</text>`});
-  if(pts.length>1){
-    const P=pts.map(p=>[x(p.t),y(p.pm)]);let d=`M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;
-    for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2,k=.18;
-      const c1=[p1[0]+(p2[0]-p0[0])*k,p1[1]+(p2[1]-p0[1])*k],c2=[p2[0]-(p3[0]-p1[0])*k,p2[1]-(p3[1]-p1[1])*k];
-      c1[1]=Math.min(y(0),c1[1]);c2[1]=Math.min(y(0),c2[1]);
-      d+=`C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
-    const fl=`${d}L${P[P.length-1][0].toFixed(1)} ${y(0)}L${P[0][0].toFixed(1)} ${y(0)}Z`;
-    g+=`<path d="${fl}" fill="url(#${id})" opacity=".28"/><path d="${fl}" fill="url(#${id}f)"/><path d="${d}" fill="none" stroke="url(#${id})" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
-    // tramos apagado
-    let off=null;pts.forEach((p,i)=>{if(!p.on&&off==null)off=p.t;if((p.on||i===pts.length-1)&&off!=null){const e=p.on?p.t:p.t+3600e3;g+=`<rect x="${x(off).toFixed(1)}" y="${H-pad.b+1}" width="${Math.max(2,x(e)-x(off)).toFixed(1)}" height="3" rx="1.5" fill="rgba(60,60,67,.25)"/>`;off=null}});
-    const L=P[P.length-1];g+=`<circle cx="${L[0].toFixed(1)}" cy="${L[1].toFixed(1)}" r="4" fill="#fff" stroke="${AQX[aqi(pts[pts.length-1].pm).k]}" stroke-width="2.5"/>`;
-  }else g+=`<text x="${((W-pad.r)/2).toFixed(0)}" y="${H/2}" text-anchor="middle" font-size="15" fill="rgba(60,60,67,.6)">Sin datos suficientes todavía</text>`;
+  if(pts.length){
+    const segs=[];pts.forEach((p,i)=>{if(!i||p.t-pts[i-1].t>1.5*3600e3)segs.push([]);segs[segs.length-1].push(p)});
+    segs.forEach(sg=>{const P=sg.map(p=>[x(p.t),y(p.pm)]);
+      if(P.length===1){g+=`<circle cx="${P[0][0].toFixed(1)}" cy="${P[0][1].toFixed(1)}" r="3" fill="${AQX[aqi(sg[0].pm).k]}"/>`;return}
+      let d=`M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;
+      for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2,k=.18;
+        const c1=[p1[0]+(p2[0]-p0[0])*k,p1[1]+(p2[1]-p0[1])*k],c2=[p2[0]-(p3[0]-p1[0])*k,p2[1]-(p3[1]-p1[1])*k];
+        c1[1]=Math.min(y(0),c1[1]);c2[1]=Math.min(y(0),c2[1]);
+        d+=`C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
+      const fl=`${d}L${P[P.length-1][0].toFixed(1)} ${y(0)}L${P[0][0].toFixed(1)} ${y(0)}Z`;
+      g+=`<path d="${fl}" fill="url(#${id})" opacity=".28"/><path d="${fl}" fill="url(#${id}f)"/><path d="${d}" fill="none" stroke="url(#${id})" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`});
+    // apagado: barra gris abajo (el sensor no mide)
+    const gaps=[];const t1=t0+span;if(pts[0].t-t0>1.5*3600e3)gaps.push([t0,pts[0].t]);
+    for(let i=1;i<pts.length;i++)if(pts[i].t-pts[i-1].t>1.5*3600e3)gaps.push([pts[i-1].t+3600e3,pts[i].t]);
+    if(t1-pts[pts.length-1].t>1.5*3600e3)gaps.push([pts[pts.length-1].t+3600e3,t1]);
+    gaps.forEach(([a,b])=>{const xa=Math.max(pad.l,x(a)),xb=Math.min(W-pad.r,x(b));if(xb-xa>1)g+=`<rect x="${xa.toFixed(1)}" y="${H-pad.b+1}" width="${(xb-xa).toFixed(1)}" height="3" rx="1.5" fill="rgba(60,60,67,.25)"/>`});
+    const L=pts[pts.length-1];if(t1-L.t<=1.5*3600e3)g+=`<circle cx="${x(L.t).toFixed(1)}" cy="${y(L.pm).toFixed(1)}" r="4" fill="#fff" stroke="${AQX[aqi(L.pm).k]}" stroke-width="2.5"/>`;
+  }else g+=`<text x="${((W-pad.r)/2).toFixed(0)}" y="${H/2}" text-anchor="middle" font-size="15" fill="rgba(60,60,67,.6)">Apagado en este tiempo, sin lecturas</text>`;
   g+=`<g class="cur" style="display:none"><line y1="${pad.t}" y2="${H-pad.b}" stroke="rgba(0,0,0,.35)" stroke-width="1"/><circle r="5" fill="#fff" stroke-width="2.5"/><g class="tb"><rect height="22" rx="7"/><text y="15" text-anchor="middle"></text></g></g>`;
   svg.innerHTML=g;
   const cg=svg.querySelector('.cur');let tm=0;
-  const sel=ev=>{if(pts.length<2)return;clearTimeout(tm);const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width;
+  const sel=ev=>{if(!pts.length)return;clearTimeout(tm);const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width;
     let k=0;pts.forEach((p,i)=>{if(Math.abs(x(p.t)-px)<Math.abs(x(pts[k].t)-px))k=i});const p=pts[k];
     cg.style.display='';cg.querySelector('line').setAttribute('x1',x(p.t));cg.querySelector('line').setAttribute('x2',x(p.t));
     const c=cg.querySelector('circle');c.setAttribute('cx',x(p.t));c.setAttribute('cy',y(p.pm));c.setAttribute('stroke',AQX[aqi(p.pm).k]);{const tb=cg.querySelector('.tb'),tx=tb.querySelector('text'),lb=p.pm+' µg/m³';tx.textContent=lb;const tw=Math.round(lb.length*7.2+16),cx0=Math.max(tw/2,Math.min(W-tw/2,x(p.t))),cy0=y(p.pm)-32<0?y(p.pm)+12:y(p.pm)-32;tb.querySelector('rect').setAttribute('width',tw);tb.querySelector('rect').setAttribute('x',cx0-tw/2);tb.querySelector('rect').setAttribute('y',cy0);tx.setAttribute('x',cx0);tx.setAttribute('y',cy0+15)}o.pick(p)};
@@ -1371,7 +1385,7 @@ const hLab=t=>{const d=new Date(t);return t2(d.getHours())+':00'};
 function dayChart(){
   const t0=Date.now()-24*3600e3,pts=hist().filter(p=>p.t>=t0-3600e3);
   const ticks=[0,6,12,18].map(k=>[t0+k*3600e3,hLab(t0+k*3600e3+1800e3)]).concat([[Date.now(),'Ahora']]);
-  area($('#dcv'),pts,t0,24*3600e3,{h:150,ticks,pick:p=>{$('#dSel').textContent=p?`${hLab(p.t)} · ${p.pm} µg/m³ · ${aqi(p.pm).n}${p.on?'':' · apagado'}`:'Toca la gráfica para ver cada hora'}});
+  area($('#dcv'),pts,t0,24*3600e3,{h:150,ticks,pick:p=>{$('#dSel').textContent=p?`${hLab(p.t)} · ${p.pm} µg/m³ · ${aqi(p.pm).n}`:'Toca la gráfica para ver cada hora · gris: apagado'}});
   const pm=pts.map(p=>p.pm);
   $('#dmm').innerHTML=pm.length?`<span>Mín <b>${Math.min(...pm)}</b></span><span>Promedio <b>${Math.round(pm.reduce((a,b)=>a+b,0)/pm.length)}</b></span><span>Máx <b>${Math.max(...pm)}</b></span>`:'';
 }
@@ -1379,9 +1393,9 @@ let R=24,HP='aire';
 function hpSet(){$$('#v-historial .pane').forEach(p=>p.hidden=p.dataset.p!==HP);segSet($('#hp'),b=>b.dataset.p===HP);if(HP==='aire')segSet($('#rng'),b=>+b.dataset.r===R);chart();ioChart();heat();window.v17r&&v17r()}
 function chart(){
   const t0=Date.now()-R*3600e3,pts=hist().filter(p=>p.t>=t0),pm=pts.map(p=>p.pm),avg=pm.length?Math.round(pm.reduce((a,b)=>a+b,0)/pm.length):null;
-  const base=()=>{$('#cSel').textContent=R===24?'Promedio · últimas 24 h':'Promedio · 7 días';$('#cVal').textContent=avg??'—'};base();
+  const base=()=>{$('#cSel').textContent=(R===24?'Promedio · últimas 24 h':'Promedio · 7 días')+' prendido';$('#cVal').textContent=avg??'—'};base();
   const ticks=R===24?[0,6,12,18].map(k=>[t0+k*3600e3,hLab(t0+k*3600e3+1800e3)]).concat([[Date.now(),'Ahora']]):[1,2,3,4,5,6].map(k=>{const d=new Date(t0+k*864e5);d.setHours(0,0,0,0);return[d.getTime()+12*3600e3,d.toLocaleDateString('es-MX',{weekday:'short'}).replace('.','')]});
-  area($('#cv'),pts,t0,R*3600e3,{h:200,ticks,min:20,pick:p=>{if(!p)return base();const d=new Date(p.t);$('#cSel').textContent=(R===24?'':d.toLocaleDateString('es-MX',{weekday:'short',day:'numeric'})+' · ')+hLab(p.t)+' · '+aqi(p.pm).n+(p.on?'':' · apagado');$('#cVal').textContent=p.pm}});
+  area($('#cv'),pts,t0,R*3600e3,{h:200,ticks,min:20,pick:p=>{if(!p)return base();const d=new Date(p.t);$('#cSel').textContent=(R===24?'':d.toLocaleDateString('es-MX',{weekday:'short',day:'numeric'})+' · ')+hLab(p.t)+' · '+aqi(p.pm).n;$('#cVal').textContent=p.pm}});
   const mxp=pm.length?Math.max(...pm):null,hi=mxp!=null?pts[pm.indexOf(mxp)]:null,mnp=pm.length?Math.min(...pm):null;
   const when=t=>R===24?hLab(t):new Date(t).toLocaleDateString('es-MX',{weekday:'short',day:'numeric'});
   const tile=(l,v,u,e)=>`<div class="st"><span>${esc(l)}</span><b>${v}${u?`<small>${u}</small>`:''}</b>${e?`<em>${esc(e)}</em>`:''}</div>`;
@@ -1463,7 +1477,7 @@ const WATT=(m,sp)=>/sleep/i.test(m||'')?8:String(sp)==='1'?15:String(sp)==='3'?4
 function week(){
   const now=Date.now()/1e3,t0=now-7*86400,e=((snap&&snap.history)||[]).filter(r=>r[0]>=t0).sort((a,b)=>a[0]-b[0]);
   let on=0,wh=0,ps=0,pw=0;
-  e.forEach((r,i)=>{const dt=Math.min(900,(i+1<e.length?e[i+1][0]:now)-r[0]);if(dt<=0)return;if(r[2]){on+=dt;wh+=WATT(r[4],r[3])*dt/3600}if(typeof r[1]==='number'){ps+=r[1]*dt;pw+=dt}});
+  e.forEach((r,i)=>{const dt=Math.min(900,(i+1<e.length?e[i+1][0]:now)-r[0]);if(dt<=0)return;if(r[2]){on+=dt;wh+=WATT(r[4],r[3])*dt/3600;if(typeof r[1]==='number'){ps+=r[1]*dt;pw+=dt}}});
   return{on:on/3600,kwh:wh/1000,pm:pw?ps/pw:null,span:e.length?now-e[0][0]:0};
 }
 const fmtH=h=>h<1?Math.round(h*60)+' min':(Math.round(h*10)/10).toLocaleString('es-MX')+' h';
@@ -1475,8 +1489,8 @@ const dKey=d=>`${d.getFullYear()}-${t2d(d.getMonth()+1)}-${t2d(d.getDate())}`;
 const dParse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const nv=v=>v==null?null:+v;
 function XD(){const x=X();return(x&&Array.isArray(x.days)?x.days:[]).map(r=>({d:r[0],h:+r[1]||0,on:+r[2]||0,kwh:+r[3]||0,pm:nv(r[4]),mx:nv(r[5]),gh:+r[6]||0,nh:+r[7]||0,npm:nv(r[8]),nmx:nv(r[9]),ngh:+r[10]||0})).sort((a,b)=>a.d<b.d?-1:1)}
-const FULL=r=>r&&r.h>=6&&r.pm!=null;
-const wavg=a=>{let s=0,w=0;a.forEach(r=>{if(r.pm!=null&&r.h>0){s+=r.pm*r.h;w+=r.h}});return w?s/w:null};
+const FULL=r=>r&&r.on>=1&&r.pm!=null;
+const wavg=a=>{let s=0,w=0;a.forEach(r=>{if(r.pm!=null&&r.on>0){s+=r.pm*r.on;w+=r.on}});return w?s/w:null};
 const r1=v=>(Math.round(v*10)/10).toLocaleString('es-MX');
 const dot=c=>`<i class="dt" style="background:${c}"></i>`;
 const pmC=v=>v<=15?'var(--green)':v<=35.4?'var(--yellow)':'var(--orange)';
@@ -1494,7 +1508,7 @@ function renderAuto(){
   let h='';
   h+=rowH('Rutina','',{sw:!!sm.on,swact:'amSw',arg:'smart',sub:paused?`En pausa hasta las ${hhmm(new Date(x.pause))}`:sm.on?`Sube con aire sucio · sueño de ${sm.n1} a ${sm.n2}`:'Sube con aire sucio y de noche pasa a sueño'});
   const spRec=sp&&sp.at&&Date.now()-sp.at<24*3600e3;
-  h+=rowH('Turbo si sube el PM2.5','',{sw:pr.spike!==false,swact:'amSw',arg:'spike',sub:spRec?`Último: de ${Math.round(sp.from)} a ${Math.round(sp.to)} a las ${hhmm(new Date(sp.at))}`:'20 minutos y vuelve a como estaba'});
+  h+=rowH('Turbo si sube el PM2.5','',{sw:pr.spike!==false,swact:'amSw',arg:'spike',sub:spRec?(sp.fresh||sp.from==null||sp.from===0?`Último: ${Math.round(sp.to)} al prenderlo, a las ${hhmm(new Date(sp.at))}`:`Último: de ${Math.round(sp.from)} a ${Math.round(sp.to)} a las ${hhmm(new Date(sp.at))}`):'20 minutos y vuelve a como estaba'});
   let cs;
   if(ct.on)cs=`${ct.src==='simat'?'Fase '+(ct.fase||'I')+(ct.pol?' por '+ct.pol:''):'Aire muy malo en la ciudad'}${ct.raised?' · velocidad 2 mientras dure':''}`;
   else if(ct.idx)cs=`Sin contingencia · calidad ${ct.idx.toLowerCase()}`;
@@ -1535,16 +1549,16 @@ function renderDays(){
   svg.onclick=e=>{const r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r.left)/r.width*n))),z=days[i];
     if(whoI===i){whoI=null;return base()}whoI=i;const w=z.d.toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'}).replace('.','');
     if(!z.r||z.r.pm==null){$('#whoS').textContent=`${w} · sin lecturas`;$('#whoV').textContent='—';$('#whoV').style.color='';return}
-    $('#whoS').textContent=`${w} · ${fmtH(z.r.h)} de lecturas${FULL(z.r)?'':' (incompleto)'}`;$('#whoV').textContent=r1(z.r.pm);$('#whoV').style.color=pmC(z.r.pm)};
+    $('#whoS').textContent=`${w} · ${fmtH(z.r.on)} prendido${FULL(z.r)?'':' (poco tiempo)'}`;$('#whoV').textContent=r1(z.r.pm);$('#whoV').style.color=pmC(z.r.pm)};
   const worst=full7.length?full7.reduce((a,b)=>b.pm>a.pm?b:a):null;
   $('#whoG').innerHTML=tile('Días bajo el límite',full7.length?`${under}<small> de ${full7.length}</small>`:'—','',full7.length?'últimos 7 días':'falta un día completo')+tile('Peor día',worst?r1(worst.pm):'—',worst?'µg/m³':'',worst?dParse(worst.d).toLocaleDateString('es-MX',{weekday:'long',day:'numeric'}):'');
-  $('#whoF').textContent='La OMS recomienda no pasar de 15 µg/m³ de PM2.5 en promedio de 24 horas. Es el aire de esta habitación mientras hay lecturas. Las barras claras son días con menos de 6 horas de datos.';
+  $('#whoF').textContent='La OMS recomienda no pasar de 15 µg/m³ de PM2.5 en promedio de 24 horas. Es el aire de esta habitación mientras el purificador está prendido; apagado no mide. Las barras claras son días con menos de 1 hora prendido.';
   // noches
   const sm=(X()&&X().smart)||{n1:'23:00',n2:'07:00'},N=D.filter(r=>r.nh>=1&&r.npm!=null);
   if(N.length){const l=N[N.length-1],pct=Math.round(l.ngh/l.nh*100),n7=N.slice(-7),a7=(()=>{let s=0,w=0;n7.forEach(r=>{s+=r.npm*r.nh;w+=r.nh});return s/w})();
     const ld=dParse(l.d),lbl=l.d===today?'Anoche':ld.toLocaleDateString('es-MX',{weekday:'long',day:'numeric'});
-    setH($('#ngL'),rowH(lbl,`${dot(pmC(l.npm))}${r1(l.npm)} µg/m³`,{sub:`Promedio de ${fmtH(l.nh)} dormido`})+rowH('Máximo',`${r1(l.nmx)} µg/m³`)+rowH('Con aire bueno',`${pct} % · ${fmtH(l.ngh)}`)+(n7.length>1?rowH(`Promedio de ${n7.length} noches`,`${r1(a7)} µg/m³`):''));
-    $('#ngF').textContent=`La noche va de ${sm.n1} a ${sm.n2}, el horario de sueño de la rutina. Aire bueno es PM2.5 de 9 o menos.`}
+    setH($('#ngL'),rowH(lbl,`${dot(pmC(l.npm))}${r1(l.npm)} µg/m³`,{sub:`Promedio de ${fmtH(l.nh)} prendido de noche`})+rowH('Máximo',`${r1(l.nmx)} µg/m³`)+rowH('Con aire bueno',`${pct} % · ${fmtH(l.ngh)}`)+(n7.length>1?rowH(`Promedio de ${n7.length} noches`,`${r1(a7)} µg/m³`):''));
+    $('#ngF').textContent=`La noche va de ${sm.n1} a ${sm.n2}, el horario de sueño de la rutina. Solo cuenta el tiempo con el purificador prendido. Aire bueno es PM2.5 de 9 o menos.`}
   else{setH($('#ngL'),rowH('Sin noches todavía',''));$('#ngF').textContent=`El reporte sale después de la primera noche con lecturas, de ${sm.n1} a ${sm.n2}. Ese horario se cambia en Ajustes, Rutina.`}
   // racha
   const F=D.filter(FULL);let cur=0,best=0,run=0,prev=null;
@@ -1723,7 +1737,7 @@ function renderVs(){
   if(O.cur&&typeof O.cur.pm2_5==='number')pm=O.cur.pm2_5;else if(x&&x.out&&typeof x.out.pm25==='number')pm=x.out.pm25;
   const a=pm==null?null:aqi(pm),ia=s.pm==null?null:aqi(s.pm);
   $('#oPm').textContent=pm==null?(O.busy?'…':'--'):Math.round(pm);$('#oPm').style.color=a?'':'var(--ter)';$('#oCat').textContent=a?a.n:'—';$('#oDot').style.background=a?AQX[a.k]:'var(--ter)';
-  $('#iPm').textContent=s.pm??'--';$('#iPm').style.color=ia?'':'var(--ter)';$('#iCat').textContent=ia?ia.n:'—';$('#iDot').style.background=ia?AQX[ia.k]:'var(--ter)';
+  $('#iPm').textContent=s.pm??'--';$('#iPm').style.color=ia?'':'var(--ter)';$('#iCat').textContent=ia?ia.n:s.on?'—':'Apagado';$('#iDot').style.background=ia?AQX[ia.k]:'var(--ter)';
   $('#oTip').textContent=O.err||(a?outTip(pm,s.pm):O.busy?'Leyendo el aire de afuera…':'Sin datos de afuera todavía.');
 }
 function renderOut(){
@@ -1883,12 +1897,16 @@ function rows(){const h=((snap&&snap.history)||[]).filter(r=>r&&typeof r[0]==='n
 const stOf=r=>!r[2]?'off':r[4]==='manual'?'m'+r[3]:r[4]==='sleep'?'sleep':r[4]==='auto'?'auto':'on';
 /* picos de PM2.5 con el purificador prendido */
 function peaks(){
-  const on=rows().filter(r=>r[2]&&typeof r[1]==='number'),out=[];
-  let i=1;
+  const all=rows(),on=all.filter(r=>r[2]&&typeof r[1]==='number'),out=[];
+  /* lecturas justo después de prenderlo (la anterior fue apagado) */
+  const first=new Set();all.forEach((r,k)=>{if(r[2]&&k>0&&!all[k-1][2])first.add(r[0])});
+  let i=0;
   while(i<on.length){
-    const prev=on.slice(Math.max(0,i-12),i).filter(r=>on[i][0]-r[0]<=3*3600);
-    if(!prev.length){i++;continue}
-    const base=Math.min(...prev.map(r=>r[1])),pm=on[i][1];
+    const prev=on.slice(Math.max(0,i-12),i).filter(r=>on[i][0]-r[0]<=3*3600&&!(first.has(on[i][0])));
+    let base,fresh=false;const pm=on[i][1];
+    if(prev.length)base=Math.min(...prev.map(r=>r[1]));
+    else if(first.has(on[i][0])&&pm>=25){const nx=on.slice(i+1).filter(r=>r[0]-on[i][0]<=90*60);if(!nx.length){i++;continue}base=Math.min(...nx.map(r=>r[1]));fresh=true}
+    else{i++;continue}
     if(pm<Math.max(10,base+6)){i++;continue}
     let j=i,mx=i;
     while(j+1<on.length&&on[j+1][0]-on[j][0]<1800&&on[j][1]>base+2){j++;if(on[j][1]>on[mx][1])mx=j}
@@ -1900,7 +1918,7 @@ function peaks(){
       let sxy=0,sxx=0;xs.forEach((x,k)=>{sxy+=(x-mx_)*(ys[k]-my);sxx+=(x-mx_)**2});
       const k=sxx?-sxy/sxx:0;if(k>=.3&&k<=30)ach=k}
     const sp=on.slice(mx,j+1).map(stOf),top=sp.sort((a,b)=>sp.filter(x=>x===b).length-sp.filter(x=>x===a).length)[0];
-    out.push({t:on[i][0],tm:on[mx][0],max:on[mx][1],base,min:done?Math.max(1,Math.round((end[0]-on[mx][0])/60)):null,ach,st:top});
+    out.push({t:on[i][0],tm:on[mx][0],max:on[mx][1],base,min:done?Math.max(1,Math.round((end[0]-on[mx][0])/60)):null,ach,st:top,fresh});
     i=j+1}
   return out}
 const stName=s=>s==='auto'?'Auto':s==='sleep'?'Sueño':s&&s[0]==='m'?'Velocidad '+s.slice(1):'Encendido';
@@ -1914,10 +1932,10 @@ function renderPeaks(){
   setH(el,tile('Picos',String(P.length),'',since)+tile('Limpieza',mm!=null?String(Math.round(mm)):'—',mm!=null?' min':'','típica')+tile('Renovaciones',ma!=null?ma.toFixed(1):'—',ma!=null?' /h':'',ma!=null?(ma>=5?'buena':'la EPA pide 5'):'sin datos'));
   const L=$('#pkX');
   if(!P.length){setH(L,`<div class="row two"><span class="k">Sin picos${span&&span<6.5*86400?' '+since:' en 7 días'}<span class="sub">El aire adentro no subió más de 6 µg/m³ sobre lo normal con el purificador prendido.</span></span></div>`);return}
-  setH(L,P.slice(-4).reverse().map(p=>rowH(`${dayS(p.tm)}, ${hm(p.tm)} · ${p.max} µg/m³`,p.min!=null?p.min+' min':'Bajando',{sub:`${stName(p.st)}${p.ach!=null?' · '+p.ach.toFixed(1)+' renovaciones por hora':''}`})).join(''));
+  setH(L,P.slice(-4).reverse().map(p=>rowH(`${dayS(p.tm)}, ${hm(p.tm)} · ${p.max} µg/m³`,p.min!=null?p.min+' min':'Bajando',{sub:`${p.fresh?'Al prenderlo · ':''}${stName(p.st)}${p.ach!=null?' · '+p.ach.toFixed(1)+' renovaciones por hora':''}`})).join(''));
 }
 /* actividad: órdenes + cambios hechos fuera de la app + picos */
-const SRC={app:'Desde la app',siri:'Siri',smart:'Rutina',sched:'Programación',boost:'Al terminar el Turbo',timer:'Apagado programado',cont:'Contingencia'};
+const SRC={turbo:'Turbo',app:'Desde la app',siri:'Siri',smart:'Rutina',sched:'Programación',boost:'Al terminar el Turbo',timer:'Apagado programado',cont:'Contingencia'};
 const truthy=v=>v===true||v==='true';
 function cmdEvents(){
   const A=((snap&&snap.act)||[]).filter(a=>Array.isArray(a)&&a[1]).slice().sort((a,b)=>a[0]-b[0]),G=[];
@@ -1934,22 +1952,23 @@ function cmdEvents(){
         if(sw!==undefined){ti='Encendido'+(what?(what[0]==='v'?' en ':' en modo ')+what:'');icn='power'}
         else if(md==='auto'){ti='Modo Auto';icn='auto'}else if(md==='sleep'){ti='Modo Sueño';icn='moon'}
         else if(sp!==undefined){ti='Velocidad '+sp;icn='fan'}else{ti='Modo manual';icn='fan'}}}
-    if(g.k==='boost')icn='zap';else if(g.k==='timer')icn='timer';else if(g.k==='sched')icn='clock';
+    if(g.k==='boost'||g.k==='turbo')icn='zap';else if(g.k==='timer')icn='timer';else if(g.k==='sched')icn='clock';
     return{t:g.t0,ti,icn,src:SRC[g.k]||'Desde la app',bad}})}
 function devEvents(){
   const R_=rows(),A=((snap&&snap.act)||[]).map(a=>a[0]),E=[];
   for(let i=1;i<R_.length;i++){const a=R_[i-1],b=R_[i],sa=stOf(a);let sb=stOf(b);
     if(sa===sb||b[0]-a[0]>1800)continue;
     /* al prender, el aparato reporta un instante 3/auto: se toma la lectura siguiente */
-    let bt=b[0];if(sa==='off'&&sb!=='off'&&i+1<R_.length&&R_[i+1][0]-b[0]<=30&&R_[i+1][2]){i++;sb=stOf(R_[i]);bt=R_[i][0]}
-    if(A.some(t=>t>=a[0]-60&&t<=bt+60))continue;
+    let bt=b[0];const b0=b[0];if(sa==='off'&&sb!=='off'&&i+1<R_.length&&R_[i+1][0]-b[0]<=30&&R_[i+1][2]&&!A.some(t=>t>=b0&&t<=R_[i+1][0])){i++;sb=stOf(R_[i]);bt=R_[i][0]}
+    /* una orden explica el cambio solo si llegó antes de la lectura que lo muestra */
+    if(A.some(t=>t>=a[0]-60&&t<b0))continue;
     let ti,icn;if(sb==='off'){ti='Apagado';icn='power'}else if(sa==='off'){ti='Encendido'+(sb==='auto'?' en modo Auto':sb==='sleep'?' en modo Sueño':sb[0]==='m'?' en velocidad '+sb.slice(1):'');icn='power'}
     else if(sb==='auto'){ti='Modo Auto';icn='auto'}else if(sb==='sleep'){ti='Modo Sueño';icn='moon'}else{ti=stName(sb);icn='fan'}
     E.push({t:bt,ti,icn,src:'En el aparato o en Smart Life',when:bt-a[0]>150?`entre ${hm(a[0])} y ${hm(bt)}`:null,dev:1})}
   return E}
 function renderAct(){
   const L=$('#acL');if(!L||$('#v-historial').hidden||HP!=='act')return;
-  const lim=Date.now()/1e3-3*86400,E=cmdEvents().concat(devEvents(),peaks().map(p=>({t:p.tm,ti:`Subió a ${p.max} µg/m³`,icn:'wind',src:p.min!=null?`Volvió a lo normal en ${p.min} min`:'Sigue bajando',pk:1}))).filter(e=>e.t>=lim).sort((a,b)=>b.t-a.t);
+  const lim=Date.now()/1e3-3*86400,E=cmdEvents().concat(devEvents(),peaks().map(p=>({t:p.tm,ti:p.fresh?`Al prenderlo marcó ${p.max} µg/m³`:`Subió a ${p.max} µg/m³`,icn:'wind',src:p.min!=null?`Volvió a lo normal en ${p.min} min`:'Sigue bajando',pk:1}))).filter(e=>e.t>=lim).sort((a,b)=>b.t-a.t);
   if(!E.length){setH(L,'<div class="acE">Sin movimientos en los últimos 3 días.</div>');return}
   let h='',dk='';
   E.slice(0,80).forEach(e=>{const k=dayKey(e.t);if(k!==dk){dk=k;h+=`<div class="acD">${esc(dayLab(e.t))}</div>`}
@@ -2172,16 +2191,16 @@ function ioChart(){
   const ticks=R===24?[0,6,12,18].map(k=>[t0+k*3600e3,hLab(t0+k*3600e3+1800e3)]).concat([[Date.now(),'Ahora']]):[1,2,3,4,5,6].map(k=>{const d=new Date(t0+k*864e5);d.setHours(12,0,0,0);return[d.getTime(),d.toLocaleDateString('es-MX',{weekday:'short'}).replace('.','')]});
   ticks.forEach(([t,l])=>{g+=`<text x="${Math.min(W-pad.r-12,Math.max(pad.l+12,x(t))).toFixed(1)}" y="${H-4}" font-size="11" fill="rgba(60,60,67,.6)" text-anchor="middle">${l}</text>`});
   if(outs.length>1){const d=line(outs);g+=`<path d="${d}L${x(outs[outs.length-1].t).toFixed(1)} ${y(0)}L${Math.max(pad.l,x(outs[0].t)).toFixed(1)} ${y(0)}Z" fill="url(#iog)"/><path d="${d}" fill="none" stroke="rgba(60,60,67,.45)" stroke-width="2" stroke-dasharray="1 0" stroke-linejoin="round"/>`}
-  if(ins.length>1)g+=`<path d="${line(ins)}" fill="none" stroke="var(--tint)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+  {const sg=[];ins.forEach((p,i)=>{if(!i||p.t-ins[i-1].t>1.5*3600e3)sg.push([]);sg[sg.length-1].push(p)});sg.forEach(q=>{if(q.length>1)g+=`<path d="${line(q)}" fill="none" stroke="var(--tint)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;else g+=`<circle cx="${x(q[0].t).toFixed(1)}" cy="${y(q[0].pm).toFixed(1)}" r="2.6" fill="var(--tint)"/>`})}
   svg.innerHTML=g;
   // comparación en las horas que hay de los dos
   const om={};outs.forEach(p=>om[Math.floor(p.t/3600e3)]=p.pm);
   let si=0,so=0,n=0;ins.forEach(p=>{const o=om[Math.floor(p.t/3600e3)];if(typeof o==='number'){si+=p.pm;so+=o;n++}});
-  const lab=R===24?'estas 24 h':'esta semana';
+  const lab=(R===24?'estas 24 h':'esta semana')+', con el purificador prendido';
   if(n>=3&&so>0){const ai=si/n,ao=so/n,pc=Math.round((1-ai/ao)*100);
     $('#ioT').textContent=pc>0?`Adentro hubo ${pc} % menos partículas que afuera ${lab}`:pc<0?`Adentro hubo ${-pc} % más partículas que afuera ${lab}`:`Adentro y afuera estuvieron igual ${lab}`;
     const days=n/24,cg=v=>{const c=v/22*days;return c<0.05?'0':c<10?c.toFixed(1):Math.round(c).toString()};
-    $('#ioG').innerHTML=`<div><b>${cg(ao)}</b><span>cigarros respirando afuera ${R===24?'en 24 h':'en 7 días'}</span></div><div><b>${cg(ai)}</b><span>cigarros respirando adentro ${R===24?'en 24 h':'en 7 días'}</span></div>`;
+    $('#ioG').innerHTML=`<div><b>${cg(ao)}</b><span>cigarros respirando afuera en esas ${n} h</span></div><div><b>${cg(ai)}</b><span>cigarros respirando adentro en esas ${n} h</span></div>`;
   }else{$('#ioT').textContent='Comparando con el aire de afuera';$('#ioG').innerHTML=''}
 }
 function heat(){
