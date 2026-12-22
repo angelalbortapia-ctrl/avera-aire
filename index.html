@@ -1115,7 +1115,7 @@ Script.complete();
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const PROJ='amloxigjxnyhikfyoqae',SRV='Supabase',FN='https://amloxigjxnyhikfyoqae.supabase.co/functions/v1/avera-bridge',KK='avera-app-key',PK='avera-aire-v2';
 const STANDALONE=typeof window.claude==='undefined';
-const VER=20;
+const VER=21;
 const t2=n=>String(n).padStart(2,'0'),hhmm=d=>t2(d.getHours())+':'+t2(d.getMinutes());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -1614,7 +1614,7 @@ function askKey(msg){
     try{const j=await api({app:'claim'},k);localStorage.setItem(KK,k);localStorage.setItem('avera-claimed','1');closeSheet();hud(j.claimed?'Clave guardada':'Conectado');await load();refresh(true)}
     catch(x){$('#ke').textContent={clave:'Clave incorrecta',sin_clave:'Clave no válida',bloqueada:'Demasiados intentos. Espera una hora.',cerrado:'Clave no configurada.',red:'Sin internet'}[x.code]||'No se pudo conectar'}
     finally{$('#kok')&&($('#kok').disabled=false)}};
-  $('#kf').onsubmit=go;$('#kok').onclick=go;setTimeout(()=>$('#ki').focus(),300);
+  $('#kf').onsubmit=go;$('#kok').onclick=go;setTimeout(()=>$('#ki')?.focus(),300);
 }
 
 /* controles */
@@ -1658,7 +1658,7 @@ function formSheet(o){
   <form class="fld" id="ff"><input id="fi" type="text" autocomplete="off" enterkeyhint="done" placeholder="${esc(o.ph||'')}" value="${esc(o.val||'')}" aria-label="${esc(o.title)}"><div class="err" id="fe"></div></form><button class="opt sel" id="fok">${esc(o.btn)}</button>`;
   $('#scrim').classList.add('show');$('#sheet').classList.add('show');
   const go=async e=>{e&&e.preventDefault();$('#fok').disabled=true;$('#fe').textContent='';const m=await o.submit($('#fi').value.trim());$('#fok')&&($('#fok').disabled=false);if(m)$('#fe').textContent=m;else closeSheet()};
-  $('#ff').onsubmit=go;$('#fok').onclick=go;setTimeout(()=>$('#fi').focus(),300);
+  $('#ff').onsubmit=go;$('#fok').onclick=go;setTimeout(()=>$('#fi')?.focus(),300);
 }
 function askLoc(){formSheet({title:'Tu zona',text:'Solo la colonia o la alcaldía. Sirve para comparar con el aire de afuera.',ph:'Ej. Coyoacán',val:'',btn:'Guardar',submit:async v=>{
   if(v.length<3)return'Escribe al menos 3 letras';
