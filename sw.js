@@ -12,7 +12,7 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(fetch(e.request, { cache: e.request.mode === 'navigate' ? 'no-store' : 'no-cache' }).then((r) => {
     if (r.ok) { const cp = r.clone(); caches.open(V).then((c) => c.put(e.request, cp)); }
     return r;
-  }).catch(() => caches.match(e.request).then((r) => r || caches.match('index.html'))));
+  }).catch(() => caches.match(e.request).then((r) => r || (e.request.mode === 'navigate' ? caches.match('index.html') : Response.error()))));
 });
 
 // avisos

@@ -26,7 +26,7 @@ const cache = fm.joinPath(fm.documentsDirectory(), "avera-widget.json");
 if (d) fm.writeString(cache, JSON.stringify(d));
 else if (fm.fileExists(cache)) { try { d = JSON.parse(fm.readString(cache)); d.old = true; } catch (e) { d = null; } }
 
-const pm = d && typeof d.pm === "number" ? d.pm : null;
+const pm = d && typeof d.pm === "number" && d.pm > 0 ? d.pm : null; // 0 = acaba de prenderse y todavía no mide
 const k = pm == null ? -1 : lvl(pm);
 const ac = new Color(k < 0 ? "#8e8e93" : COL[k]);
 const ink = new Color("#000000"), gray = new Color("#8e8e93"), track = new Color("#e9e9ee");
@@ -59,7 +59,9 @@ function bars(wd, ht) {
   const h = (d && d.h24) || [], n = 24, bw = wd / n;
   const mx = Math.max(20, ...h.map((x) => x[1])) * 1.08;
   for (let i = 0; i < n; i++) {
-    const p = h[h.length - n + i];
+    // cada barra es una hora del reloj; las horas apagadas quedan vacías en su lugar
+    const e = Math.floor(Date.now() / 3600e3) * 3600 - (n - 1 - i) * 3600;
+    const p = h.find((x) => x[0] === e && x[1] > 0);
     const v = p ? p[1] : null;
     const bh = v == null ? 3 : Math.max(3, v / mx * ht);
     const path = new Path();
