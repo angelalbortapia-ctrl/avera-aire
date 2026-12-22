@@ -914,6 +914,13 @@ svg .cur .tb text{fill:#fff;font-size:12.5px;font-weight:600;font-variant-numeri
     <label class="row"><span class="k">Hasta</span><input type="time" id="n2" value="07:00"></label>
   </div>
   <p class="ft" id="smF"></p>
+  <div id="rdB" hidden><div class="hs">Rondas</div>
+  <div class="list">
+    <div class="row"><span class="k">Activar</span><button class="sw" role="switch" id="swRd" aria-checked="false" aria-label="Rondas"></button></div>
+    <div class="row"><span class="k">Cada cuánto</span><div class="seg sm" id="rdC" style="width:176px" role="radiogroup" aria-label="Cada cuánto"><span class="th"></span><button role="radio" data-c="30">30 min</button><button role="radio" data-c="60">1 h</button><button role="radio" data-c="120">2 h</button></div></div>
+    <div class="row two"><span class="k">También de noche<span class="sub">De 23:00 a 7:00</span></span><button class="sw" role="switch" id="swRn" aria-checked="true" aria-label="Rondas de noche"></button></div>
+  </div>
+  <p class="ft" id="rdF"></p></div>
   <div class="hs">Avisos</div>
   <div class="list" id="ntL"></div>
   <p class="ft" id="ntF"></p>
@@ -1115,7 +1122,7 @@ Script.complete();
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const PROJ='amloxigjxnyhikfyoqae',SRV='Supabase',FN='https://amloxigjxnyhikfyoqae.supabase.co/functions/v1/avera-bridge',KK='avera-app-key',PK='avera-aire-v2';
 const STANDALONE=typeof window.claude==='undefined';
-const VER=21;
+const VER=22;
 const t2=n=>String(n).padStart(2,'0'),hhmm=d=>t2(d.getHours())+':'+t2(d.getMinutes());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -1276,7 +1283,7 @@ function render(){
   const pw=$('#pwr');pw.classList.toggle('on',s.on);$('#devC').classList.toggle('on',s.on);pw.setAttribute('aria-label',s.on?'Apagar':'Encender');
   $('#st').textContent=s.on?'Encendido':'Apagado';
   const W=s.on?WATT(s.mode==='sleep'?'sleep':'',s.speed):0;
-  $('#st2').textContent=!s.on?'Toca para encender':bo?`Turbo hasta las ${hhmm(new Date(bo))}`:
+  $('#st2').textContent=!s.on?(RD()&&RD().on?`Próxima ronda ${rdNext(RD())}`:'Toca para encender'):bo?`Turbo hasta las ${hhmm(new Date(bo))}`:
     s.mode==='sleep'?`Sueño · ${W} W`:smOn&&!smP?`Rutina · velocidad ${s.speed} · ${W} W`:s.mode==='auto'?`Auto · velocidad ${s.speed} · ${W} W`:`Velocidad ${s.speed} · ${W} W`;
   $('#fan').classList.toggle('on',s.on);fanRate(!s.on?0:s.mode==='sleep'?.22:[0,.45,.9,1.7][s.speed]||.45);
   $('#ctl').classList.toggle('dis',!s.on);
@@ -1332,7 +1339,8 @@ function fireClose(){const x=X(),l=x&&x.fires&&x.fires.list;if(!Array.isArray(l)
 function insight(s,a,o){
   if(!live)return err||'Sin conexión con el purificador.';
   if(!s.on){const ct=contNow(),fc=fireClose(),L=s.last;let t=ct?ct+' ':'';if(fc)t+=`Hay un incendio a ${fc<1?'menos de 1':Math.round(fc)} km: cierra las ventanas. `;
-    t+='Apagado, no está midiendo el aire.';if(L)t+=` Última lectura: ${L[1]} µg/m³, ${ago(L[0]*1e3).toLowerCase()}.`;if(o!=null)t+=` Afuera está en ${Math.round(o)}.`;return t}
+    t+=RD()&&RD().on?'Apagado entre rondas.':'Apagado, no está midiendo el aire.';if(L)t+=` Última lectura: ${L[1]} µg/m³, ${ago(L[0]*1e3).toLowerCase()}.`;if(o!=null)t+=` Afuera está en ${Math.round(o)}.`;return t}
+  {const rs=RD()&&X().rst;if(rs&&rs.f==='mide')return'Es una ronda: mide unos minutos y se apaga si el aire está bien.'}
   if(!a)return'Se acaba de prender. La primera lectura tarda hasta 10 minutos.';
   const ct=contNow(),fc=fireClose();let t=ct?ct+' ':'';t+=fc?`Hay un incendio a ${fc<1?'menos de 1':Math.round(fc)} km: cierra las ventanas. `:'';{const cs=['Aire limpio.','Aire aceptable.','No es bueno para personas sensibles.','Aire malo.','Aire muy malo.','Aire peligroso.'][a.k];t+=ct?'Adentro, '+cs.charAt(0).toLowerCase()+cs.slice(1):cs}
   if(o!=null){const d=Math.round(o)-s.pm;if(d>=5)t+=` Afuera está peor, en ${Math.round(o)}.`;else if(d<=-5)t+=` Afuera está más limpio (${Math.round(o)}): buen momento para ventilar.`;else t+=` Afuera está parecido, en ${Math.round(o)}.`}
@@ -1422,6 +1430,15 @@ const NT=[['pm','Aire de la casa malo o pico'],['out','Aire de afuera malo'],['p
 const SIRI=[['on','Prender','Prende el purificador'],['off','Apagar','Apaga el purificador'],['1','Velocidad 1','Purificador en 1'],['2','Velocidad 2','Purificador en 2'],['3','Velocidad 3','Purificador en 3'],['auto','Automático','Purificador en automático'],['noche','Modo noche','Purificador en modo noche'],['rutina','Rutina','Purificador en rutina'],['turbo','Turbo 30 min','Purificador en turbo'],['estado','Cómo está el aire','Cómo está el aire']];
 const EPK='avera-push-ep',SIK='avera-siri';
 const rowH=(k,v,o={})=>`<${o.tap?'button':'div'} class="row${o.tap?' tap':''}${o.cls?' '+o.cls:''}${o.sub?' two':''}"${o.act?` data-act="${o.act}"`:''}${o.arg!=null?` data-arg="${esc(o.arg)}"`:''}><span class="k">${esc(k)}${o.sub?`<span class="sub">${esc(o.sub)}</span>`:''}</span>${o.sw!=null?`<button class="sw" role="switch" aria-checked="${!!o.sw}" aria-label="${esc(k)}" data-act="${o.swact}" data-arg="${esc(o.arg)}"></button>`:v?`<span class="v">${v}</span>`:''}</${o.tap?'button':'div'}>`;
+const RD=()=>{const x=X();return x&&x.ronda&&XS()?x.ronda:null};
+function rdNext(c){const d=new Date(),m=d.getHours()*60+d.getMinutes();let n=Math.floor((m-5)/c.cada)*c.cada+5;while(n<=m)n+=c.cada;
+  if(c.noche===false)while(n%1440>=1380||n%1440<420)n+=c.cada;n%=1440;const t=new Date();t.setHours(Math.floor(n/60),n%60,0,0);return hhmm(t)}
+function rdTxt(){const c=RD();if(!c)return'';const st=X().rst||{},L=Array.isArray(st.last)?st.last:null,s=cur();
+  if(st.f==='mide')return'Midiendo ahora';
+  if(st.f==='limpia')return`Se quedó limpiando desde las ${hhmm(new Date(st.c))}${L?` · PM2.5 en ${Math.round(L[1])}`:''}`;
+  if(!c.on)return'Mide aunque esté apagado';
+  return`${L?`A las ${hhmm(new Date(L[0]))}, PM2.5 en ${Math.round(L[1])} · `:''}${s.on?'Ya está midiendo':'Próxima '+rdNext(c)}`}
+function rdSet(o){const c=RD();if(!c){hud('Desde la app instalada');return}xdo(x=>{x.ronda=Object.assign({},x.ronda,o)},()=>T.set({ronda:o}),o.on===true?'Rondas activadas':o.on===false?'Rondas apagadas':'Guardado')}
 function smartTxt(x){
   if(!x||!x.smart||!x.smart.on||!STANDALONE)return'';
   if(x.pause&&x.pause>Date.now())return`Rutina en pausa hasta las ${hhmm(new Date(x.pause))} por un cambio a mano. Toca Rutina para reanudarla.`;
@@ -1448,6 +1465,8 @@ function renderX(s){
   {const t=smartTxt(x);$('#smS').textContent=/^Rutina en pausa/.test(t)?t:'';$('#smS').hidden=!$('#smS').textContent;}
   if(document.activeElement!==$('#n1'))$('#n1').value=sm.n1;if(document.activeElement!==$('#n2'))$('#n2').value=sm.n2;
   $('#smF').textContent=xs||STANDALONE?'Sube la velocidad cuando empeora el aire y de noche lo deja en sueño. Un cambio a mano la pausa 2 horas.'+(learnTxt(x)?' '+learnTxt(x):''):'Se configura desde la app instalada.';
+  {const c=RD();$('#rdB').hidden=!c;if(c){$('#swRd').setAttribute('aria-checked',!!c.on);$('#swRn').setAttribute('aria-checked',c.noche!==false);segSet($('#rdC'),b=>+b.dataset.c===c.cada);
+    $('#rdF').textContent='El sensor solo mide prendido. Cuando está apagado, se prende unos 3 minutos, mide y se apaga. Si pasa de 15 µg/m³ se queda limpiando hasta que baja a 9. Si lo usas mientras tanto, se queda como lo dejaste.'}}
   // avisos
   const ntL=$('#ntL'),ep=localStorage.getItem(EPK);
   const can='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
@@ -1514,6 +1533,7 @@ function renderAuto(){
   const sp=x.spike,ct=x.cont||{},lr=x.learn,fr=x.fires,ep=localStorage.getItem(EPK);
   let h='';
   h+=rowH('Rutina','',{sw:!!sm.on,swact:'amSw',arg:'smart',sub:paused?`En pausa hasta las ${hhmm(new Date(x.pause))}`:sm.on?`Sube con aire sucio · sueño de ${sm.n1} a ${sm.n2}`:'Sube con aire sucio y de noche pasa a sueño'});
+  if(x.ronda)h+=rowH('Rondas','',{sw:!!x.ronda.on,swact:'amSw',arg:'ronda',sub:rdTxt()});
   const spRec=sp&&sp.at&&Date.now()-sp.at<24*3600e3;
   h+=rowH('Turbo si sube el PM2.5','',{sw:pr.spike!==false,swact:'amSw',arg:'spike',sub:spRec?(sp.fresh||sp.from==null||sp.from===0?`Último: ${Math.round(sp.to)} al prenderlo, a las ${hhmm(new Date(sp.at))}`:`Último: de ${Math.round(sp.from)} a ${Math.round(sp.to)} a las ${hhmm(new Date(sp.at))}`):'20 minutos y vuelve a como estaba'});
   let cs;
@@ -1651,6 +1671,7 @@ $('#pCln').onclick=()=>{P.pre=Date.now();saveP();const x=X();if(XS()){x.prefs=Ob
 async function xdo(mut,call,ok){if(!XS()){hud('Desde la app instalada');return}const x=X();mut&&mut(x);render();
   try{const j=await call();if(ok)hud(typeof ok==='function'?ok(j):ok);return j}catch(e){onErr(e,true)}finally{load()}}
 const smartSet=o=>xdo(x=>{x.smart=Object.assign({},x.smart,o);if(o.on)x.pause=null},()=>T.set({smart:o}),o.on===true?'Rutina activada':o.on===false?'Rutina apagada':'Guardado');
+$('#swRd').onclick=()=>{const c=RD();rdSet({on:!(c&&c.on)})};$('#swRn').onclick=()=>{const c=RD();rdSet({noche:!(c&&c.noche!==false)})};$$('#rdC button').forEach(b=>b.onclick=()=>rdSet({cada:+b.dataset.c}));
 $('#swSm2').onclick=()=>{const x=X();smartSet({on:!(x&&x.smart&&x.smart.on)})};
 ['#n1','#n2'].forEach((id,i)=>$(id).onchange=e=>{if(/^\d\d:\d\d$/.test(e.target.value))smartSet({[i?'n2':'n1']:e.target.value})});
 function formSheet(o){
@@ -1885,6 +1906,7 @@ $('#amL').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if
   if(a==='amGo'){if(arg==='afuera'){location.hash='#afuera';return}location.hash='#ajustes';setTimeout(()=>{const el=$('#'+arg);el&&el.previousElementSibling&&el.previousElementSibling.scrollIntoView({behavior:'smooth',block:'start'})},350);return}
   if(a!=='amSw')return;const x=X();if(!XS()){hud('Desde la app instalada');return}
   if(arg==='smart'){smartSet({on:!(x.smart&&x.smart.on)});return}
+  if(arg==='ronda'){rdSet({on:!(x.ronda&&x.ronda.on)});return}
   const v=!((x.prefs||{})[arg]!==false);xdo(x=>{x.prefs=Object.assign({},x.prefs,{[arg]:v})},()=>T.set({[arg]:v}),v?'Activado':'Desactivado')});
 $('#kwh2').onchange=e=>{$('#kwhIn').value=e.target.value;$('#kwhIn').onchange({target:$('#kwhIn')})};
 $('#kwhIn').value=P.kwh;$('#kwhIn').onchange=e=>{const v=parseFloat(e.target.value);if(v>=0&&v<100){P.kwh=v;saveP();if(XS()){X().prefs.kwh=v;T.set({kwh:v}).catch(()=>{})}render()}};
@@ -1942,13 +1964,17 @@ function renderPeaks(){
   setH(L,P.slice(-4).reverse().map(p=>rowH(`${dayS(p.tm)}, ${hm(p.tm)} · ${p.max} µg/m³`,p.min!=null?p.min+' min':'Bajando',{sub:`${p.fresh?'Al prenderlo · ':''}${stName(p.st)}${p.ach!=null?' · '+p.ach.toFixed(1)+' renovaciones por hora':''}`})).join(''));
 }
 /* actividad: órdenes + cambios hechos fuera de la app + picos */
-const SRC={turbo:'Turbo',app:'Desde la app',siri:'Siri',smart:'Rutina',sched:'Programación',boost:'Al terminar el Turbo',timer:'Apagado programado',cont:'Contingencia'};
+const SRC={turbo:'Turbo',app:'Desde la app',siri:'Siri',smart:'Rutina',sched:'Programación',boost:'Al terminar el Turbo',timer:'Apagado programado',cont:'Contingencia',ronda:'Ronda'};
 const truthy=v=>v===true||v==='true';
 function cmdEvents(){
   const A=((snap&&snap.act)||[]).filter(a=>Array.isArray(a)&&a[1]).slice().sort((a,b)=>a[0]-b[0]),G=[];
   const cat=c=>c==='lock'?'lock':c==='anion'?'anion':(c==='switch'||c==='mode'||c==='speed')?'run':null;
   A.forEach(a=>{const c=cat(a[1]);if(!c)return;const k=a[3]||'app',g=G.find(g=>g.k===k&&g.c===c&&a[0]-g.t1<=6&&a[0]>=g.t0);if(g){g.it.push(a);g.t1=a[0]}else G.push({k,c,t0:a[0],t1:a[0],it:[a]})});
-  return G.map(g=>{
+  /* rondas: las que solo midieron no se listan; las que se quedaron, sí */
+  const RS=[];G.forEach(g=>{if(g.k!=='ronda'||g.c!=='run')return;const on=g.it.some(a=>a[1]==='switch'&&truthy(a[2])),off=g.it.some(a=>a[1]==='switch'&&!truthy(a[2]));if(on&&!off)RS.push([g.t0,Infinity,g]);else if(off&&RS.length&&RS[RS.length-1][1]===Infinity)RS[RS.length-1][1]=g.t1});
+  const corta=RS.filter(r=>r[1]-r[0]<=720),larga=RS.filter(r=>r[1]-r[0]>720);
+  return G.filter(g=>!corta.some(r=>g.t0>=r[0]&&g.t1<=r[1]&&(g.k==='ronda'||g.k==='smart'))&&!(g.k==='ronda'&&!g.it.some(a=>a[1]==='switch'))).map(g=>{
+    if(g.k==='ronda'){const l=larga.find(r=>r[2]===g),en=l&&l[1]===Infinity&&Date.now()/1e3-l[0]<=720;return{t:g.t0,ti:l?(en?'Midiendo':'Se quedó limpiando'):'Apagado',icn:l?'fan':'power',src:'Ronda',bad:g.it.some(a=>a[4]===false)}}
     const last=code=>{const x=g.it.filter(a=>a[1]===code);return x.length?x[x.length-1][2]:undefined},bad=g.it.some(a=>a[4]===false);
     let ti,icn;
     if(g.c==='lock'){const v=truthy(last('lock'));ti=v?'Bloqueo activado':'Bloqueo desactivado';icn='lock'}
