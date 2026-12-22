@@ -1132,6 +1132,8 @@ const AQ=[[9,0,50,'Buena','--green'],[35.4,51,100,'Moderada','--yellow'],[55.4,1
 const AQL=[0,9.1,35.5,55.5,125.5,225.5];
 function aqi(pm){const c=Math.floor(Math.max(0,+pm||0)*10)/10;let k=AQ.findIndex(b=>c<=b[0]);if(k<0)k=5;const b=AQ[k],hi=k===5?325.4:b[0];return{k,v:Math.min(500,Math.round((b[2]-b[1])/(hi-AQL[k])*(c-AQL[k])+b[1])),n:b[3],c:`var(${b[4]})`}}
 
+/* al prenderse, el sensor manda 0 hasta que mide (hasta 10 minutos); prendido nunca baja de 5, así que 0 es «todavía no mide» */
+const okPm=v=>typeof v==='number'&&v>0;
 /* lectura del estado */
 const parseV=x=>{try{return typeof x==='string'?JSON.parse(x):x||{}}catch(e){return{}}};
 const fn=codes=>{const f=(spec&&spec.functions)||[];for(const c of codes){const x=f.find(y=>y.code===c);if(x)return{code:c,range:parseV(x.values).range||[]}}return null};
@@ -1143,14 +1145,18 @@ function cur(){
   mode=ovg('mode',mode);
   const speed=mode==='auto'||mode==='sleep'?(parseInt(sp)||1):+mode;
   const timerAt=ovg('timer',snap&&snap.timer_at?new Date(snap.timer_at).getTime():0);
-  return{on,mode,speed,pm:on&&typeof n.pm25==='number'?n.pm25:null,last:lastOn(),anion:ovg('anion',n.anion===true),lock:ovg('lock',n.lock===true),
+  return{on,mode,speed,pm:on&&okPm(n.pm25)?n.pm25:null,last:lastOn(),anion:ovg('anion',n.anion===true),lock:ovg('lock',n.lock===true),
     online:st.online!==false,at:st.updated_at?new Date(st.updated_at).getTime():0,filterH:ovg('filter',snap&&typeof snap.filter_hours==='number'?snap.filter_hours:0),wear:ovg('filter',snap&&snap.filter&&typeof snap.filter.wear==='number'?snap.filter.wear:(snap&&typeof snap.filter_hours==='number'?snap.filter_hours:0)),
     timerAt:timerAt>Date.now()?timerAt:0,boostAt:(b=>b>Date.now()?b:0)(ovg('boost',snap&&snap.boost_at?new Date(snap.boost_at).getTime():0)),sched:ovg('sched',(snap&&snap.sched&&Array.isArray(snap.sched.d))?snap.sched:{on:false,a:'21:30',b:'07:00',d:[1,1,1,1,1,1,1]})};
 }
 /* el sensor solo mide con el purificador prendido: apagado manda 0 y no cuenta */
-function lastOn(){const h=(snap&&snap.history)||[];let b=null;h.forEach(r=>{if(r&&r[2]&&typeof r[1]==='number'&&(!b||r[0]>b[0]))b=r});return b?[b[0],b[1]]:null}
-const hist=()=>{const by={};((snap&&snap.history)||[]).forEach(([t,pm,on])=>{if(typeof pm!=='number'||!on)return;const h=Math.floor(t/3600)*3600e3;const b=by[h]||(by[h]={t:h,s:0,c:0,on:0});b.s+=pm;b.c++;if(on)b.on=1});
+function lastOn(){const h=(snap&&snap.history)||[];let b=null;h.forEach(r=>{if(r&&r[2]&&okPm(r[1])&&(!b||r[0]>b[0]))b=r});return b?[b[0],b[1]]:null}
+const hist=()=>{const by={};((snap&&snap.history)||[]).forEach(([t,pm,on])=>{if(!okPm(pm)||!on)return;const h=Math.floor(t/3600)*3600e3;const b=by[h]||(by[h]={t:h,s:0,c:0,on:0});b.s+=pm;b.c++;if(on)b.on=1});
   return Object.values(by).sort((a,b)=>a.t-b.t).map(b=>({t:b.t,pm:Math.round(b.s/b.c),on:b.on}))};
+
+/* tiempo real con lectura (h) por nivel desde t0: cada lectura vale hasta la siguiente, máximo 15 min, igual que en Uso */
+function lvHours(t0){const e=((snap&&snap.history)||[]).filter(r=>r&&r[0]*1e3>=t0).sort((a,b)=>a[0]-b[0]),c=[0,0,0,0,0,0];let n=0;
+  e.forEach((r,i)=>{if(!r[2]||!okPm(r[1]))return;n++;c[aqi(r[1]).k]+=Math.max(0,Math.min(900,(i+1<e.length?e[i+1][0]:Date.now()/1e3)-r[0]))/3600});return n?c:null}
 
 /* transporte: Claude (MCP) o app instalada (clave) */
 let mcp=null;
@@ -1252,13 +1258,13 @@ function render(){
   const ac=a?AQX[a.k]:'#c7c7cc';$('#hero').style.setProperty('--ac',ac);const LD=!snap&&!err&&!live;document.body.classList.toggle('ld',LD);if(LD){$('#conn').textContent='Conectando…';}
   rollTo($('#pm'),s.pm);$('#pm').style.color=s.pm==null?'var(--ter)':'';
   {const off=!s.on&&live&&!LD,L=s.last;$('#hero').classList.toggle('off',off);
-   $('#cat').textContent=a?a.n:off?'Apagado':'Sin lectura';$('#aqi').textContent=a?` · ICA ${a.v}`:off&&L?` · ${L[1]} µg/m³ a las ${hhmm(new Date(L[0]*1e3))}`:'';}
+   $('#cat').textContent=a?a.n:off?'Apagado':s.on&&live?'Midiendo':'Sin lectura';$('#aqi').textContent=a?` · ICA ${a.v}`:off&&L?` · ${L[1]} µg/m³ a las ${hhmm(new Date(L[0]*1e3))}`:'';}
   gauge(a);
   const o=outNow(),oa=o!=null?aqi(o):null;
   {const wc=typeof O!=='undefined'&&O.wx&&O.wx.current&&typeof O.wx.current.temperature_2m==='number'?O.wx.current:null;
    $('#sOut').innerHTML=wc?`${Math.round(wc.temperature_2m)}°${oa?`<small class="opm"><i style="background:${AQX[oa.k]}"></i>${Math.round(o)}</small>`:''}`:oa?`<i style="background:${AQX[oa.k]}"></i>${Math.round(o)}`:'<em class="go">Ver</em>';}
   $('#sOutL').textContent='Afuera';
-  const dg=dayGood();$('#sDay').textContent=dg==null?'—':fmtHs(dg);
+  const dg=dayGood();$('#sDay').textContent=dg==null?'—':fmtH(dg);
   const life=Math.max(0,100-s.wear/1500*100);$('#sFl').textContent=Math.round(life)+'%';$('#sFl').style.color=life<10?'var(--red)':life<25?'var(--orange)':'';
   $('#ins').textContent=LD?'Leyendo el purificador…':insight(s,a,o);if(LD)$('#cat').textContent='Midiendo';{const fc=fireClose(),ii=$('#insI');ii.classList.toggle('fz',!!fc);const w=fc?'flame':a&&a.k===0?'leaf':'wind';if(ii.dataset.w!==w){ii.dataset.w=w;ii.firstChild.firstChild.setAttribute('href','#i-'+w)}}
   {const oc=!$('#v-afuera').hidden&&oa?AQX[oa.k]:ac;document.documentElement.style.setProperty('--aq',oc);const SK=[['#8ec5ef','#d6ebfa'],['#e8d58f','#f6eed6'],['#f1bb88','#f9e2cd'],['#ee9f95','#f8d9d4'],['#c6a8e8','#eadff6'],['#cc9aa2','#eed9dc']],ki=AQX.indexOf(oc),sk=ki<0?['#bfd0de','#e7edf3']:SK[ki];document.documentElement.style.setProperty('--sk1',sk[0]);document.documentElement.style.setProperty('--sk2',sk[1])}
@@ -1318,15 +1324,14 @@ function render(){
   window.v17r&&v17r();window.v19r&&v19r();
   if(!$('#v-afuera').hidden)renderVs();
 }
-const fmtHs=h=>h<1?Math.round(h*60)+' min':Math.round(h)+' h';
 function outNow(){const og=typeof O!=='undefined'&&O.src==='gps'&&O.cur&&typeof O.cur.pm2_5==='number';if(og)return O.cur.pm2_5;const x=X();return x&&x.out&&typeof x.out.pm25==='number'&&Date.now()-x.out.t<3*3600e3?x.out.pm25:(typeof O!=='undefined'&&O.cur&&typeof O.cur.pm2_5==='number'?O.cur.pm2_5:null)}
-function dayGood(){const h=hist();if(!h.length)return null;const m=new Date();m.setHours(0,0,0,0);const t=h.filter(p=>p.t>=m.getTime());if(!t.length)return null;return t.filter(p=>p.pm<=9).length}
+function dayGood(){const m=new Date();m.setHours(0,0,0,0);const c=lvHours(m.getTime());return c?c[0]:null}
 function fireClose(){const x=X(),l=x&&x.fires&&x.fires.list;if(!Array.isArray(l))return 0;const c=l.filter(f=>f[2]<=15&&Date.now()-f[4]<12*3600e3);return c.length?Math.max(.1,Math.min(...c.map(f=>f[2]))):0}
 function insight(s,a,o){
   if(!live)return err||'Sin conexión con el purificador.';
   if(!s.on){const ct=contNow(),fc=fireClose(),L=s.last;let t=ct?ct+' ':'';if(fc)t+=`Hay un incendio a ${fc<1?'menos de 1':Math.round(fc)} km: cierra las ventanas. `;
     t+='Apagado, no está midiendo el aire.';if(L)t+=` Última lectura: ${L[1]} µg/m³, ${ago(L[0]*1e3).toLowerCase()}.`;if(o!=null)t+=` Afuera está en ${Math.round(o)}.`;return t}
-  if(!a)return'Todavía no hay lectura.';
+  if(!a)return'Se acaba de prender. La primera lectura tarda hasta 10 minutos.';
   const ct=contNow(),fc=fireClose();let t=ct?ct+' ':'';t+=fc?`Hay un incendio a ${fc<1?'menos de 1':Math.round(fc)} km: cierra las ventanas. `:'';{const cs=['Aire limpio.','Aire aceptable.','No es bueno para personas sensibles.','Aire malo.','Aire muy malo.','Aire peligroso.'][a.k];t+=ct?'Adentro, '+cs.charAt(0).toLowerCase()+cs.slice(1):cs}
   if(o!=null){const d=Math.round(o)-s.pm;if(d>=5)t+=` Afuera está peor, en ${Math.round(o)}.`;else if(d<=-5)t+=` Afuera está más limpio (${Math.round(o)}): buen momento para ventilar.`;else t+=` Afuera está parecido, en ${Math.round(o)}.`}
   if(!s.on&&a.k>=1)t+=' El purificador está apagado.';
@@ -1400,9 +1405,9 @@ function chart(){
   const when=t=>R===24?hLab(t):new Date(t).toLocaleDateString('es-MX',{weekday:'short',day:'numeric'});
   const tile=(l,v,u,e)=>`<div class="st"><span>${esc(l)}</span><b>${v}${u?`<small>${u}</small>`:''}</b>${e?`<em>${esc(e)}</em>`:''}</div>`;
   $('#sum').innerHTML=tile('Promedio',avg??'—',avg!=null?'µg/m³':'',avg!=null?aqi(avg).n:'')+tile('Máximo',mxp??'—','',hi?when(hi.t):'')+tile('Mínimo',mnp??'—','',mnp!=null?aqi(mnp).n:'');
-  const cnt=[0,0,0,0,0,0];pts.forEach(p=>cnt[aqi(p.pm).k]++);const tot=cnt.reduce((a,b)=>a+b,0);
+  const cnt=lvHours(t0)||[0,0,0,0,0,0];const tot=cnt.reduce((a,b)=>a+b,0);
   $('#lvS').innerHTML=tot?cnt.map((c,k)=>c?`<i style="flex:${c};background:${AQX[k]}"></i>`:'').join(''):'<i style="flex:1;background:var(--fill)"></i>';
-  $('#lv').innerHTML=AQ.map((b,k)=>[b,k]).filter(([b,k])=>k<2||cnt[k]).map(([b,k])=>`<span><i style="background:${AQX[k]}"></i>${b[3]}<b>${fmtHs(cnt[k])}</b></span>`).join('');
+  $('#lv').innerHTML=AQ.map((b,k)=>[b,k]).filter(([b,k])=>k<2||cnt[k]).map(([b,k])=>`<span><i style="background:${AQX[k]}"></i>${b[3]}<b>${fmtH(cnt[k])}</b></span>`).join('');
   const w=week();
   $('#wkH').textContent=w.span&&w.span<6.5*86400?'Desde el '+new Date(Date.now()-w.span*1e3).toLocaleDateString('es-MX',{day:'numeric',month:'short'}):'Últimos 7 días';
   const mes=w.kwh*kwhRate()*(30*86400/Math.max(w.span,3600));
@@ -1477,7 +1482,7 @@ const WATT=(m,sp)=>/sleep/i.test(m||'')?8:String(sp)==='1'?15:String(sp)==='3'?4
 function week(){
   const now=Date.now()/1e3,t0=now-7*86400,e=((snap&&snap.history)||[]).filter(r=>r[0]>=t0).sort((a,b)=>a[0]-b[0]);
   let on=0,wh=0,ps=0,pw=0;
-  e.forEach((r,i)=>{const dt=Math.min(900,(i+1<e.length?e[i+1][0]:now)-r[0]);if(dt<=0)return;if(r[2]){on+=dt;wh+=WATT(r[4],r[3])*dt/3600;if(typeof r[1]==='number'){ps+=r[1]*dt;pw+=dt}}});
+  e.forEach((r,i)=>{const dt=Math.min(900,(i+1<e.length?e[i+1][0]:now)-r[0]);if(dt<=0)return;if(r[2]){on+=dt;wh+=WATT(r[4],r[3])*dt/3600;if(okPm(r[1])){ps+=r[1]*dt;pw+=dt}}});
   return{on:on/3600,kwh:wh/1000,pm:pw?ps/pw:null,span:e.length?now-e[0][0]:0};
 }
 const fmtH=h=>h<1?Math.round(h*60)+' min':(Math.round(h*10)/10).toLocaleString('es-MX')+' h';
@@ -1897,9 +1902,9 @@ function rows(){const h=((snap&&snap.history)||[]).filter(r=>r&&typeof r[0]==='n
 const stOf=r=>!r[2]?'off':r[4]==='manual'?'m'+r[3]:r[4]==='sleep'?'sleep':r[4]==='auto'?'auto':'on';
 /* picos de PM2.5 con el purificador prendido */
 function peaks(){
-  const all=rows(),on=all.filter(r=>r[2]&&typeof r[1]==='number'),out=[];
+  const all=rows(),on=all.filter(r=>r[2]&&okPm(r[1])),out=[];
   /* lecturas justo después de prenderlo (la anterior fue apagado) */
-  const first=new Set();all.forEach((r,k)=>{if(r[2]&&k>0&&!all[k-1][2])first.add(r[0])});
+  const first=new Set();let nuevo=false;all.forEach((r,k)=>{if(!r[2]){nuevo=true;return}if(nuevo&&okPm(r[1])){first.add(r[0]);nuevo=false}});
   let i=0;
   while(i<on.length){
     const prev=on.slice(Math.max(0,i-12),i).filter(r=>on[i][0]-r[0]<=3*3600&&!(first.has(on[i][0])));
@@ -1982,7 +1987,7 @@ async function give(name,text){
   try{const f=new File([blob],name,{type:'text/csv'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}
   const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);hud('Archivo listo')}
 window.csvH=()=>{if(!STANDALONE)return hud('Desde la app instalada');const R_=rows();if(!R_.length)return hud('Todavía no hay lecturas');
-  give('avera-lecturas-'+dayKey(Date.now()/1e3)+'.csv','fecha_hora,pm25_ugm3,encendido,modo,velocidad\n'+R_.map(r=>[fstamp(r[0]),r[2]?r[1]:'',r[2]?'si':'no',r[2]?({auto:'auto',sleep:'sueño',manual:'manual'}[r[4]]||r[4]||''):'',r[2]&&r[4]==='manual'?r[3]:''].join(',')).join('\n')+'\n')};
+  give('avera-lecturas-'+dayKey(Date.now()/1e3)+'.csv','fecha_hora,pm25_ugm3,encendido,modo,velocidad\n'+R_.map(r=>[fstamp(r[0]),r[2]&&okPm(r[1])?r[1]:'',r[2]?'si':'no',r[2]?({auto:'auto',sleep:'sueño',manual:'manual'}[r[4]]||r[4]||''):'',r[2]&&r[4]==='manual'?r[3]:''].join(',')).join('\n')+'\n')};
 window.csvD=()=>{if(!STANDALONE)return hud('Desde la app instalada');const D=((snap&&snap.x&&snap.x.days)||[]);if(!D.length)return hud('Todavía no hay días completos');
   const v=x=>x==null?'':x;
   give('avera-resumen-por-dia.csv','fecha,horas_con_lecturas,horas_encendido,kwh_estimados,pm25_promedio,pm25_maximo,horas_aire_bueno,horas_noche,pm25_noche_promedio,pm25_noche_maximo,horas_noche_aire_bueno\n'+D.map(d=>d.map(v).join(',')).join('\n')+'\n')};
