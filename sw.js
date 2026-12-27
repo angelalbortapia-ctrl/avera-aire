@@ -1,6 +1,6 @@
 // Avera Aire: guarda la app para que abra rápido y sin internet. Las lecturas siempre van a la red.
-const V = 'avera-v33';
-const CORE = ['./', 'index.html', 'nuevo.css?v=33', 'depa.js?v=33', 'aire.js?v=33', 'viento.js?v=33', 'moncho.js?v=33', 'moncho.glb?v=33', 'lib/three.min.js', 'depa.webp', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+const V = 'avera-v34';
+const CORE = ['./', 'index.html', 'nuevo.css?v=34', 'depa.js?v=34', 'aire.js?v=34', 'viento.js?v=34', 'moncho.js?v=34', 'moncho.glb?v=34', 'lib/three.min.js', 'depa.webp', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
