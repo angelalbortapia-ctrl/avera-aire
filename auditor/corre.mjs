@@ -15,6 +15,7 @@ if(viva!==version)hallazgos.push({tipo:'datos',regla:'version-atorada',gravedad:
 const pw=await import('playwright'),motor=process.env.MOTOR||'webkit',nav=await pw[motor].launch();
 try{const n=(mem?.vueltas||0)+(+process.env.VUELTA||0),cfg=recorrido(id,n);const P=await revisaPantallas(app,cfg,{navegador:nav,base:app.url,limite:+(process.env.LIMITE||420),cobertura:mem?.cobertura||{},chromium:pw.chromium});hallazgos.push(...P.hallazgos);cubierto.push(...P.cubierto);Object.assign(datos,P.datos)}
 catch(e){datos.pantallas_error=String(e.message).slice(0,200)}finally{await nav.close().catch(()=>{})}
+cubierto.push('recorrido');if(!datos.pantallas||(datos.fallidas||[]).length>datos.pantallas)hallazgos.push({tipo:'datos',regla:'recorrido-roto',gravedad:'media',clave:'recorrido',titulo:'El auditor no pudo recorrer la app',que:'La app cambió de forma o no abrió, y casi ninguna pantalla se pudo revisar en esta vuelta.',quien:'A ti: puede haber fallas sin ver',donde:'auditor/recorridos.mjs',arreglo:'Actualizar el recorrido del auditor con las pantallas nuevas.',cobertura:'recorrido',evidencia:{fallidas:(datos.fallidas||[]).slice(0,20)}});
 datos.segundos=Math.round((Date.now()-Date.parse(inicio))/1000);
 const r=await habla({que:'guarda',app:id,version,sha,motivo,inicio,hallazgos:hallazgos.slice(0,400),cubierto,datos});
 /* este registro lo puede leer cualquiera: solo números, nunca el detalle */
