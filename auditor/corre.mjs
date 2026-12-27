@@ -1,6 +1,6 @@
 // Una vuelta completa: node corre.mjs <app> <carpeta del repositorio> <motivo>
 import fs from 'node:fs';import path from 'node:path';import {execFileSync} from 'node:child_process';
-import {APPS} from './apps.mjs';import {revisaCodigo} from './codigo.mjs';import {revisaPantallas} from './pantallas.mjs';import {recorrido} from './recorridos.mjs';
+import {createHash} from 'node:crypto';import {APPS} from './apps.mjs';import {revisaCodigo} from './codigo.mjs';import {revisaPantallas} from './pantallas.mjs';import {recorrido} from './recorridos.mjs';
 const [,,id,raiz,motivo='a mano']=process.argv,app=APPS[id],inicio=new Date().toISOString(),FN='https://amloxigjxnyhikfyoqae.supabase.co/functions/v1/auditor',espera=ms=>new Promise(r=>setTimeout(r,ms));
 /* GitHub firma quién es este trabajo; el servidor comprueba esa firma. No hay ninguna llave guardada en el repositorio. */
 async function pase(){const u=process.env.ACTIONS_ID_TOKEN_REQUEST_URL;if(!u)return null;const r=await fetch(u+'&audience=auditor-albor',{headers:{authorization:'Bearer '+process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}});return (await r.json()).value}
@@ -9,7 +9,7 @@ const version=(fs.readFileSync(path.join(raiz,app.version.en),'utf8').match(app.
 const mem=await habla({que:'memoria',app:id});
 /* al publicar, GitHub tarda en poner la versión nueva: se espera hasta 12 minutos */
 let viva=null;for(let i=0;i<(motivo==='al publicar'?36:3);i++){try{viva=((await (await fetch(app.url+app.viva.en+'?a='+Date.now(),{cache:'no-store'})).text()).match(app.viva.re)||[])[1]||null}catch{}if(+viva>=+version)break;await espera(motivo==='al publicar'?20000:3000)}
-const hallazgos=[],cubierto=[],datos={version_viva:viva,abre_ms:null};
+const hallazgos=[],cubierto=[],datos={version_viva:viva,abre_ms:null,/* qué revisor lo hizo: si cambió, lo nuevo que halle no es culpa de la versión */revisor:createHash('md5').update(['apps.mjs','codigo.mjs','dentro.js','pantallas.mjs','recorridos.mjs'].map(f=>fs.readFileSync(new URL(f,import.meta.url),'utf8')).join('')).digest('hex').slice(0,8)};
 const c=await revisaCodigo(app,raiz);hallazgos.push(...c.hallazgos);cubierto.push(...c.cubierto);datos.codigo=c.datos;cubierto.push('publicada');
 /* si el sitio ya va más adelante, otra publicación llegó mientras tanto y esa trae su propia vuelta */
 if(!(+viva>=+version))hallazgos.push({tipo:'datos',regla:'version-atorada',gravedad:'grave',clave:'publicada',titulo:'La versión nueva no se publicó',que:`En el código va la v${version} y el sitio sigue dando la v${viva??'?'}.`,quien:'A todos: siguen viendo lo de antes',donde:app.url,arreglo:'Volver a correr la publicación de GitHub Pages.',cobertura:'publicada',evidencia:{}});
