@@ -1,0 +1,16 @@
+name: Prueba del auditor
+on:
+  push:
+    branches: [claude/auditor]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  prueba:
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [harf, cabina, avera]
+    uses: ./.github/workflows/auditor.yml
+    with:
+      app: ${{ matrix.app }}

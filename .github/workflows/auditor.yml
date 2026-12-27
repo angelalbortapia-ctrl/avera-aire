@@ -1,0 +1,48 @@
+# Auditor de Harf, Cabina y Avera. Los tres repositorios usan este mismo archivo.
+# No tiene llaves: GitHub firma quién es y la base privada lo comprueba. El detalle nunca sale en este registro, que es público.
+name: Auditor (piezas)
+on:
+  workflow_call:
+    inputs:
+      app: { required: true, type: string }
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  revisa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Traer la app (sin audios, videos ni dibujos)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/${{ inputs.app == 'avera' && 'avera-aire' || inputs.app }}
+          path: app
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/audio/
+            !/video/
+            !/stories/
+            !/hanzi/
+            !/img/
+            !/ai/
+            !/fonts/
+            !/vuela/datos/
+            !/herramientas/navegadores/fotos/
+      - name: Traer al auditor
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/avera-aire
+          ref: ${{ github.ref_name == 'claude/auditor' && 'claude/auditor' || 'main' }}
+          path: auditor
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar Safari de prueba
+        working-directory: auditor/auditor
+        run: npm install --no-audit --no-fund --silent && npx playwright install --with-deps webkit ${{ inputs.app == 'cabina' && 'chromium' || '' }} > /dev/null 2>&1
+      - name: Revisar
+        working-directory: auditor/auditor
+        run: node corre.mjs ${{ inputs.app }} ../../app "${{ github.event_name == 'push' && 'al publicar' || github.event_name == 'schedule' && 'ronda' || 'a mano' }}"

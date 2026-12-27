@@ -1,0 +1,2 @@
+{"name":"auditor","private":true,"type":"module","description":"Revisa Harf, Cabina y Avera en GitHub Actions. No corre dentro de las apps.",
+ "dependencies":{"playwright":"1.63.0","eslint":"10.16.0","globals":"17.0.0","espree":"11.0.0","jose":"6.1.0"}}
