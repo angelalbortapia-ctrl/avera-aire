@@ -1,4 +1,4 @@
-// Abre la app como la abre Angel (Safari, tamaño iPhone, parado y acostado), recorre las pantallas, toca los botones y anota lo que falla.
+// Abre la app como en el teléfono (Safari, tamaño iPhone, parado y acostado), recorre las pantallas, toca los botones y anota lo que falla.
 import fs from 'node:fs';import {createHash} from 'node:crypto';
 const h=(s)=>createHash('sha1').update(s).digest('hex').slice(0,10),espera=(ms)=>new Promise(r=>setTimeout(r,ms));
 const NORMAL=/ResizeObserver|AbortError|NotAllowedError|play\(\)|The operation was aborted|Fetch is aborted|cancelled|interrupted by a (new load|call to pause)|user gesture|WebGL|webgl|Transition was (?:skipped|aborted)|skipped transition/i;
