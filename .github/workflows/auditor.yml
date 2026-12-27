@@ -46,4 +46,6 @@ jobs:
         run: npm install --no-audit --no-fund --silent && npx playwright install --with-deps webkit ${{ inputs.app != 'harf' && 'chromium' || '' }} > /dev/null 2>&1
       - name: Revisar
         working-directory: auditor/auditor
+        env:
+          SOLO: ${{ github.event.inputs.solo }}
         run: node corre.mjs ${{ inputs.app }} ../../app "${{ github.event_name == 'push' && 'al publicar' || github.event_name == 'schedule' && 'ronda' || 'a mano' }}"
