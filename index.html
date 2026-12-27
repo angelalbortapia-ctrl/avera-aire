@@ -717,6 +717,27 @@ svg .cur .tb text{fill:#fff;font-size:12.5px;font-weight:600;font-variant-numeri
 
 /* v20 · apagado no mide */
 #hero.off .r1 .u{opacity:.35}
+
+/* v23 · Dyson (solo lectura) */
+.dsw{margin-top:22px}
+.dsw[hidden]{display:none}
+.dsw h2{margin:0 0 8px;padding:0 4px;font-size:20px;line-height:25px;font-weight:700;letter-spacing:.35px;color:#000}
+.dsw .mod{margin-top:0}
+.dsw .mh span{text-transform:none;font-size:13px}
+.dsr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dsr .l,.dsr .c{display:block;font-size:13px;line-height:18px;color:rgba(60,60,67,.66)}
+.dsr .n{display:flex;align-items:baseline;gap:5px}
+.dsr b{font-size:44px;line-height:50px;font-weight:300;letter-spacing:-1px;font-variant-numeric:tabular-nums;color:#000}
+.dsr b.no{color:rgba(60,60,67,.3)}
+.dsr small{font-size:13px;color:rgba(60,60,67,.66)}
+.dsr .c i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.dsm{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,149,0,.14);font-size:15px;line-height:20px;color:#000}
+.dsm[hidden]{display:none}
+.dss .st b{font-size:19px;font-weight:600;white-space:nowrap}
+.dss .st span{display:block;font-size:13px;color:rgba(60,60,67,.66)}
+#dsG24{margin-top:14px;padding-top:12px;border-top:.5px solid var(--gsep)}
+#dsG24[hidden]{display:none}
+#dsV{display:block;width:100%;height:130px;touch-action:pan-y}
 </style>
 </head>
 <body>
@@ -731,7 +752,7 @@ svg .cur .tb text{fill:#fff;font-size:12.5px;font-weight:600;font-variant-numeri
     <button class="ib" id="rfr" aria-label="Actualizar"><svg class="i" aria-hidden="true"><use href="#i-rot"/></svg></button></div>
   <div class="hero" id="hero">
     <div class="aqv">
-      <div class="lab">PM2.5 adentro</div>
+      <div class="lab" id="pmL">PM2.5 adentro</div>
       <div class="r1"><span class="big" id="pm" data-sk>--</span><span class="u">µg/m³</span></div>
       <div class="cat"><span id="cat">—</span><span id="aqi"></span></div>
       <div class="scale" id="gsv"><i id="gK"></i></div>
@@ -747,7 +768,7 @@ svg .cur .tb text{fill:#fff;font-size:12.5px;font-weight:600;font-variant-numeri
   <div id="outL" hidden></div>
 
   <div class="mod dev" id="devC">
-    <div class="mh"><svg class="i" aria-hidden="true"><use href="#i-fan"/></svg><span>Purificador</span></div>
+    <div class="mh"><svg class="i" aria-hidden="true"><use href="#i-fan"/></svg><span id="devT">Purificador</span></div>
     <div class="dtop">
       <div class="fan pur" id="fan" aria-hidden="true"><svg viewBox="0 -10 56 90">
 <defs><linearGradient id="pgB" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef0f3"/><stop offset="1" stop-color="#d5dae1"/></linearGradient>
@@ -784,10 +805,25 @@ svg .cur .tb text{fill:#fff;font-size:12.5px;font-weight:600;font-variant-numeri
   </div>
   </div>
 
+  <div class="dsw" id="dsC" hidden>
+    <h2>Dyson Hot+Cool</h2>
+    <div class="mod chart">
+      <div class="mh"><svg class="i" aria-hidden="true"><use href="#i-wind"/></svg><span id="dsT">—</span><button class="inf" data-info="#dsI" aria-label="Más información"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></button></div>
+      <div class="dsr">
+        <div><span class="l">PM2.5</span><div class="n"><b id="dsP">—</b><small>µg/m³</small></div><span class="c" id="dsK"></span></div>
+        <div><span class="l">Temperatura</span><div class="n"><b id="dsG">—</b></div><span class="c">En el cuarto del Dyson</span></div>
+      </div>
+      <p class="dsm" id="dsM" hidden></p>
+      <div class="strip dss"><div class="st"><b id="ds1">—</b><span>PM10</span></div><div class="st"><b id="ds2">—</b><span>Filtro</span></div><div class="st"><b id="ds3">—</b><span id="ds3s">Estado</span></div></div>
+      <div id="dsG24" hidden><div class="sel" id="dsS">PM2.5 del Dyson, últimas 24 horas</div><svg id="dsV"></svg></div>
+    </div>
+    <p class="ft xh" id="dsI">Se lee cada 10 minutos desde tu cuenta de Dyson y sigue midiendo aunque esté apagado. Aquí solo se ve: la app no lo prende ni le cambia nada. El Avera y el Dyson usan sensores distintos, por eso no dan el mismo número.</p>
+  </div>
+
   <div class="mod" id="amB" hidden><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-auto"/></svg><span>Automático</span><button class="inf" data-info="#amF" aria-label="Más información"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></button></div>
   <div class="list" id="amL"></div><p class="ft xh" id="amF"></p></div>
 
-  <div class="mod chart"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg><span>Últimas 24 horas</span><a href="#historial">Historial</a></div>
+  <div class="mod chart"><div class="mh"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg><span id="dcT">Últimas 24 horas</span><a href="#historial">Historial</a></div>
     <div class="sel" id="dSel">Toca la gráfica para ver cada hora · gris: apagado</div>
     <svg id="dcv"></svg>
     <div class="mm" id="dmm"></div>
@@ -947,6 +983,7 @@ svg .cur .tb text{fill:#fff;font-size:12.5px;font-weight:600;font-variant-numeri
   <div class="list">
     <div class="row"><span class="k">Estado</span><span class="v" id="cSt">—</span></div>
     <div class="row"><span class="k">Última lectura</span><span class="v" id="cLr">—</span></div>
+    <div class="row" id="cDyR" hidden><span class="k">Dyson</span><span class="v" id="cDy">—</span></div>
     <div class="row"><span class="k">Versión de la app</span><span class="v" id="cVer">—</span></div>
     <button class="row tap btn" id="cRf"><span class="k">Actualizar ahora</span></button>
     <button class="row tap btn" id="cKey" hidden><span class="k">Cambiar clave</span></button>
@@ -1122,7 +1159,7 @@ Script.complete();
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const PROJ='amloxigjxnyhikfyoqae',SRV='Supabase',FN='https://amloxigjxnyhikfyoqae.supabase.co/functions/v1/avera-bridge',KK='avera-app-key',PK='avera-aire-v2';
 const STANDALONE=typeof window.claude==='undefined';
-const VER=22;
+const VER=23;
 const t2=n=>String(n).padStart(2,'0'),hhmm=d=>t2(d.getHours())+':'+t2(d.getMinutes());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -1299,6 +1336,7 @@ function render(){
   $('#swLk').classList.toggle('on',s.lock);$('#swLk').setAttribute('aria-checked',s.lock);$('#lkV').textContent=s.lock?'Activo':'Apagado';
   $('#upd').textContent=s.at?`Última lectura ${ago(s.at).toLowerCase()}. El purificador mide cada 10 minutos.`:'';
   if(!$('#v-inicio').hidden)dayChart();
+  try{dyson()}catch(e){$('#dsC').hidden=true}
   // filtro
   const C=502.65,fc=life<10?'var(--red)':life<25?'var(--orange)':'var(--green)';
   $('#fLife').textContent=Math.round(life);$('#fArc').setAttribute('stroke-dasharray',`${(life/100*C).toFixed(1)} ${C}`);$('#fArc').setAttribute('stroke',fc);
@@ -1395,6 +1433,32 @@ function area(svg,pts,t0,span,o){
     const c=cg.querySelector('circle');c.setAttribute('cx',x(p.t));c.setAttribute('cy',y(p.pm));c.setAttribute('stroke',AQX[aqi(p.pm).k]);{const tb=cg.querySelector('.tb'),tx=tb.querySelector('text'),lb=p.pm+' µg/m³';tx.textContent=lb;const tw=Math.round(lb.length*7.2+16),cx0=Math.max(tw/2,Math.min(W-tw/2,x(p.t))),cy0=y(p.pm)-32<0?y(p.pm)+12:y(p.pm)-32;tb.querySelector('rect').setAttribute('width',tw);tb.querySelector('rect').setAttribute('x',cx0-tw/2);tb.querySelector('rect').setAttribute('y',cy0);tx.setAttribute('x',cx0);tx.setAttribute('y',cy0+15)}o.pick(p)};
   svg.onpointerdown=svg.onpointermove=e=>sel(e);
   svg.onpointerleave=svg.onpointerup=svg.onpointercancel=()=>{clearTimeout(tm);tm=setTimeout(()=>{cg.style.display='none';o.pick(null)},1500)};
+}
+/* Dyson: solo lectura. Una lectura vale 25 minutos; después no se muestra como actual */
+function dyson(){
+  const D=snap&&snap.dyson,u=D&&D.u&&D.u.t>0?D.u:null,hay=!!D;
+  $('#dsC').hidden=!hay;$('#cDyR').hidden=!hay;
+  $('#pmL').textContent=hay?'PM2.5 adentro · Avera':'PM2.5 adentro';$('#devT').textContent=hay?'Purificador Avera':'Purificador';$('#dcT').textContent=hay?'Últimas 24 horas · Avera':'Últimas 24 horas';
+  if(!hay)return;
+  const t=u?u.t*1e3:0,ok=!!u&&Date.now()-t<25*60e3,E=(u&&u.e)||{};
+  const d=new Date(t),hoy=d.toDateString()===new Date().toDateString(),cuando=!u?'':(hoy?'':d.toLocaleDateString('es-MX',{day:'numeric',month:'short'})+' a las ')+hhmm(d);
+  const pm=ok&&typeof u.pm==='number'?u.pm:null,a=pm==null?null:aqi(pm);
+  $('#dsT').textContent=ok?`Leído a las ${cuando}`:'Sin lectura actual';
+  $('#dsP').textContent=pm==null?'—':pm;$('#dsP').classList.toggle('no',pm==null);
+  $('#dsK').innerHTML=a?`<i style="background:${AQX[a.k]}"></i>${a.n}`:ok?'Midiendo':'';
+  const c=ok&&typeof u.c==='number'?u.c:null;$('#dsG').textContent=c==null?'—':c.toFixed(1)+'°';$('#dsG').classList.toggle('no',c==null);
+  $('#ds1').textContent=ok&&typeof u.pm10==='number'?u.pm10:'—';
+  $('#ds2').textContent=ok&&typeof E.filtro_hepa==='number'?E.filtro_hepa+'%':'—';
+  const on=ok&&u.on,cal=on&&E.calefaccion==='HEAT',v=parseInt(E.velocidad);
+  $('#ds3').textContent=!ok?'—':on?(cal?`${Math.round(E.meta_c)}°`:E.automatico==='ON'||!v?'Auto':`Vel. ${v}`):'Apagado';
+  $('#ds3s').textContent=cal?(E.calentando==='HEAT'?'Calentando a':'Calefacción a'):'Estado';
+  const m=D.aviso==='entrar'?'Dyson pide entrar otra vez con tu cuenta.':ok?'':D.aviso==='aparato'?'El Dyson no contesta. Revisa que esté enchufado y con Wi-Fi.':D.aviso?'No se pudo leer el Dyson.':'No han llegado lecturas nuevas.';
+  $('#dsM').hidden=!m;$('#dsM').textContent=m&&!ok&&u&&typeof u.pm==='number'?`${m} La última fue de ${u.pm} µg/m³, ${hoy?'a las':'el'} ${cuando}.`:m;
+  $('#cDy').textContent=D.aviso==='entrar'?'Pide entrar otra vez':u?ago(t):'—';
+  const t0=Date.now()-24*3600e3,pts=(D.h||[]).filter(r=>typeof r[1]==='number'&&r[0]*1e3>=t0).map(r=>({t:r[0]*1e3,pm:r[1]}));
+  const g=pts.length>=6;$('#dsG24').hidden=!g;
+  if(g&&!$('#v-inicio').hidden){const ticks=[0,6,12,18].map(k=>[t0+k*3600e3,hLab(t0+k*3600e3+1800e3)]).concat([[Date.now(),'Ahora']]);
+    area($('#dsV'),pts,t0,24*3600e3,{h:130,ticks,pick:p=>{$('#dsS').textContent=p?`${hhmm(new Date(p.t))} · ${p.pm} µg/m³ · ${aqi(p.pm).n}`:'PM2.5 del Dyson, últimas 24 horas'}})}
 }
 const hLab=t=>{const d=new Date(t);return t2(d.getHours())+':00'};
 function dayChart(){
