@@ -176,7 +176,7 @@ function cuadro(t){if(!vis)return;requestAnimationFrame(cuadro);const act=t-muev
   sale(sopA,est.av,1);sale(sopD,est.dy,0);
   {const l=est.lazo&&est.av&&est.dy;lz1.visible=!!l;lz2.visible=!!l;if(l){tubo();const b=lz2.geometry.attributes.position;for(let i=0;i<3;i++){const f=((QUIETO?.3:t/2600)+i/3)%1;curva(est.lazo>0?f:1-f,b,i)}b.needsUpdate=true}}
   R.render(E,C);
-  for(const q of ['av','dy']){const el=op.etiquetas[q],o=est[q];if(!el||!o)continue;const r=ROTULO[o.q]||ROTULO.sala,junto=q==='dy'&&est.av&&est.av.q===o.q;vt.set(r[0],r[1],r[2]).project(C);const mw=el.offsetWidth/2+10;el.style.transform=`translate(-50%,-50%) translate(${clamp((vt.x*.5+.5)*w,mw,w-mw).toFixed(1)}px,${((-vt.y*.5+.5)*h+(junto?58:0)).toFixed(1)}px)`}
+  for(const q of ['av','dy']){const el=op.etiquetas[q],o=est[q];if(!el||!o)continue;const r=ROTULO[o.q]||ROTULO.sala,junto=q==='dy'&&est.av&&est.av.q===o.q;vt.set(r[0],r[1],r[2]).project(C);const mw=el.offsetWidth/2+10;el.style.transform=`translate(-50%,-50%) translate(${clamp((vt.x*.5+.5)*w,mw,w-mw).toFixed(1)}px,${((-vt.y*.5+.5)*h+(junto?((-vt.y*.5+.5)*h+90>h-op.area().aba?-60:58):0)).toFixed(1)}px)`}
   if(!cuadro.ya){cuadro.ya=true;op.listo&&op.listo()}}
 /* dedo */
 {let x0=0,g0=0,mov=0;cv.addEventListener('pointerdown',e=>{x0=e.clientX;g0=angT;mov=0;try{cv.setPointerCapture(e.pointerId)}catch(x){}});cv.addEventListener('pointermove',e=>{if(!cv.hasPointerCapture(e.pointerId))return;mov=Math.max(mov,Math.abs(e.clientX-x0));angT=clamp(g0-(e.clientX-x0)*.006,-.4,.62)});

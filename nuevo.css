@@ -126,3 +126,9 @@ body.vw-historial #sky,body.vw-filtro #sky,body.vw-ajustes #sky{opacity:1!import
 .dcab #dMal{position:absolute;right:-2px;top:31px;pointer-events:auto}
 #ajEq+.mod{margin-top:14px!important}
 .gi .strip{margin-bottom:12px}.gi .strip:last-child{margin-bottom:0}#msB .mh{margin-top:14px}.gi #pkB{padding-top:4px}
+/* v29 · una pantalla por cuarto */
+.hoja{max-height:calc(100% - var(--sat) - 170px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}.hoja::-webkit-scrollbar{display:none}
+.cu3>*{display:block;text-align:left;color:inherit;text-decoration:none;background:var(--fill);border-radius:18px;padding:11px 12px 10px!important;min-width:0}.cu3 b{display:block;font-size:27px;line-height:1.1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.cu3 span{display:block;font-size:13px!important;line-height:1.25;color:var(--sec);margin-top:1px}.cu3 button:not([disabled]):active,.cu3 a:active{opacity:.7}#dyT:not([disabled]) span{color:#b0500a;font-weight:600}
+.cud{display:block;width:100%;height:44px;margin:4px 0 6px;padding:5px 2px}.cud svg{display:block;width:100%;height:34px;overflow:visible}
+.apN{display:block;font-size:17px;font-weight:700;letter-spacing:-.015em;margin:2px 2px 8px}.apN[hidden]{display:none}#hAv:not([hidden])+#hDy:not([hidden]){margin-top:16px;padding-top:14px;border-top:1px solid var(--sep)}.dosap #eqDy{display:none}
+@media(max-height:700px){.cu3 b{font-size:23px}.cu3>*{padding:8px 11px!important}.cud{height:38px;margin:2px 0;padding:2px}}
