@@ -134,3 +134,7 @@ body.vw-historial #sky,body.vw-filtro #sky,body.vw-ajustes #sky{opacity:1!import
 @media(max-height:700px){.cu3 b{font-size:23px}.cu3>*{padding:8px 11px!important}.cud{height:38px;margin:2px 0;padding:2px}}
 /* v30 · gas: siempre a la vista en Ajustes */
 .gasA{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;width:100%;text-align:left;margin-top:14px;padding:12px 16px;border-radius:var(--rc);background:#fff4e0;color:#5a3300}.gasA b{display:block;font-weight:650}.gasA small{display:block;font-size:14px;margin-top:2px}
+/* v32 · de dónde viene el aire */
+.vtT{font-size:17px;line-height:1.35;font-weight:600;margin:2px 0 12px}.vtT.ojo{color:#a24b00}.mapm .map{height:330px}.vto{position:absolute;inset:0;width:100%;height:100%;z-index:450;pointer-events:none}
+.vte{position:absolute;width:15px;height:15px;border-radius:50%;border:2.500px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transform:translate(-50%,-50%)}.vte::after{content:"";position:absolute;inset:-13px}.vte.no{width:9px;height:9px;background:#fff;border:2px solid #9aa4b1;box-shadow:none}.vte.pasa{width:22px;height:22px;outline:3px solid #1f6fe5}
+#vtH{margin-top:12px;grid-template-columns:repeat(4,1fr)}
