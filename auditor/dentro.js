@@ -1,7 +1,7 @@
 // Se mete en la página durante la revisión (nunca se publica con la app): anota si un toque hizo algo y mide lo que se ve.
 (()=>{if(window.__aud)return;const A=window.__aud={n:0,ruido:new WeakSet(),oyendo:0,que:[]};for(const e of ['pointerdown','pointerup','touchend','click'])addEventListener(e,()=>{A.tc=performance.now()},true);
  /* t: lo que pasó justo al tocar; n: todo lo que pasó en ese rato, que puede ser la app actualizándose sola */
- const pasa=(q)=>{if(A.oyendo){A.n++;if(A.tc&&performance.now()-A.tc<250)A.t++;if(A.que.length<6)A.que.push(q)}};
+ const pasa=(q)=>{if(A.oyendo){A.n++;if(A.tc&&(q==='cambia'||performance.now()-A.tc<250))A.t++;if(A.que.length<6)A.que.push(q)}};
  const W=(o,k,q)=>{try{const f=o&&o[k];if(typeof f!=='function')return;o[k]=function(){pasa(q);return f.apply(this,arguments)}}catch(e){}};
  W(window,'fetch','red');W(XMLHttpRequest.prototype,'send','red');W(HTMLMediaElement.prototype,'play','sonido');W(HTMLElement.prototype,'focus','foco');W(window,'open','abre');W(window,'print','abre');W(window,'alert','abre');W(window,'confirm','abre');W(window,'prompt','abre');W(window,'scrollTo','mueve');W(Element.prototype,'scrollIntoView','mueve');W(Element.prototype,'scrollTo','mueve');W(Element.prototype,'animate','anima');
  W(Storage.prototype,'setItem','guarda');W(Storage.prototype,'removeItem','guarda');W(history,'pushState','cambia');W(history,'replaceState','cambia');W(window.speechSynthesis&&SpeechSynthesis.prototype,'speak','sonido');
@@ -20,7 +20,7 @@
  A.busca=(f,k)=>{let c=0;for(const e of A.tocables())if(firma(e)===f&&++c===k)return e;return null};
  A.prepara=(f,k)=>{if(!A.oyendo)A.ruido=new WeakSet();/* solo es ruido lo que se mueve solo justo antes del toque */const e=A.busca(f,k);if(!e)return null;e.scrollIntoView({block:'center',inline:'center',behavior:'instant'});const r=e.getBoundingClientRect(),W=innerWidth,H=innerHeight;let p=null;for(const [a,b] of [[.5,.5],[.25,.5],[.75,.5],[.5,.25],[.5,.75],[.12,.5],[.88,.5]]){const x=r.left+r.width*a,y=r.top+r.height*b;if(x<1||y<1||x>W-1||y>H-1)continue;const q=document.elementFromPoint(x,y);if(q&&(e.contains(q)||q.contains(e)&&q.tagName==='LABEL')){const v=window.visualViewport;p=v?{x:(x-v.offsetLeft)*v.scale,y:(y-v.offsetTop)*v.scale}:{x,y};break}}
    let tapa='';if(!p){const x=Math.min(W-2,Math.max(2,r.left+r.width/2)),y=Math.min(H-2,Math.max(2,r.top+r.height/2)),q=document.elementFromPoint(x,y);tapa=q?nom(q.closest('button,a,[id],[class]')||q):''}return {p,tapa,r:[r.left,r.top,r.width,r.height].map(Math.round),dentro:r.top>=-1&&r.bottom<=H+1&&r.left>=-1&&r.right<=W+1,modal:!!document.querySelector('dialog[open],[aria-modal=true],[role=dialog]')}};
- A.oye=()=>{A.n=0;A.t=0;A.tc=0;A.que=[];A.oyendo=1};A.calla=()=>{A.oyendo=0;return {n:A.n,t:A.t,que:[...new Set(A.que)]}};
+ A.oye=()=>{A.n=0;A.t=0;A.tc=0;A.que=[];A.oyendo=1};A.calla=()=>{A.oyendo=0;return {n:A.n,t:A.t,llego:A.tc>0,que:[...new Set(A.que)]}};
  const rueda=(e,eje)=>{for(let x=e.parentElement;x&&x!==document.body&&x!==document.documentElement;x=x.parentElement){const c=getComputedStyle(x)['overflow'+eje];if(/auto|scroll/.test(c)&&(eje==='X'?x.scrollWidth>x.clientWidth+2:x.scrollHeight>x.clientHeight+2))return x}return null};
  const recorta=(e)=>{for(let x=e.parentElement;x&&x!==document.documentElement;x=x.parentElement)if(/hidden|clip/.test(getComputedStyle(x).overflowX)&&x!==document.body)return x;return null};
  /* si hay una hoja o ventana encima, solo cuenta lo que está en ella */

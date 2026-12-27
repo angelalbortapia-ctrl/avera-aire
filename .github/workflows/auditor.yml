@@ -17,6 +17,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: ${{ github.repository_owner }}/${{ inputs.app == 'avera' && 'avera-aire' || inputs.app }}
+          ref: main
           path: app
           filter: blob:none
           sparse-checkout-cone-mode: false
