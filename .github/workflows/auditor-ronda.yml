@@ -7,6 +7,10 @@ on:
     paths-ignore: ['.github/**','auditor/**','herramientas/**','**/*.md']
   schedule:
     - cron: '52 3,7,11,15,19,23 * * *'
+    - cron: '37 13 27 12 *' # prueba de hoy
+    - cron: '47 13 27 12 *' # prueba de hoy
+    - cron: '57 13 27 12 *' # prueba de hoy
+    - cron: '7 14 27 12 *' # prueba de hoy
   workflow_dispatch:
     inputs:
       solo: { description: 'Solo estas pantallas, separadas con | (vacío: todas)', required: false, type: string }
