@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Traer la app (sin audios, videos ni dibujos)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: ${{ github.repository_owner }}/${{ inputs.app == 'avera' && 'avera-aire' || inputs.app }}
           path: app
@@ -32,12 +32,12 @@ jobs:
             !/vuela/datos/
             !/herramientas/navegadores/fotos/
       - name: Traer al auditor
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: ${{ github.repository_owner }}/avera-aire
           ref: ${{ github.ref_name == 'claude/auditor' && 'claude/auditor' || 'main' }}
           path: auditor
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Instalar Safari de prueba
