@@ -132,3 +132,5 @@ body.vw-historial #sky,body.vw-filtro #sky,body.vw-ajustes #sky{opacity:1!import
 .cud{display:block;width:100%;height:44px;margin:4px 0 6px;padding:5px 2px}.cud svg{display:block;width:100%;height:34px;overflow:visible}
 .apN{display:block;font-size:17px;font-weight:700;letter-spacing:-.015em;margin:2px 2px 8px}.apN[hidden]{display:none}#hAv:not([hidden])+#hDy:not([hidden]){margin-top:16px;padding-top:14px;border-top:1px solid var(--sep)}.dosap #eqDy{display:none}
 @media(max-height:700px){.cu3 b{font-size:23px}.cu3>*{padding:8px 11px!important}.cud{height:38px;margin:2px 0;padding:2px}}
+/* v30 · gas: siempre a la vista en Ajustes */
+.gasA{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;width:100%;text-align:left;margin-top:14px;padding:12px 16px;border-radius:var(--rc);background:#fff4e0;color:#5a3300}.gasA b{display:block;font-weight:650}.gasA small{display:block;font-size:14px;margin-top:2px}

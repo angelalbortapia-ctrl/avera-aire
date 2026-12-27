@@ -4,11 +4,12 @@ App personal para el purificador Avera PHEPA01. Se instala en el iPhone desde Sa
 
 - Depa: Inicio es el departamento en 3D (`depa.js`, un solo piso) con el aire de cada cuarto. Se toca un cuarto para abrir su aparato y se pasa el dedo por la cinta de hoy para regresar el depa a esa hora. El cuarto de cada aparato se cambia en Ajustes > Tu depa y se guarda en el teléfono.
 - Día: el historial es una cinta de medianoche a medianoche, más ancha mientras más sucio el aire; punteado es apagado. Las lecturas del Dyson se van guardando 8 días en el teléfono. Las gráficas de antes siguen en Día > Más días > Gráficas y datos.
-- Encendido, Auto, velocidades 1–3, Sueño, temporizador, ionizador, bloqueo y programación.
+- Encendido, Auto, velocidades 1–3, Sueño, temporizador, ionizador y programación.
 - PM2.5 en vivo con índice EPA, historial por hora (24 h y 7 días), consumo, vida del filtro y prefiltro.
 - Rutina: sube la velocidad cuando empeora el aire y la baja de noche. Se pausa 2 horas si la cambias a mano.
 - Rondas: con el purificador apagado, se prende unos 3 minutos cada hora para medir y solo se queda si el PM2.5 pasa de 15. Se apagan en Ajustes.
 - Dyson Hot+Cool HP1: PM2.5, PM10, temperatura, filtro y estado cada 10 minutos, solo lectura. Si deja de contestar, la app lo dice y no enseña la última cifra como si fuera de ahora.
+- Ninguno de los dos aparatos detecta gas LP, gas natural ni monóxido de carbono. La app lo dice en Inicio (hasta abrirlo una vez), en Juntos y en Ajustes, y no manda ninguna orden por sospecha de gas.
 - Aire de afuera: mapa con la calidad del aire alrededor de tu ubicación (la ubicación solo se usa en el teléfono), pronóstico de 24 horas y contaminantes.
 - Avisos en el iPhone (Web Push, iOS 16.4+ con la app en la pantalla de inicio): aire malo, prefiltro, filtro, sin señal y resumen del domingo.
 - Siri con la app Atajos: un enlace por orden («Purificador en 3», «Apaga el purificador», «Cómo está el aire»).
