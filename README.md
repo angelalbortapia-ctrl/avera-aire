@@ -19,9 +19,10 @@ App personal para el purificador Avera PHEPA01. Se instala en el iPhone desde Sa
 
 - Mapa de funciones Tuya de purificadores (categoría `kj`): confirmado con [tuya-local](https://github.com/make-all/tuya-local) (MIT).
 - Depa en 3D: [three.js](https://threejs.org/) r160 (MIT, en `lib/`). Muebles y aparatos dibujados aquí, sin modelos de terceros.
+- Humo del depa (`aire.js`): el método viene de [WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation) de Pavel Dobryakov (MIT, licencia en `lib/FLUIDO-LICENSE`), rehecho para three.js con los muros del depa. Sale según la lectura de cada cuarto; es un dibujo, no una medición de cada rincón.
 - Mapa: [Leaflet](https://leafletjs.com/) (BSD-2, en `lib/`), mapa base © colaboradores de OpenStreetMap.
 - Aire de afuera: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
 - Índice de calidad del aire: tabla de PM2.5 de la EPA de EE. UU., revisión de 2024 (dominio público).
 - Lectura del Dyson: el protocolo se entendió con [opendyson](https://github.com/libdyson-wg/opendyson), [hass-dyson](https://github.com/cmgrayb/hass-dyson) (MIT) y [matterbridge-dyson-robot](https://github.com/thoukydides/matterbridge-dyson-robot). Conexión no oficial.
 
-No se copió código de esos proyectos.
+De los demás proyectos no se copió código.
