@@ -42,7 +42,7 @@ jobs:
           node-version: 22
       - name: Instalar Safari de prueba
         working-directory: auditor/auditor
-        run: npm install --no-audit --no-fund --silent && npx playwright install --with-deps webkit ${{ inputs.app == 'cabina' && 'chromium' || '' }} > /dev/null 2>&1
+        run: npm install --no-audit --no-fund --silent && npx playwright install --with-deps webkit ${{ inputs.app != 'harf' && 'chromium' || '' }} > /dev/null 2>&1
       - name: Revisar
         working-directory: auditor/auditor
         run: node corre.mjs ${{ inputs.app }} ../../app "${{ github.event_name == 'push' && 'al publicar' || github.event_name == 'schedule' && 'ronda' || 'a mano' }}"
