@@ -8,7 +8,7 @@ export const APPS={
  cabina:{nombre:'Cabina',repo:'cabina',url:'https://angelalbortapia-ctrl.github.io/cabina/',version:{en:'version.json',re:/"v":\s*(\d+)/},viva:{en:'version.json',re:/"v":\s*(\d+)/},
   codigo:[/^[\w-]+\.js$/,/^index\.html$/,/^vuela\/js\/.+\.js$/,/^vuela\/index\.html$/],modulos:[/^vuela\/js\//],globales:{maplibregl:false},
   piden:[{en:'index.html',re:HTML},{en:'vuela/index.html',re:HTML},{en:'sw.js',re:/'((?:\.\/)?[\w./-]+\.(?:js|css|json|png|webp|woff2|webmanifest|html))'/g}],
-  bibliotecas:[{paquete:'maplibre-gl',archivo:'vendor/maplibre-gl.js',re:/maplibre-gl-js\/(?:blob|releases)?[^\n]*?v(\d+\.\d+\.\d+)/},{paquete:'three',archivo:'vuela/lib/three.core.min.js',re:/(?:const \w+=|REVISION\s*=\s*)"(1\d\d)"/,mapa:r=>`0.${r}.0`}]},
+  bibliotecas:[{paquete:'maplibre-gl',archivo:'vendor/maplibre-gl.js',re:/maplibre-gl-js\/(?:blob|releases)?[^\n]*?v(\d+\.\d+\.\d+)/},{paquete:'three',archivo:/^vuela\/lib[^/]*\/three\.core\.min\.js$/,re:/(?:const \w+=|REVISION\s*=\s*|revision:|__THREE__=)"(1\d\d)"/,mapa:r=>`0.${r}.0`}]},
  avera:{nombre:'Avera',repo:'avera-aire',url:'https://angelalbortapia-ctrl.github.io/avera-aire/',version:{en:'index.html',re:/const VER=(\d+)/},viva:{en:'sw.js',re:/avera-v(\d+)/},
   codigo:[/^index\.html$/,/^depa\.js$/,/^sw\.js$/,/^widget\.js$/],modulos:[/^widget\.js$/],sinUndef:[/^widget\.js$/],globales:{L:false,THREE:false,claude:false,cowork:false},
   piden:[{en:'index.html',re:HTML},{en:'sw.js',re:/['"]((?:\.\/)?[\w./-]+\.(?:js|css|png|webp|woff2|webmanifest|html))['"]/g}],
